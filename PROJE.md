@@ -461,3 +461,5 @@ yazının başlığı değil site başlığı görünüyordu. Asıl düzeltilen 
 - İngilizce testlerde giriş, puan kaydı uyarıları ve şampiyonluk tablosu gösterilmiyor (o sayfalar yalnızca Türkçe).
 - Menü (Navbar) dili yoldan çıkarıyor (`yolDili`). Türkçe menüye yalnızca sağda küçük bir "EN" bağlantısı eklendi.
 - Kök layout `<html lang="tr">` sabit (önbellek için). İngilizce sayfalar `components/BelgeDili.tsx` ile tarayıcıda `lang="en"` yapıyor; içerik ayrıca `lang="en"` ile işaretli.
+- İngilizce testler, 2. dalga (28 Kasım 2026): `scripts/en-testler-2.js` → `node` ile çalıştırınca dengeyi kontrol edip `en-testler-2.json` üretir. 10 test, ABD Keyword Planner hacmine ve zayıf SERP'e göre seçildi: spirit animal, color personality, color season, which Greek god, godly parent, mythical creature, fruit, dog breed, 12 archetypes, Greek mythology quiz.
+- Büyük JSON'u panele aktarmanın kolay yolu: admin sayfasına geçici bir `<input type=file>` ekleyip dosyayı yükle, `files[0].text()` ile okuyup `/api/quiz-import`'a gönder.

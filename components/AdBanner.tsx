@@ -8,7 +8,7 @@ import { useEffect, useRef } from 'react'
 // https://adsense.google.com → Ads → Ad units
 // Her alan için farklı bir slot ID alacaksın.
 // ─────────────────────────────────────────────────
-const PUBLISHER_ID = 'ca-pub-XXXXXXXXXXXXXXXX'  // ← buraya yaz
+const PUBLISHER_ID = 'ca-pub-8048861879926764'
 
 type AdFormat = 'auto' | 'fluid' | 'rectangle' | 'vertical' | 'horizontal'
 

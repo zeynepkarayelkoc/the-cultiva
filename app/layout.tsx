@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from 'next'
-import Script from 'next/script'
 import './globals.css'
 import SiteChrome from '@/components/SiteChrome'
+import SiteFooter from '@/components/SiteFooter'
 import { siteAyarlari } from '@/lib/siteSettings'
 import { SITE_ADRES } from '@/lib/seo'
 
-// Google AdSense Publisher ID - AdSense hesabın onaylandıktan sonra
-// https://adsense.google.com → Account → Account information → Publisher ID
-const ADSENSE_PUBLISHER_ID = 'ca-pub-XXXXXXXXXXXXXXXX'  // ← buraya yaz
+// Google AdSense yayıncı kimliği (hesap: adsense.google.com, pub-8048861879926764).
+// public/ads.txt ile aynı olmalı.
+const ADSENSE_PUBLISHER_ID = 'ca-pub-8048861879926764'
 
 // Başlık, açıklama ve site ikonu panelden (Ayarlar) yönetilir.
 export async function generateMetadata(): Promise<Metadata> {
@@ -23,6 +23,8 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description: a.site_description,
     applicationName: 'The Cultiva',
+    // AdSense site doğrulaması (meta etiketi yöntemi)
+    other: { 'google-adsense-account': ADSENSE_PUBLISHER_ID },
     // Arama motorlarına açık olduğumuzu ve zengin önizleme istediğimizi söyler.
     robots: {
       index: true,
@@ -60,17 +62,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="tr">
       <head>
-        {/* Google AdSense - publisher ID doğrulandıktan sonra aktif olur */}
-        <Script
+        {/* Google AdSense. Düz <script>: AdSense'in doğrulama taraması kodu
+            ham HTML'de görmek istiyor; next/script bunu sonradan ekliyordu. */}
+        <script
           async
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_PUBLISHER_ID}`}
           crossOrigin="anonymous"
-          strategy="afterInteractive"
         />
       </head>
       <body>
         <SiteChrome />
         <main>{children}</main>
+        <SiteFooter />
       </body>
     </html>
   )

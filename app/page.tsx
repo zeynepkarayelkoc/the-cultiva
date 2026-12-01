@@ -189,33 +189,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ── FOOTER ── */}
-      <footer style={{
-        background: '#ede6d8',
-        borderTop: '1px solid rgba(42,31,24,0.1)',
-        padding: '2.5rem',
-      }}>
-        <div className="site-footer" style={{
-          maxWidth: 1100, margin: '0 auto',
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          flexWrap: 'wrap', gap: '1rem',
-        }}>
-          <span style={{
-            fontFamily: "'Playfair Display', serif",
-            fontStyle: 'italic', color: '#8b2635', fontSize: '1.1rem',
-          }}>The Cultiva</span>
-          <p style={{ fontSize: '0.72rem', color: 'rgba(42,31,24,0.4)' }}>
-            © 2026 The Cultiva · yaşam, sanat & seyahat
-          </p>
-          <div style={{ display: 'flex', gap: '1.5rem' }}>
-            {['instagram', 'iletişim', 'hakkında'].map(l => (
-              <a key={l} href="#" style={{ fontSize: '0.72rem', color: 'rgba(42,31,24,0.5)', letterSpacing: '0.06em' }}>
-                {l}
-              </a>
-            ))}
-          </div>
-        </div>
-      </footer>
     </>
   )
 }
