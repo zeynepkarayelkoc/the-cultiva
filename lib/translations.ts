@@ -16,6 +16,16 @@
 // Türkçe slug -> İngilizce slug
 export const CEVIRI_CIFTLERI: Record<string, string> = {
   // Aralık 2026
+  'guernica-tablosu':
+    'guernica-meaning',
+  'mona-lisa-tablosu':
+    'mona-lisa-meaning',
+  'son-aksam-yemegi':
+    'the-last-supper-meaning',
+  'ciglik-tablosunun-anlami':
+    'the-scream-meaning',
+  'opucuk-tablosunun-anlami-klimt':
+    'the-kiss-klimt-meaning',
   'yildizli-gece-tablosu':
     'van-goghs-starry-night',
   // Kasım 2026
@@ -127,6 +137,11 @@ const TEKIL_INGILIZCE = new Set([
   'mannerism-vs-renaissance',
   'pomegranate-symbolism-in-art',
   'the-tortoise-trainer-osman-hamdi-bey',
+  // Aralık 2026
+  'the-creation-of-adam-meaning',
+  'the-great-wave-meaning',
+  'orpheus-and-eurydice',
+  'hades-and-persephone',
 ])
 
 // Ters yön: İngilizce slug -> Türkçe slug
