@@ -15,6 +15,9 @@
 
 // Türkçe slug -> İngilizce slug
 export const CEVIRI_CIFTLERI: Record<string, string> = {
+  // Aralık 2026
+  'yildizli-gece-tablosu':
+    'van-goghs-starry-night',
   // Kasım 2026
   'inci-kupeli-kiz-tablosu':
     'girl-with-a-pearl-earring-meaning',
@@ -113,7 +116,6 @@ const TEKIL_INGILIZCE = new Set([
   'details-and-story-of-perseus-sculpture',
   'another-day-in-panopticon-and-we-are-not-doing-well-2',
   'what-is-doodle-art',
-  'van-goghs-starry-night',
   'candlelight-painter-petrus-van-schendel',
   'frida-kahlo-frieda-and-diego-rivera',
   'art-and-soul',
