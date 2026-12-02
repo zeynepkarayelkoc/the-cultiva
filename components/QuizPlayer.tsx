@@ -6,6 +6,7 @@ import {
   Quiz, QuizOutcome, puanHesapla, bilgiSonucu, kisilikSonucu, VARSAYILAN_RENK,
 } from '@/lib/quiz'
 import { METIN, sayiYerel, testListeYolu, testYolu } from '@/lib/i18n'
+import { olay } from '@/lib/olcum'
 
 type Durum = 'giris' | 'soru' | 'sonuc'
 
@@ -48,6 +49,7 @@ export default function QuizPlayer({ quiz, siradaki = null }: { quiz: Quiz; sira
   const basla = () => {
     setDurum('soru'); setI(0); setDogru(0); setAnahtarlar([]); setSecili(null); setSaniye(0)
     sayacRef.current = setInterval(() => setSaniye(s => s + 1), 1000)
+    olay('quiz_start', { quiz_slug: quiz.slug, quiz_type: quiz.type, quiz_lang: quiz.lang ?? 'tr' })
 
     // Çözülme sayacı. Eskiden sayfa render'ında artıyordu ama quizzes tablosuna
     // yazma yetkisi sadece adminde olduğu için gerçek ziyaretçilerde hiç
@@ -75,6 +77,8 @@ export default function QuizPlayer({ quiz, siradaki = null }: { quiz: Quiz; sira
     if (i + 1 < sorular.length) { setI(i + 1); setSecili(null); return }
     if (sayacRef.current) clearInterval(sayacRef.current)
     setDurum('sonuc')
+    const son = bilgi ? bilgiSonucu(quiz.quiz_outcomes, dogru) : kisilikSonucu(quiz.quiz_outcomes, anahtarlar)
+    olay('quiz_complete', { quiz_slug: quiz.slug, quiz_type: quiz.type, quiz_lang: quiz.lang ?? 'tr', result: son?.title ?? null, correct: bilgi ? dogru : null, duration_sec: saniye })
     await kaydet()
   }
 
@@ -96,6 +100,7 @@ export default function QuizPlayer({ quiz, siradaki = null }: { quiz: Quiz; sira
 
   // Paylaşma: cihaz destekliyorsa sistem paylaşım penceresi, yoksa panoya kopyala
   const paylas = async () => {
+    olay('share', { method: typeof navigator !== 'undefined' && 'share' in navigator ? 'native' : 'clipboard', content_type: 'quiz', item_id: quiz.slug })
     const adres = window.location.href
     const baslik = bilgi
       ? t.paylasBilgi(quiz.title, dogru, sorular.length)
@@ -308,7 +313,7 @@ export default function QuizPlayer({ quiz, siradaki = null }: { quiz: Quiz; sira
 
       {/* Sıradaki test: sonucu gören okuru benzer bir teste geçir */}
       {siradaki && (
-        <Link href={testYolu(siradaki.slug, dil)} style={{
+        <Link href={testYolu(siradaki.slug, dil)} onClick={() => olay('next_quiz_click', { from: quiz.slug, to: siradaki.slug })} style={{
           display: 'block', marginTop: '1.4rem', padding: '1rem 1.2rem', borderRadius: 12,
           background: 'var(--terra)', color: '#fff', textDecoration: 'none', textAlign: 'left',
         }}>

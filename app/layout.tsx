@@ -9,6 +9,13 @@ import { SITE_ADRES } from '@/lib/seo'
 // public/ads.txt ile aynı olmalı.
 const ADSENSE_PUBLISHER_ID = 'ca-pub-8048861879926764'
 
+// Google Analytics 4 (eski loveinartsz mülkü, akış thecultiva.com'u da ölçer)
+const GA_ID = 'G-P101RRVZ7Y'
+
+// Onay modu: AEA, Birleşik Krallık ve İsviçre'de reklam/ölçüm çerezleri onay gelene
+// kadar kapalı. Onayı AdSense'in Gizlilik ve mesajlaşma (CMP) mesajı günceller.
+const ONAY_BOLGELERI = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
+
 // Başlık, açıklama ve site ikonu panelden (Ayarlar) yönetilir.
 export async function generateMetadata(): Promise<Metadata> {
   const a = await siteAyarlari()
@@ -62,6 +69,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="tr">
       <head>
+        {/* Google Analytics 4 + onay modu (consent mode v2) */}
+        <script dangerouslySetInnerHTML={{ __html: `
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:${JSON.stringify(ONAY_BOLGELERI)},wait_for_update:500});
+gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+gtag('js',new Date());gtag('config','${GA_ID}');` }} />
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
         {/* Google AdSense. Düz <script>: AdSense'in doğrulama taraması kodu
             ham HTML'de görmek istiyor; next/script bunu sonradan ekliyordu. */}
         <script
