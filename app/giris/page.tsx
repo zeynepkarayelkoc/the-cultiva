@@ -5,7 +5,7 @@ import { createClient } from '@/lib/supabase/client'
 import Link from 'next/link'
 
 export default function GirisPage() {
-  const [mode, setMode] = useState<'giris' | 'kayit'>('giris')
+  const [mode, setMode] = useState<'giris' | 'kayit' | 'sifre'>('giris')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [name, setName] = useState('')
@@ -25,6 +25,18 @@ export default function GirisPage() {
   const handle = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true); setError(''); setSuccess('')
+
+    if (mode === 'sifre') {
+      // Şifre sıfırlama e-postası. Bağlantı /auth/callback'e (type=recovery) gelir,
+      // oturum açılır ve /sifre-yenile sayfasına geçilir.
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/auth/callback?next=/sifre-yenile`,
+      })
+      if (error) setError('Şu an e-posta gönderilemedi, birazdan tekrar dene.')
+      else setSuccess('Bu adrese kayıtlı bir hesap varsa şifre sıfırlama bağlantısı gönderdik. E-postanı kontrol et.')
+      setLoading(false)
+      return
+    }
 
     if (mode === 'giris') {
       const { error } = await supabase.auth.signInWithPassword({ email, password })
@@ -61,7 +73,7 @@ export default function GirisPage() {
             The Cultiva
           </Link>
           <p style={{ fontSize: '0.82rem', color: 'var(--muted)', marginTop: '0.4rem' }}>
-            {mode === 'giris' ? 'Hesabına giriş yap' : 'Yeni hesap oluştur'}
+            {mode === 'giris' ? 'Hesabına giriş yap' : mode === 'kayit' ? 'Yeni hesap oluştur' : 'Şifreni sıfırla'}
           </p>
         </div>
 
@@ -93,10 +105,17 @@ export default function GirisPage() {
             type="email" placeholder="e-posta" value={email} onChange={e => setEmail(e.target.value)}
             required style={inputStyle}
           />
-          <input
-            type="password" placeholder="şifre" value={password} onChange={e => setPassword(e.target.value)}
-            required minLength={6} style={inputStyle}
-          />
+          {mode !== 'sifre' && (
+            <input
+              type="password" placeholder="şifre" value={password} onChange={e => setPassword(e.target.value)}
+              required minLength={6} style={inputStyle}
+            />
+          )}
+          {mode === 'sifre' && (
+            <p style={{ fontSize: '0.8rem', color: 'var(--muted)', lineHeight: 1.6, margin: 0 }}>
+              Hesabının e-posta adresini yaz, sana yeni şifre belirleme bağlantısı gönderelim.
+            </p>
+          )}
 
           {error && <p style={{ fontSize: '0.78rem', color: '#c0392b', textAlign: 'center' }}>{error}</p>}
           {success && <p style={{ fontSize: '0.78rem', color: 'var(--sage)', textAlign: 'center' }}>{success}</p>}
@@ -108,12 +127,24 @@ export default function GirisPage() {
             marginTop: '0.5rem', transition: 'background 0.2s',
             opacity: loading ? 0.7 : 1,
           }}>
-            {loading ? '...' : mode === 'giris' ? 'giriş yap' : 'kayıt ol'}
+            {loading ? '...' : mode === 'giris' ? 'giriş yap' : mode === 'kayit' ? 'kayıt ol' : 'bağlantı gönder'}
           </button>
         </form>
+
+        <p style={{ textAlign: 'center', marginTop: '1.2rem', fontSize: '0.78rem' }}>
+          {mode === 'sifre' ? (
+            <button type="button" onClick={() => { setMode('giris'); setError(''); setSuccess('') }} style={linkBtn}>← girişe dön</button>
+          ) : mode === 'giris' ? (
+            <button type="button" onClick={() => { setMode('sifre'); setError(''); setSuccess('') }} style={linkBtn}>şifremi unuttum</button>
+          ) : null}
+        </p>
       </div>
     </div>
   )
+}
+
+const linkBtn: React.CSSProperties = {
+  background: 'none', border: 'none', color: 'var(--muted)', textDecoration: 'underline', cursor: 'pointer', fontSize: '0.78rem', fontFamily: 'inherit',
 }
 
 const inputStyle: React.CSSProperties = {
