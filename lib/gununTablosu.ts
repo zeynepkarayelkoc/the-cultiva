@@ -474,8 +474,8 @@ export const TABLOLAR: Tablo[] = [
  }
 ]
 
-/** 1. gün: 3 Aralık 2026 (İstanbul saatiyle). */
-const BASLANGIC = Date.UTC(2026, 11, 3)
+/** 1. gün: 2 Aralık 2026 (İstanbul saatiyle). */
+const BASLANGIC = Date.UTC(2026, 11, 2)
 
 /** İstanbul'a göre bugünün oyun numarası (1'den başlar). */
 export function bugununNumarasi(simdi = new Date()): number {
