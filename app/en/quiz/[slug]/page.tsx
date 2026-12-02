@@ -37,7 +37,7 @@ export default async function EnQuizPage({ params }: { params: Promise<{ slug: s
   // Türkçe bir test bu adresle açılırsa asıl adresine gönder.
   if (quiz.lang !== 'en') permanentRedirect(`/test/${quiz.slug}`)
 
-  const digerTestler = await digerTestleriGetir(quiz.slug, 'en')
+  const digerTestler = await digerTestleriGetir(quiz, 'en')
   const sss = sikSorulanlar(quiz)
 
   return (
@@ -59,7 +59,7 @@ export default async function EnQuizPage({ params }: { params: Promise<{ slug: s
         {METIN.en.geriTestler}
       </Link>
       <div style={{ marginTop: '1.2rem' }}>
-        <QuizPlayer quiz={quiz} />
+        <QuizPlayer quiz={quiz} siradaki={digerTestler[0] ?? null} />
       </div>
 
       <TestSayfaIcerik quiz={quiz} digerTestler={digerTestler} />

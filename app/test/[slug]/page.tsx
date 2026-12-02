@@ -37,7 +37,7 @@ export default async function TestPage({ params }: { params: Promise<{ slug: str
   // İngilizce testlerin adresi /en/quiz/<slug>
   if (quiz.lang === 'en') permanentRedirect(`/en/quiz/${quiz.slug}`)
 
-  const digerTestler = await digerTestleriGetir(quiz.slug, 'tr')
+  const digerTestler = await digerTestleriGetir(quiz, 'tr')
 
   const sss = sikSorulanlar(quiz)
 
@@ -59,7 +59,7 @@ export default async function TestPage({ params }: { params: Promise<{ slug: str
         ← testler
       </Link>
       <div style={{ marginTop: '1.2rem' }}>
-        <QuizPlayer quiz={quiz} />
+        <QuizPlayer quiz={quiz} siradaki={digerTestler[0] ?? null} />
       </div>
 
       <TestSayfaIcerik quiz={quiz} digerTestler={digerTestler} />

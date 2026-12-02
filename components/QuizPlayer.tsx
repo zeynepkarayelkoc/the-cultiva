@@ -5,11 +5,11 @@ import { createClient } from '@/lib/supabase/client'
 import {
   Quiz, QuizOutcome, puanHesapla, bilgiSonucu, kisilikSonucu, VARSAYILAN_RENK,
 } from '@/lib/quiz'
-import { METIN, sayiYerel, testListeYolu } from '@/lib/i18n'
+import { METIN, sayiYerel, testListeYolu, testYolu } from '@/lib/i18n'
 
 type Durum = 'giris' | 'soru' | 'sonuc'
 
-export default function QuizPlayer({ quiz }: { quiz: Quiz }) {
+export default function QuizPlayer({ quiz, siradaki = null }: { quiz: Quiz; siradaki?: { slug: string; title: string } | null }) {
   /*
     Oturum kontrolü burada, istemcide yapılıyor. Eskiden sunucu tarafında
     yapılıp prop olarak geliyordu ama oturum okumak çerez okumak demek ve
@@ -305,6 +305,21 @@ export default function QuizPlayer({ quiz }: { quiz: Quiz }) {
           {t.baskaTest}
         </Link>
       </div>
+
+      {/* Sıradaki test: sonucu gören okuru benzer bir teste geçir */}
+      {siradaki && (
+        <Link href={testYolu(siradaki.slug, dil)} style={{
+          display: 'block', marginTop: '1.4rem', padding: '1rem 1.2rem', borderRadius: 12,
+          background: 'var(--terra)', color: '#fff', textDecoration: 'none', textAlign: 'left',
+        }}>
+          <span style={{ display: 'block', fontSize: '0.65rem', letterSpacing: '0.14em', textTransform: 'uppercase', opacity: 0.85 }}>
+            {dil === 'en' ? 'Next quiz' : 'Sıradaki test'}
+          </span>
+          <span style={{ display: 'block', fontFamily: "'Playfair Display', serif", fontSize: '1.15rem', marginTop: 2 }}>
+            {siradaki.title} →
+          </span>
+        </Link>
+      )}
 
       {tr && <div style={{ fontSize: '0.78rem', color: 'var(--muted)', marginTop: '1.2rem' }}>
         {girisYapti === false
