@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     baslik: quiz.title,
     aciklama: quiz.description ?? METIN.en.varsayilanAciklama(quiz.title),
     yol: `/en/quiz/${quiz.slug}`,
-    gorsel: quiz.cover_url,
+    gorsel: quiz.cover_url ?? `/og/test/${quiz.slug}`,
     dil: 'en',
   })
 }

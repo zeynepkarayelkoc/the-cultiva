@@ -101,7 +101,10 @@ export default function QuizPlayer({ quiz, siradaki = null }: { quiz: Quiz; sira
   // Paylaşma: cihaz destekliyorsa sistem paylaşım penceresi, yoksa panoya kopyala
   const paylas = async () => {
     olay('share', { method: typeof navigator !== 'undefined' && 'share' in navigator ? 'native' : 'clipboard', content_type: 'quiz', item_id: quiz.slug })
-    const adres = window.location.href
+    // Sonuç sayfası bağlantısı: önizlemede "Ben X çıktım" kartı görünsün (bkz. lib/sonucPaylasim.tsx)
+    const adres = sonuc?.id
+      ? `${window.location.origin}${dil === 'en' ? `/en/quiz/${quiz.slug}/result/${sonuc.id}` : `/test/${quiz.slug}/sonuc/${sonuc.id}`}`
+      : window.location.href
     const baslik = bilgi
       ? t.paylasBilgi(quiz.title, dogru, sorular.length)
       : t.paylasKisilik(quiz.title, sonuc?.title ?? '')
