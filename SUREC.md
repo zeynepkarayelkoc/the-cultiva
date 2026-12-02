@@ -40,6 +40,7 @@ Son güncelleme: 2 Aralık 2026
 | AdSense | yayıncı kimliği `ca-pub-8048861879926764`, site doğrulandı, **inceleme istendi (1 Aralık 2026)**. Ödeme bilgisi kullanıcı tarafından eklenecek. |
 | Google Analytics 4 | Mülk "The Cultiva" (eski loveinartsz), ölçüm kimliği `G-P101RRVZ7Y`, akış https://www.thecultiva.com |
 | Keyword Planner | Google Ads hesabı "Okullar Ne Zaman Açılacak" (942-947-3931, ocid=6581377672). Hacimler aralık olarak geliyor. |
+| Üyelik e-postaları | Resend (bölge Tokyo) → Supabase SMTP entegrasyonu, gönderen `The Cultiva <merhaba@thecultiva.com>`. DNS (GoDaddy): resend._domainkey TXT, send + rsend CNAME. Kayıt doğrulama şablonu Türkçe ve `{{ .SiteURL }}/auth/callback?token_hash=…&type=email` bağlantılı (her cihazda çalışır). Supabase Site URL: https://www.thecultiva.com |
 | İletişim e-postası | iletisim@thecultiva.com (sayfada yazıyor, kullanıcı henüz açmadı; değişirse `components/BilgiSayfasi.tsx`) |
 
 ## 4. Nasıl yapıyoruz (tarifler)
