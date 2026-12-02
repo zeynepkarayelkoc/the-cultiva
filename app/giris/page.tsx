@@ -17,9 +17,9 @@ export default function GirisPage() {
 
   // /auth/callback doğrulamayı tamamlayamazsa buraya ?dogrulama=hata ile döner
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('dogrulama') === 'hata') {
-      setError('Doğrulama bağlantısının süresi dolmuş ya da daha önce kullanılmış. E-postan doğrulandıysa doğrudan giriş yapabilirsin.')
-    }
+    const d = new URLSearchParams(window.location.search).get('dogrulama')
+    if (d === 'tamam') setSuccess('E-postan doğrulandı. Şimdi e-posta ve şifrenle giriş yapabilirsin.')
+    else if (d === 'hata') setError('Doğrulama bağlantısının süresi dolmuş ya da daha önce kullanılmış. E-postan doğrulandıysa doğrudan giriş yapabilirsin; olmadıysa yeniden kayıt ol, yeni bağlantı gelsin.')
   }, [])
 
   const handle = async (e: React.FormEvent) => {

@@ -20,18 +20,23 @@ export async function GET(req: NextRequest) {
   const hedef = sonra.startsWith('/') ? sonra : '/panel'
 
   const supabase = await createClient()
-  let hata: string | null = null
 
   if (code) {
     const { error } = await supabase.auth.exchangeCodeForSession(code)
-    hata = error?.message ?? null
-  } else if (tokenHash && type) {
-    const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type })
-    hata = error?.message ?? null
-  } else {
-    hata = 'eksik'
+    if (!error) return NextResponse.redirect(new URL(hedef, url.origin))
+    // Supabase bize ?code= ile döndüyse e-posta ZATEN doğrulanmıştır; yalnızca oturum
+    // açılamadı. En sık nedeni: bağlantının kayıt olunan tarayıcıdan farklı bir yerde
+    // (telefondaki e-posta uygulaması, Gmail'in iç tarayıcısı) açılması. Kullanıcıyı
+    // "doğrulandı, giriş yap" mesajıyla giriş sayfasına gönder.
+    return NextResponse.redirect(new URL('/giris?dogrulama=tamam', url.origin))
   }
 
-  if (hata) return NextResponse.redirect(new URL('/giris?dogrulama=hata', url.origin))
-  return NextResponse.redirect(new URL(hedef, url.origin))
+  if (tokenHash && type) {
+    const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type })
+    if (!error) return NextResponse.redirect(new URL(hedef, url.origin))
+  }
+
+  // Gerçek hata (süresi dolmuş/kullanılmış bağlantı). Supabase hatayı #error=... ile
+  // gönderebilir; yönlendirmede # kısmı korunur, giriş sayfası okur.
+  return NextResponse.redirect(new URL('/giris?dogrulama=hata', url.origin))
 }
