@@ -105,7 +105,7 @@ export default async function Home() {
               {/* Başlık */}
               <div className="editorial-col-header">
                 <h2 className="editorial-col-title">{label}</h2>
-                <Link href={`/${slug}`} className="editorial-col-link">
+                <Link href={`/${slug}`} className="editorial-col-link" aria-label={`Tüm ${label} yazıları`}>
                   tümü →
                 </Link>
               </div>
@@ -113,7 +113,7 @@ export default async function Home() {
 
               {/* Featured görsel */}
               {featured && (
-                <Link href={`/yazi/${featured.slug}`} className="editorial-img-link">
+                <Link href={`/yazi/${featured.slug}`} className="editorial-img-link" aria-label={featured.title}>
                   <div
                     className="editorial-img"
                     style={{
