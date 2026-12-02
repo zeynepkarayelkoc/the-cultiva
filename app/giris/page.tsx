@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import Link from 'next/link'
@@ -15,6 +15,13 @@ export default function GirisPage() {
   const router = useRouter()
   const supabase = createClient()
 
+  // /auth/callback doğrulamayı tamamlayamazsa buraya ?dogrulama=hata ile döner
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('dogrulama') === 'hata') {
+      setError('Doğrulama bağlantısının süresi dolmuş ya da daha önce kullanılmış. E-postan doğrulandıysa doğrudan giriş yapabilirsin.')
+    }
+  }, [])
+
   const handle = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true); setError(''); setSuccess('')
@@ -26,10 +33,14 @@ export default function GirisPage() {
     } else {
       const { error } = await supabase.auth.signUp({
         email, password,
-        options: { data: { full_name: name } }
+        options: {
+          data: { full_name: name },
+          // Doğrulama bağlantısı siteye dönsün (bkz. app/auth/callback/route.ts)
+          emailRedirectTo: `${window.location.origin}/auth/callback`,
+        }
       })
       if (error) setError(error.message)
-      else setSuccess('Kayıt başarılı! E-postanı doğrula.')
+      else setSuccess('Kayıt başarılı! E-postana gelen bağlantıya tıkla. Göremiyorsan Spam/Gereksiz klasörüne bak.')
     }
     setLoading(false)
   }
