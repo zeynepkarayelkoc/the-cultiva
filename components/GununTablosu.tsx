@@ -175,7 +175,7 @@ export default function GununTablosu() {
           <p style={{ fontSize: '0.72rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--terra)', margin: '0 0 0.3rem' }}>
             {durum.kazandi ? `${durum.tahminler.length}. tahminde bildin` : 'Cevap'}
           </p>
-          <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: '1.7rem', fontWeight: 500, margin: '0 0 0.4rem' }}>{tablo.tr}</h2>
+          <h2 style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: '1.7rem', fontWeight: 500, margin: '0 0 0.4rem' }}>{tablo.tr}</h2>
           <p style={{ fontSize: '0.9rem', color: 'var(--muted)', margin: '0 0 1rem' }}>{tablo.sanatci} · {tablo.yil} · {tablo.muze}</p>
           {tablo.yazi && (
             <p style={{ margin: '0 0 1rem' }}>
@@ -188,7 +188,7 @@ export default function GununTablosu() {
           <div style={{ display: 'flex', justifyContent: 'space-around', marginTop: '1.3rem', textAlign: 'center' }}>
             {[['oynanan', ist.oynanan], ['bilinen %', ist.oynanan ? Math.round((ist.kazanilan / ist.oynanan) * 100) : 0], ['seri', ist.seri], ['en iyi seri', ist.enIyiSeri]].map(([k, v]) => (
               <div key={String(k)}>
-                <div style={{ fontFamily: "'Playfair Display', serif", fontSize: '1.4rem' }}>{v}</div>
+                <div style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: '1.4rem' }}>{v}</div>
                 <div style={{ fontSize: '0.62rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--muted)' }}>{k}</div>
               </div>
             ))}

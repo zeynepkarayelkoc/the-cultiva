@@ -121,7 +121,7 @@ function SonucKarti({ sonuc, kisilik, dil }: { sonuc: QuizOutcome; kisilik: bool
       marginBottom: '0.7rem',
     }}>
       <h3 style={{
-        fontFamily: "'Playfair Display', serif",
+        fontFamily: "var(--font-playfair), 'Playfair Display', serif",
         fontSize: '1.05rem', fontWeight: 500, margin: '0 0 0.3rem',
       }}>
         {sonuc.title}
@@ -238,7 +238,7 @@ export default function TestSayfaIcerik({ quiz, digerTestler }: Props) {
 }
 
 const baslik: React.CSSProperties = {
-  fontFamily: "'Playfair Display', serif",
+  fontFamily: "var(--font-playfair), 'Playfair Display', serif",
   fontSize: '1.35rem',
   fontWeight: 500,
   margin: '0 0 0.8rem',

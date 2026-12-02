@@ -23,7 +23,7 @@ export async function EnQuizListesi({ sayfa }: { sayfa: number }) {
   return (
     <div lang="en" style={{ maxWidth: 1080, margin: '0 auto', padding: '3rem 1.5rem 5rem' }}>
       <BelgeDili dil="en" />
-      <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(1.9rem, 5vw, 2.6rem)', fontWeight: 400, marginBottom: '0.4rem' }}>
+      <h1 style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: 'clamp(1.9rem, 5vw, 2.6rem)', fontWeight: 400, marginBottom: '0.4rem' }}>
         Quizzes
       </h1>
       <p style={{ color: 'var(--muted)', fontSize: '0.95rem', margin: '0 0 2.5rem' }}>

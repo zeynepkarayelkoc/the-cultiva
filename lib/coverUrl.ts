@@ -28,3 +28,21 @@ export function coverStyle(post: { cover_url?: string | null; category?: string 
     backgroundColor: '#e9e2d6',
   }
 }
+
+/*
+  Kapak görseli için mobil dostu srcset. Yazı sayfasının en büyük öğesi (LCP) kapak;
+  eskiden CSS arka planıydı, tarayıcı onu geç keşfediyor ve telefona 1280 piksellik
+  dosyayı indiriyordu (PageSpeed mobil LCP 8,4 sn). Bilinen kaynaklarda küçük boyutlar:
+  - Wikimedia: /thumb/.../960px-... -> 500, 960, 1280 (standart adımlar; ara boyutlar reddediliyor)
+  - Unsplash: ?w= parametresi
+*/
+export function kapakSrcSet(url: string): string | undefined {
+  const w = url.match(/^(https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/thumb\/.+\/)(\d+)px-([^/]+)$/)
+  if (w && Number(w[2]) >= 960) return [500, 960, 1280].map(n => `${w[1]}${n}px-${w[3]} ${n}w`).join(', ')
+  if (/^https:\/\/images\.unsplash\.com\//.test(url)) {
+    const temel = url.replace(/([?&])w=\d+/, '$1').replace(/[?&]$/, '').replace('?&', '?')
+    const ek = temel.includes('?') ? '&' : '?'
+    return [640, 1200].map(n => `${temel}${ek}w=${n} ${n}w`).join(', ')
+  }
+  return undefined
+}

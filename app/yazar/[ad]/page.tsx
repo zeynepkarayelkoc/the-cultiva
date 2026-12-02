@@ -126,7 +126,7 @@ export default async function YazarPage({ params }: { params: Promise<{ ad: stri
                   textTransform: 'uppercase', color: colors[post.category] ?? '#8b2635',
                   fontWeight: 700, marginBottom: '0.6rem',
                 }}>{labels[post.category] ?? post.category}</span>
-                <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: '1.1rem', fontWeight: 400, lineHeight: 1.35, marginBottom: '0.6rem' }}>
+                <h2 style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: '1.1rem', fontWeight: 400, lineHeight: 1.35, marginBottom: '0.6rem' }}>
                   {post.title}
                 </h2>
                 <p style={{ fontSize: '0.82rem', color: 'var(--muted)', lineHeight: 1.7, marginBottom: '0.8rem' }}>

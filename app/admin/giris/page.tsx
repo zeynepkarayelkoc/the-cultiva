@@ -40,7 +40,7 @@ export default function AdminGirisPage() {
         borderRadius: 20, padding: '3rem 2.5rem',
       }}>
         <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-          <Link href="/" style={{ fontFamily: "'Playfair Display', serif", fontStyle: 'italic', fontSize: '1.4rem', color: '#b5734a' }}>
+          <Link href="/" style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontStyle: 'italic', fontSize: '1.4rem', color: '#b5734a' }}>
             The Cultiva
           </Link>
           <p style={{ fontSize: '0.75rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(245,232,208,0.4)', marginTop: '0.5rem' }}>

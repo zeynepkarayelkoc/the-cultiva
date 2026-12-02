@@ -251,7 +251,7 @@ export default function YeniYaziPage() {
               width: '100%', background: 'transparent', border: 'none',
               borderBottom: '1px solid #e4ddd1',
               color: '#2c2419', outline: 'none', resize: 'none',
-              fontFamily: "'Playfair Display',serif", fontStyle: 'italic',
+              fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontStyle: 'italic',
               fontSize: 'clamp(1.8rem,4vw,2.8rem)', lineHeight: 1.2,
               paddingBottom: '1rem', marginBottom: '1.5rem',
             }}
@@ -388,7 +388,7 @@ export default function YeniYaziPage() {
             ) : (
               <div className="post-content" style={{ minHeight: 420, padding: '2rem', background: '#fff', border: '1px solid #e4ddd1', color: '#2c2419', borderRadius: 10 }}>
                 {coverUrl && <img src={coverUrl} alt="" style={{ width: '100%', height: 300, objectFit: 'cover', borderRadius: 10, marginBottom: '2rem' }} />}
-                <h1 style={{ fontFamily: "'Playfair Display',serif", fontSize: '2rem', marginBottom: '1rem' }}>{title || 'Başlık yok'}</h1>
+                <h1 style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: '2rem', marginBottom: '1rem' }}>{title || 'Başlık yok'}</h1>
                 <div dangerouslySetInnerHTML={{ __html: contentHtml || '<p style="color:#a89c8c">İçerik yok</p>' }} />
               </div>
             )}

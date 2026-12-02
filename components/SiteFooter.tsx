@@ -15,7 +15,7 @@ export default function SiteFooter() {
   return (
     <footer style={{ background: '#ede6d8', borderTop: '1px solid rgba(42,31,24,0.1)', padding: '2.5rem' }}>
       <div className="site-footer" style={{ maxWidth: 1100, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
-        <span style={{ fontFamily: "'Playfair Display', serif", fontStyle: 'italic', color: '#8b2635', fontSize: '1.1rem' }}>The Cultiva</span>
+        <span style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontStyle: 'italic', color: '#8b2635', fontSize: '1.1rem' }}>The Cultiva</span>
         <p style={{ fontSize: '0.72rem', color: 'rgba(42,31,24,0.5)' }}>
           © 2026 The Cultiva · {en ? 'art, life & travel' : 'yaşam, sanat & seyahat'}
         </p>

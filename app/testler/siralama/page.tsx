@@ -52,7 +52,7 @@ export default async function SiralamaPage() {
         ← testler
       </Link>
 
-      <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(1.9rem, 5vw, 2.4rem)', fontWeight: 400, margin: '1.2rem 0 0.4rem' }}>
+      <h1 style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: 'clamp(1.9rem, 5vw, 2.4rem)', fontWeight: 400, margin: '1.2rem 0 0.4rem' }}>
         Şampiyonluk tablosu
       </h1>
       <p style={{ color: 'var(--muted)', fontSize: '0.92rem', marginBottom: '2rem' }}>
@@ -72,7 +72,7 @@ export default async function SiralamaPage() {
                 background: ben ? 'rgba(181,115,74,0.07)' : 'transparent',
               }}>
                 <span style={{
-                  width: 26, textAlign: 'center', fontFamily: "'Playfair Display', serif",
+                  width: 26, textAlign: 'center', fontFamily: "var(--font-playfair), 'Playfair Display', serif",
                   fontSize: '1.05rem', color: idx < 3 ? madalya[idx] : 'var(--muted)',
                   fontWeight: idx < 3 ? 700 : 400,
                 }}>{idx + 1}</span>
@@ -88,7 +88,7 @@ export default async function SiralamaPage() {
                 <span style={{ fontSize: '0.75rem', color: 'var(--muted)', whiteSpace: 'nowrap' }}>
                   {s.test} test · %{s.toplam ? Math.round(s.dogru / s.toplam * 100) : 0}
                 </span>
-                <span style={{ fontFamily: "'Playfair Display', serif", fontSize: '1.1rem', minWidth: 64, textAlign: 'right' }}>
+                <span style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: '1.1rem', minWidth: 64, textAlign: 'right' }}>
                   {s.puan.toLocaleString('tr-TR')}
                 </span>
               </div>

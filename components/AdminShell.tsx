@@ -44,7 +44,7 @@ export default function AdminShell({
         }}
       >
         <div style={{ padding: '18px 18px 14px', borderBottom: `1px solid ${T.border}` }}>
-          <div style={{ fontFamily: "'Playfair Display', serif", fontStyle: 'italic', color: T.terra, fontSize: '1.05rem' }}>
+          <div style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontStyle: 'italic', color: T.terra, fontSize: '1.05rem' }}>
             The Cultiva
           </div>
           <div style={{ fontSize: '0.68rem', color: T.faint, marginTop: 2, letterSpacing: '0.08em' }}>
@@ -106,7 +106,7 @@ export default function AdminShell({
             borderBottom: `1px solid ${T.border}`,
           }}
         >
-          <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: '1.4rem', fontWeight: 400, margin: 0 }}>
+          <h1 style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: '1.4rem', fontWeight: 400, margin: 0 }}>
             {title}
           </h1>
           {action}

@@ -316,7 +316,7 @@ export default function RichEditor({ editorRef, onChange, onUpload, minHeight = 
           borderRadius: imgSecili ? 0 : '0 0 10px 10px',
           color: '#2c2419',
           outline: 'none',
-          fontFamily: "'Open Sans', sans-serif",
+          fontFamily: "var(--font-open-sans), 'Open Sans', sans-serif",
           fontSize: '1.05rem',
           lineHeight: 1.85,
         }}
@@ -327,7 +327,7 @@ export default function RichEditor({ editorRef, onChange, onUpload, minHeight = 
         .yazi-editor:empty:before{content:attr(data-placeholder);color:#a89c8c;pointer-events:none}
         .yazi-editor p{margin:0 0 1.4rem}
         .yazi-editor h2,.yazi-editor h3,.yazi-editor h4{
-          font-family:'Playfair Display',serif;font-weight:500;line-height:1.3;
+          font-family:var(--font-playfair),'Playfair Display',serif;font-weight:500;line-height:1.3;
           color:#2c2419;margin:2.4rem 0 1rem}
         .yazi-editor h2{font-size:1.6rem}
         .yazi-editor h3{font-size:1.35rem}

@@ -143,7 +143,7 @@ export default async function Home() {
           display: 'flex', justifyContent: 'space-between', alignItems: 'baseline',
           marginBottom: '2.5rem', borderBottom: '1px solid var(--border)', paddingBottom: '1rem',
         }}>
-          <h2 style={{ fontSize: '1.6rem', color: '#2a1f18', fontFamily: "'Playfair Display', serif" }}>
+          <h2 style={{ fontSize: '1.6rem', color: '#2a1f18', fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}>
             Son Yazılar
           </h2>
           <Link href="/yasam" style={{ fontSize: '0.75rem', color: '#8b2635', letterSpacing: '0.08em' }}>
@@ -172,7 +172,7 @@ export default async function Home() {
                   {categoryLabels[post.category]}
                 </span>
                 <h3 style={{
-                  fontFamily: "'Playfair Display', serif",
+                  fontFamily: "var(--font-playfair), 'Playfair Display', serif",
                   fontSize: '1rem', fontWeight: 400, lineHeight: 1.35,
                   marginBottom: '0.6rem', color: '#2a1f18',
                 }}>

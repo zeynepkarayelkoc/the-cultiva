@@ -151,7 +151,7 @@ export default function QuizPlayer({ quiz, siradaki = null }: { quiz: Quiz; sira
         <div style={{ fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--terra)', marginBottom: '0.7rem' }}>
           {bilgi ? t.bilgiTesti : t.kisilikTesti}
         </div>
-        <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(1.5rem, 4vw, 2.1rem)', fontWeight: 400, lineHeight: 1.25, marginBottom: '0.8rem' }}>
+        <h1 style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: 'clamp(1.5rem, 4vw, 2.1rem)', fontWeight: 400, lineHeight: 1.25, marginBottom: '0.8rem' }}>
           {quiz.title}
         </h1>
         {quiz.description && (
@@ -194,7 +194,7 @@ export default function QuizPlayer({ quiz, siradaki = null }: { quiz: Quiz; sira
           }} />
         )}
 
-        <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: '1.35rem', fontWeight: 400, lineHeight: 1.4, marginBottom: soru.hint ? '0.4rem' : '1.2rem' }}>
+        <h2 style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: '1.35rem', fontWeight: 400, lineHeight: 1.4, marginBottom: soru.hint ? '0.4rem' : '1.2rem' }}>
           {soru.text}
         </h2>
         {soru.hint && (
@@ -263,7 +263,7 @@ export default function QuizPlayer({ quiz, siradaki = null }: { quiz: Quiz; sira
         <div style={{
           width: 96, height: 96, margin: '0 auto 1rem', borderRadius: '50%', background: renk,
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          color: '#fff', fontFamily: "'Playfair Display', serif", fontSize: '1.9rem',
+          color: '#fff', fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: '1.9rem',
         }}>
           {dogru}/{sorular.length}
         </div>
@@ -277,7 +277,7 @@ export default function QuizPlayer({ quiz, siradaki = null }: { quiz: Quiz; sira
       <div style={{ fontSize: '0.68rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: renk, marginBottom: '0.5rem' }}>
         {t.sonucun}
       </div>
-      <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: '1.7rem', fontWeight: 400, marginBottom: '0.7rem' }}>
+      <h2 style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: '1.7rem', fontWeight: 400, marginBottom: '0.7rem' }}>
         {sonuc?.title ?? (bilgi ? `${dogru}/${sorular.length} ${t.dogruKisa}` : t.sonuc)}
       </h2>
       {sonuc?.description && (
@@ -290,7 +290,7 @@ export default function QuizPlayer({ quiz, siradaki = null }: { quiz: Quiz; sira
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.7rem', maxWidth: 380, margin: '0 auto 1.5rem' }}>
           {[[t.puan, puan], [t.sure, `${saniye} ${t.sn}`], [t.dogru, t.yuzde(Math.round(dogru / sorular.length * 100))]].map(([k, v]) => (
             <div key={k as string} style={{ background: 'var(--cream, #f5f0e8)', borderRadius: 10, padding: '0.8rem 0.4rem' }}>
-              <div style={{ fontFamily: "'Playfair Display', serif", fontSize: '1.25rem' }}>{v}</div>
+              <div style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: '1.25rem' }}>{v}</div>
               <div style={{ fontSize: '0.62rem', color: 'var(--muted)', letterSpacing: '0.12em', textTransform: 'uppercase', marginTop: 2 }}>{k}</div>
             </div>
           ))}
@@ -323,7 +323,7 @@ export default function QuizPlayer({ quiz, siradaki = null }: { quiz: Quiz; sira
           <span style={{ display: 'block', fontSize: '0.65rem', letterSpacing: '0.14em', textTransform: 'uppercase', opacity: 0.85 }}>
             {dil === 'en' ? 'Next quiz' : 'Sıradaki test'}
           </span>
-          <span style={{ display: 'block', fontFamily: "'Playfair Display', serif", fontSize: '1.15rem', marginTop: 2 }}>
+          <span style={{ display: 'block', fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: '1.15rem', marginTop: 2 }}>
             {siradaki.title} →
           </span>
         </Link>

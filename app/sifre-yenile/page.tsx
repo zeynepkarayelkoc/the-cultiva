@@ -39,7 +39,7 @@ export default function SifreYenilePage() {
     <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem', background: 'var(--bg)' }}>
       <div style={{ width: '100%', maxWidth: 420, background: 'white', borderRadius: 20, padding: '3rem 2.5rem', border: '1px solid var(--border)', boxShadow: '0 8px 40px rgba(0,0,0,0.06)' }}>
         <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-          <Link href="/" style={{ fontFamily: "'Playfair Display', serif", fontStyle: 'italic', fontSize: '1.5rem', color: 'var(--terra2)' }}>The Cultiva</Link>
+          <Link href="/" style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontStyle: 'italic', fontSize: '1.5rem', color: 'var(--terra2)' }}>The Cultiva</Link>
           <p style={{ fontSize: '0.82rem', color: 'var(--muted)', marginTop: '0.4rem' }}>Yeni şifre belirle</p>
         </div>
 

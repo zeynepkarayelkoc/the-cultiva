@@ -35,7 +35,7 @@ async function yazilariGetir(): Promise<EnYazi[]> {
 }
 
 const bolumBaslik: React.CSSProperties = {
-  fontFamily: "'Playfair Display', serif", fontSize: '1.6rem', fontWeight: 400, margin: '0 0 1.2rem',
+  fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: '1.6rem', fontWeight: 400, margin: '0 0 1.2rem',
 }
 
 export async function EnAnasayfa({ sayfa }: { sayfa: number }) {
@@ -49,7 +49,7 @@ export async function EnAnasayfa({ sayfa }: { sayfa: number }) {
       <JsonLd veri={siteSemasi(BASLIK, ACIKLAMA)} />
 
       <header style={{ marginBottom: '3rem', maxWidth: 720 }}>
-        <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: 400, lineHeight: 1.15, marginBottom: '0.8rem' }}>
+        <h1 style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: 400, lineHeight: 1.15, marginBottom: '0.8rem' }}>
           Art, myth and culture, explained
         </h1>
         <p style={{ color: 'var(--muted)', fontSize: '1rem', lineHeight: 1.7, margin: 0 }}>

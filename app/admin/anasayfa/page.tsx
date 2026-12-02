@@ -213,7 +213,7 @@ export default function AnasayfaYonetimi() {
 
                   {/* Başlık */}
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontSize: '0.88rem', fontFamily: "'Playfair Display', serif", whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    <div style={{ fontSize: '0.88rem', fontFamily: "var(--font-playfair), 'Playfair Display', serif", whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {post.title}
                     </div>
                     <div style={{ fontSize: '0.65rem', color: catColor[post.category] ?? '#b5734a', marginTop: 2, letterSpacing: '0.1em', textTransform: 'uppercase' }}>

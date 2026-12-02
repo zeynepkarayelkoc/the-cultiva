@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import { Open_Sans, Playfair_Display } from 'next/font/google'
 import './globals.css'
 import SiteChrome from '@/components/SiteChrome'
 import SiteFooter from '@/components/SiteFooter'
@@ -7,6 +8,12 @@ import { SITE_ADRES } from '@/lib/seo'
 
 // Google AdSense yayıncı kimliği (hesap: adsense.google.com, pub-8048861879926764).
 // public/ads.txt ile aynı olmalı.
+// Yazı tipleri siteyle birlikte sunuluyor (next/font). Eskiden globals.css'te
+// Google Fonts @import vardı: mobilde CSS -> fonts.googleapis -> fonts.gstatic
+// zinciri ilk boyamayı ~2 sn geciktiriyordu.
+const openSans = Open_Sans({ subsets: ['latin', 'latin-ext'], weight: ['300', '400', '500', '600'], style: ['normal', 'italic'], display: 'swap', variable: '--font-open-sans' })
+const playfair = Playfair_Display({ subsets: ['latin', 'latin-ext'], weight: ['400', '500'], style: ['normal', 'italic'], display: 'swap', variable: '--font-playfair' })
+
 const ADSENSE_PUBLISHER_ID = 'ca-pub-8048861879926764'
 
 // Google Analytics 4 (eski loveinartsz mülkü, akış thecultiva.com'u da ölçer)
@@ -67,7 +74,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="tr">
+    <html lang="tr" className={`${openSans.variable} ${playfair.variable}`}>
       <head>
         {/* Google Analytics 4 + onay modu (consent mode v2) */}
         <script dangerouslySetInnerHTML={{ __html: `

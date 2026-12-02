@@ -59,7 +59,7 @@ export async function SonucSayfasi({ slug, id, dil }: { slug: string; id: string
         <p style={{ fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: renk, margin: '0 0 0.4rem' }}>
           {en ? 'A friend got' : 'Arkadaşının sonucu'}
         </p>
-        <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: '2.2rem', fontWeight: 500, margin: '0 0 1rem', lineHeight: 1.2 }}>
+        <h1 style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: '2.2rem', fontWeight: 500, margin: '0 0 1rem', lineHeight: 1.2 }}>
           {v.sonuc.title}
         </h1>
         {v.sonuc.description && (

@@ -10,7 +10,7 @@ import { authorSlug } from '@/lib/authorSlug'
 import { cleanContent } from '@/lib/cleanContent'
 import AdBanner from '@/components/AdBanner'
 import JsonLd from '@/components/JsonLd'
-import { coverUrl } from '@/lib/coverUrl'
+import { coverUrl, kapakSrcSet } from '@/lib/coverUrl'
 import { sayfaMetadata, makaleSemasi, kirintiSemasi, kisalt } from '@/lib/seo'
 import { yaziDili, ceviriSlug, dilAlternatifleri } from '@/lib/translations'
 import { METIN, KATEGORI_ADI, tarihYerel } from '@/lib/i18n'
@@ -124,11 +124,19 @@ export default async function YaziPage({ params }: { params: Promise<{ slug: str
       <div style={{
         height: '55vh', minHeight: 360,
         background: 'linear-gradient(135deg, #d4c0a0, #a08060)',
-        backgroundImage: `url(${coverUrl(post)})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
         position: 'relative', overflow: 'hidden',
       }}>
+        {/* Kapak <img> olarak: tarayıcı HTML'de hemen görüp öncelikle indirir; telefona küçük boyut gider */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={coverUrl(post)}
+          srcSet={kapakSrcSet(coverUrl(post))}
+          sizes="100vw"
+          alt=""
+          fetchPriority="high"
+          decoding="async"
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }}
+        />
         <div style={{
           position: 'absolute', inset: 0,
           background: 'linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(245,240,232,0.97) 100%)',
@@ -147,7 +155,7 @@ export default async function YaziPage({ params }: { params: Promise<{ slug: str
       {/* Content */}
       <div style={{ maxWidth: 720, margin: '-4rem auto 0', padding: '0 2.5rem 6rem', position: 'relative', zIndex: 2 }}>
         <h1 style={{
-          fontFamily: "'Playfair Display', serif",
+          fontFamily: "var(--font-playfair), 'Playfair Display', serif",
           fontSize: 'clamp(2rem, 5vw, 3.2rem)',
           fontWeight: 400, lineHeight: 1.15, letterSpacing: '-0.01em',
           marginBottom: '1.2rem',

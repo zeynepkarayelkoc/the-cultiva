@@ -234,7 +234,7 @@ export default function WelcomeScreen() {
           <button
             onClick={e => { e.stopPropagation(); enter() }}
             style={{
-              fontFamily: "'Open Sans', sans-serif", fontSize: '0.85rem',
+              fontFamily: "var(--font-open-sans), 'Open Sans', sans-serif", fontSize: '0.85rem',
               letterSpacing: '0.2em', textTransform: 'uppercase',
               color: '#1a0f08', background: 'rgba(240,210,150,0.92)',
               border: 'none', padding: '1rem 3rem',

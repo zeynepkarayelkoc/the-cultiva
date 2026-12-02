@@ -94,7 +94,7 @@ export async function KategoriListesi({ kategori, sayfa }: { kategori: string; s
                   ...coverStyle(post),
                 }} />
                 <div style={{ padding: '1.4rem' }}>
-                  <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: '1.1rem', fontWeight: 400, lineHeight: 1.35, marginBottom: '0.6rem' }}>
+                  <h2 style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: '1.1rem', fontWeight: 400, lineHeight: 1.35, marginBottom: '0.6rem' }}>
                     {post.title}
                   </h2>
                   <p style={{ fontSize: '0.82rem', color: 'var(--muted)', lineHeight: 1.7, marginBottom: '0.8rem' }}>

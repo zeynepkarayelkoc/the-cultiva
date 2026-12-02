@@ -16,7 +16,7 @@ const etiket: React.CSSProperties = {
   textTransform: 'uppercase', color: 'var(--terra)', fontWeight: 700, marginBottom: '0.6rem',
 }
 const kartBaslik: React.CSSProperties = {
-  fontFamily: "'Playfair Display', serif", fontSize: '1.15rem', fontWeight: 400, lineHeight: 1.35, marginBottom: '0.5rem',
+  fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: '1.15rem', fontWeight: 400, lineHeight: 1.35, marginBottom: '0.5rem',
 }
 const ozet: React.CSSProperties = { fontSize: '0.85rem', color: 'var(--muted)', lineHeight: 1.65, margin: 0 }
 

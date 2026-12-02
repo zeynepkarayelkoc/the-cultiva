@@ -63,7 +63,7 @@ export default async function PanelPage() {
             background: 'white', borderRadius: 14, padding: '1.5rem',
             border: '1px solid var(--border)',
           }}>
-            <div style={{ fontSize: '1.8rem', fontFamily: "'Playfair Display', serif", marginBottom: '0.3rem' }}>{value}</div>
+            <div style={{ fontSize: '1.8rem', fontFamily: "var(--font-playfair), 'Playfair Display', serif", marginBottom: '0.3rem' }}>{value}</div>
             <div style={{ fontSize: '0.72rem', color: 'var(--muted)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>{label}</div>
           </div>
         ))}
@@ -108,7 +108,7 @@ export default async function PanelPage() {
                 { l: 'Doğru Oranı', v: `%${toplamSoru ? Math.round(toplamDogru / toplamSoru * 100) : 0}` },
               ].map(({ l, v }) => (
                 <div key={l} style={{ background: 'white', borderRadius: 14, padding: '1.3rem', border: '1px solid var(--border)' }}>
-                  <div style={{ fontSize: '1.6rem', fontFamily: "'Playfair Display', serif", marginBottom: '0.25rem' }}>{v}</div>
+                  <div style={{ fontSize: '1.6rem', fontFamily: "var(--font-playfair), 'Playfair Display', serif", marginBottom: '0.25rem' }}>{v}</div>
                   <div style={{ fontSize: '0.7rem', color: 'var(--muted)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>{l}</div>
                 </div>
               ))}
@@ -128,7 +128,7 @@ export default async function PanelPage() {
                     <span style={{ fontSize: '0.78rem', color: 'var(--muted)', whiteSpace: 'nowrap' }}>
                       {d.correct_count}/{d.total}
                     </span>
-                    <span style={{ fontFamily: "'Playfair Display', serif", fontSize: '1rem', minWidth: 52, textAlign: 'right' }}>
+                    <span style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: '1rem', minWidth: 52, textAlign: 'right' }}>
                       {d.score}
                     </span>
                   </div>
@@ -165,7 +165,7 @@ export default async function PanelPage() {
                   <div style={{ fontSize: '0.6rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--terra)', marginBottom: '0.3rem' }}>
                     {item.posts.category}
                   </div>
-                  <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: '1rem', fontWeight: 400, lineHeight: 1.3, marginBottom: '0.3rem' }}>
+                  <h3 style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: '1rem', fontWeight: 400, lineHeight: 1.3, marginBottom: '0.3rem' }}>
                     {item.posts.title}
                   </h3>
                   <div style={{ fontSize: '0.65rem', color: 'var(--muted)', opacity: 0.6 }}>
