@@ -71,11 +71,22 @@ the-cultiva/
 │   ├── test/[slug]/page.tsx          # Test çözme (QuizPlayer'ı sarar)
 │   ├── panel/page.tsx                # Üye paneli + test karnesi
 │   ├── giris/page.tsx
+│   ├── hakkinda/, iletisim/, gizlilik/  # AdSense için zorunlu sayfalar (Aralık 2026)
+│   ├── en/page.tsx                   # İngilizce ana sayfa
+│   ├── en/quizzes/page.tsx           # İngilizce test listesi
+│   ├── en/quiz/[slug]/page.tsx       # İngilizce test sayfası
+│   ├── en/privacy/page.tsx           # İngilizce gizlilik politikası
+│   ├── sitemap.ts, robots.ts
 │   ├── admin/…                       # Yukarıdaki tabloya bak
 │   └── api/
 │       ├── ai-assist/route.ts        # Yazı editörü AI yardımı (düzelt/özet/başlık)
 │       ├── quiz-generate/route.ts    # Bir yazıdan taslak test soruları üretir
-│       ├── quiz-import/route.ts      # Hazır testi tek istekte yükler (generate-test skill)
+│       ├── quiz-import/route.ts      # Hazır testi tek istekte yükler (lang: tr|en)
+│       ├── quiz-replace/route.ts     # Var olan testin sorularını/sonuçlarını adresi koruyarak değiştirir
+│       ├── yazi-kaydet/route.ts      # Yazıyı slug'a göre ekler/günceller (JSON'dan toplu yayın)
+│       ├── yenile/route.ts           # Verilen yolların önbelleğini temizler (revalidatePath)
+│       ├── test-cozuldu/route.ts     # Çözülme sayacı
+│       ├── post-seo/route.ts
 │       └── publish-scheduled/route.ts# Zamanlanmış yazıları yayına alır (Vercel Cron)
 ├── components/
 │   ├── AdminShell.tsx                # Panel kabuğu + sol menü  ← menüye madde eklemek için burası
@@ -86,9 +97,15 @@ the-cultiva/
 │   ├── TestEditor.tsx                # Test editörü (soru/şık/görsel/sonuç)
 │   ├── RichEditor.tsx                # Yazı içeriği editörü (iki yazı sayfası da bunu kullanır)
 │   ├── AyarlarClient.tsx             # Site kimliği ayarları
-│   ├── QuizPlayer.tsx                # Test çözme akışı (istemci)
-│   ├── Navbar.tsx                    # Site üst menüsü
-│   ├── SiteChrome.tsx                # /admin altında Navbar'ı gizler
+│   ├── QuizPlayer.tsx                # Test çözme akışı (istemci); sonuçta "Sıradaki test", GA olayları
+│   ├── TestSayfaIcerik.tsx           # Test sayfasının alt içeriği: sonuçlar, sorular, SSS, benzer testler
+│   ├── Navbar.tsx                    # Site üst menüsü (dili yoldan çıkarır)
+│   ├── SiteChrome.tsx                # /admin altında Navbar'ı gizler, dil öneri şeridi
+│   ├── SiteFooter.tsx                # Ortak alt bilgi (hakkında/iletişim/gizlilik), dile göre
+│   ├── BilgiSayfasi.tsx              # Düz metin sayfa kalıbı + ILETISIM_EPOSTA sabiti
+│   ├── BelgeDili.tsx                 # İngilizce sayfalarda <html lang="en">
+│   ├── DilOnerisi.tsx                # Yabancı ziyaretçiye "Read in English" şeridi
+│   ├── EnKartlar.tsx                 # /en sayfalarındaki kartlar
 │   ├── HeroSlider.tsx                # Ana sayfa kaydırıcı
 │   ├── AdBanner.tsx                  # AdSense alanı
 │   └── WelcomeScreen.tsx             # Açılış ekranı
@@ -96,7 +113,10 @@ the-cultiva/
 │   ├── supabase/{client,server}.ts   # Supabase istemcileri (tarayıcı / oturumlu sunucu)
 │   ├── supabase/public.ts            # Çerezsiz + önbellekli okuma istemcisi ← okuyucu sayfaları
 │   ├── seo.ts                        # Sayfa metadata'sı, canonical, JSON-LD şemaları
-│   ├── translations.ts               # TR/EN çeviri çiftleri, hreflang
+│   ├── translations.ts               # TR/EN çeviri çiftleri, TEKIL_INGILIZCE, hreflang, yolDili
+│   ├── i18n.ts                       # Arayüz metinleri (tr/en), testYolu
+│   ├── testVeri.ts                   # Test okuma; digerTestleriGetir = benzer test kümeleri
+│   ├── olcum.ts                      # GA4 olay yardımcısı olay()
 │   ├── adminTheme.ts                 # Panelin açık tema paleti ve ortak stiller
 │   ├── quiz.ts                       # Test tipleri, puanlama, sonuç seçimi
 │   ├── coverUrl.ts                   # Kapak görseli çözümü + kategori yedeği
@@ -104,6 +124,8 @@ the-cultiva/
 │   ├── siteSettings.ts               # Panelden yönetilen site ayarları
 │   ├── upload.ts                     # Görsel yükleme sınırı (5 MB) ve kontrolü
 │   └── authorSlug.ts                 # TR karakterli metni URL slug'ına çevirir
+├── scripts/                          # Yazı HTML'leri ve test üreten JS'ler (bkz. SUREC.md)
+├── public/ads.txt                    # AdSense
 ├── vercel.json                       # Cron: her sabah 09:00 zamanlanmış yayın
 └── .env.local                        # Supabase URL + anon key (git'e gitmez)
 ```
@@ -441,11 +463,13 @@ yazının başlığı değil site başlığı görünüyordu. Asıl düzeltilen 
 
 ## Yapılacaklar
 
-- [ ] Instagram, İletişim, Hakkında sayfaları (şu an altbilgide `#` linkler)
-- [ ] AdSense publisher ID'sini `app/layout.tsx` içine yaz (şu an `ca-pub-XXXX`)
+- [x] İletişim, Hakkında, Gizlilik sayfaları (Aralık 2026)
+- [x] AdSense publisher ID'si (ca-pub-8048861879926764) ve ads.txt
+- [ ] iletisim@thecultiva.com adresini gerçekten aç
+- [ ] Instagram bağlantısı
 - [ ] Kapağı olmayan 40 yazıya gerçek görsel
 - [ ] Yazar sayfalarında biyografi ve fotoğrafı göster (`authors` tablosunda alanlar hazır)
-- [ ] Testleri sosyal medyada paylaşma düğmesi
+- [x] Testleri paylaşma düğmesi (sonuç ekranında)
 - [ ] Mobil görünümü baştan sona gözden geçir
 - [ ] İçerik görsellerine `alt` metni (editörde alan yok, eklenmeli; görsel aramasından trafik gelir)
 - [ ] Yazı sonuna "ilgili yazılar" bloğu (iç bağlantı, Google'ın site içi gezinmesini kolaylaştırır)
