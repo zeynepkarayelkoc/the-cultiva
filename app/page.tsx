@@ -8,7 +8,6 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import WelcomeScreen from '@/components/WelcomeScreen'
 import HeroSlider from '@/components/HeroSlider'
-import AdBanner from '@/components/AdBanner'
 import JsonLd from '@/components/JsonLd'
 import { sayfaMetadata, siteSemasi } from '@/lib/seo'
 import { siteAyarlari } from '@/lib/siteSettings'
@@ -87,12 +86,8 @@ export default async function Home() {
       {/* ── TAM EKRAN HERO ── */}
       <HeroSlider slides={slides} interval={sliderInterval} />
 
-      {/* ── REKLAM: Hero Altı Banner ── */}
-      <AdBanner
-        slot="1234567890"
-        format="horizontal"
-        style={{ padding: '0.75rem 2rem', background: '#f5f0e8', borderBottom: '1px solid rgba(42,31,24,0.07)' }}
-      />
+      {/* Ana sayfada elle reklam yok: hero'nun hemen altı hem LCP'yi hem ilk izlenimi bozuyordu.
+          Ana sayfadaki reklamları otomatik reklamlar (alt şerit) karşılıyor. */}
 
       {/* ── EDİTORYAL KATEGORİ BÖLÜMÜ ── */}
       <section className="editorial-section">

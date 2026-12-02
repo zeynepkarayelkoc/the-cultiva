@@ -7,6 +7,7 @@ import {
 } from '@/lib/quiz'
 import { METIN, sayiYerel, testListeYolu, testYolu } from '@/lib/i18n'
 import { olay } from '@/lib/olcum'
+import AdBanner, { REKLAM_SLOT } from '@/components/AdBanner'
 
 type Durum = 'giris' | 'soru' | 'sonuc'
 
@@ -349,6 +350,9 @@ export default function QuizPlayer({ quiz, siradaki = null }: { quiz: Quiz; sira
           : kaydedildi === 'hata' ? 'Kaydedilemedi.'
           : 'Kaydediliyor…'}
       </div>}
+
+      {/* Sonuç reklamı: paylaş ve sıradaki test düğmelerinin altında, onları itmesin */}
+      <AdBanner slot={REKLAM_SLOT.testSonucu} dil={dil === 'en' ? 'en' : 'tr'} minHeight={250} style={{ marginTop: '2.2rem' }} />
     </div>
   )
 }

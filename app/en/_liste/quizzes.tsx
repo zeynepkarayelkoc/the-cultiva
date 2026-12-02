@@ -31,7 +31,7 @@ export async function EnQuizListesi({ sayfa }: { sayfa: number }) {
       </p>
       {testler.length === 0
         ? <p style={{ color: 'var(--muted)' }}>New quizzes are on the way.</p>
-        : <TestKartlari testler={testler} />}
+        : <TestKartlari testler={testler} reklamli />}
       <Sayfalama sayfa={sayfa} toplamSayfa={toplamSayfa} taban="/en/quizzes" dil="en" />
     </div>
   )

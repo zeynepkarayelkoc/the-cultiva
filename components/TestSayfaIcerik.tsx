@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { Quiz, QuizOutcome } from '@/lib/quiz'
 import { METIN, testYolu, type Dil } from '@/lib/i18n'
+import AdBanner, { REKLAM_SLOT } from '@/components/AdBanner'
 
 /*
   Test sayfasının altındaki içerik bölümü.
@@ -194,6 +195,9 @@ export default function TestSayfaIcerik({ quiz, digerTestler }: Props) {
           </ol>
         </>
       )}
+
+      {/* Test sayfası reklamı: içerik bölümünün ortasında, oyunun dışında */}
+      <AdBanner slot={REKLAM_SLOT.testSayfasi} dil={dil} minHeight={250} style={{ margin: '0 auto 2.5rem' }} />
 
       {/* Sık sorulanlar */}
       <h2 style={baslik}>{t.sss}</h2>

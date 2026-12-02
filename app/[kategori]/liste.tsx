@@ -8,6 +8,8 @@ import JsonLd from '@/components/JsonLd'
 import { sayfaMetadata, kirintiSemasi } from '@/lib/seo'
 import Sayfalama from '@/components/Sayfalama'
 import { dilim, sayfaYolu } from '@/lib/sayfalama'
+import { Fragment } from 'react'
+import { ListeReklami } from '@/components/AdBanner'
 
 export const valid =['yasam', 'seyahat', 'sanat', 'sinema', 'rehber', 'kitap']
 const labels: Record<string, string> = { yasam: 'yaşam', seyahat: 'seyahat', sanat: 'sanat', sinema: 'sinema', rehber: 'rehber', kitap: 'kitap' }
@@ -82,8 +84,9 @@ export async function KategoriListesi({ kategori, sayfa }: { kategori: string; s
           <p style={{ color: 'var(--muted)', textAlign: 'center', padding: '4rem' }}>Henüz yazı yok.</p>
         ) : (
           <div className="post-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.5rem' }}>
-            {posts?.map(post => (
-              <Link key={post.id} href={`/yazi/${post.slug}`} style={{
+            {posts?.map((post, i) => (
+              <Fragment key={post.id}>
+              <Link href={`/yazi/${post.slug}`} style={{
                 background: 'white', borderRadius: 14, overflow: 'hidden',
                 border: '1px solid var(--border)', display: 'block',
                 transition: 'transform 0.25s, box-shadow 0.25s',
@@ -105,6 +108,8 @@ export async function KategoriListesi({ kategori, sayfa }: { kategori: string; s
                   </div>
                 </div>
               </Link>
+              <ListeReklami sira={i} toplam={posts.length} />
+              </Fragment>
             ))}
           </div>
         )}

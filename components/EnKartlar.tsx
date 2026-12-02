@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import { Fragment } from 'react'
+import { ListeReklami } from '@/components/AdBanner'
 import { coverStyle } from '@/lib/coverUrl'
 import { METIN } from '@/lib/i18n'
 
@@ -42,11 +44,12 @@ export function YaziKartlari({ yazilar }: { yazilar: EnYazi[] }) {
   )
 }
 
-export function TestKartlari({ testler }: { testler: EnTest[] }) {
+export function TestKartlari({ testler, reklamli = false }: { testler: EnTest[]; reklamli?: boolean }) {
   return (
     <div style={izgara}>
-      {testler.map(q => (
-        <Link key={q.id} href={`/en/quiz/${q.slug}`} style={kart}>
+      {testler.map((q, i) => (
+        <Fragment key={q.id}>
+        <Link href={`/en/quiz/${q.slug}`} style={kart}>
           <div style={{ height: 170, ...coverStyle({ cover_url: q.cover_url, category: q.category }) }} />
           <div style={{ padding: '1.3rem' }}>
             <span style={etiket}>{q.type === 'bilgi' ? METIN.en.bilgiTesti : METIN.en.kisilikTesti}</span>
@@ -54,6 +57,8 @@ export function TestKartlari({ testler }: { testler: EnTest[] }) {
             {q.description && <p style={ozet}>{kisalt(q.description, 96)}</p>}
           </div>
         </Link>
+        {reklamli && <ListeReklami sira={i} toplam={testler.length} dil="en" />}
+        </Fragment>
       ))}
     </div>
   )

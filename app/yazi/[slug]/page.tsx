@@ -8,7 +8,25 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { authorSlug } from '@/lib/authorSlug'
 import { cleanContent } from '@/lib/cleanContent'
-import AdBanner from '@/components/AdBanner'
+import AdBanner, { REKLAM_SLOT } from '@/components/AdBanner'
+
+/** İçeriği 2. üst düzey paragrafın sonundan ikiye böler. Yazı 5 paragraftan
+ *  kısaysa bölmez (kısa yazıda iki reklam üst üste binmesin). */
+function ikiyeBol(html: string): [string, string | null] {
+  const paragraflar = html.match(/<\/p>/gi)?.length ?? 0
+  if (paragraflar < 5) return [html, null]
+  let konum = -1
+  for (let i = 0; i < 2; i++) {
+    konum = html.toLowerCase().indexOf('</p>', konum + 1)
+    if (konum === -1) return [html, null]
+  }
+  const kesim = konum + 4
+  const bas = html.slice(0, kesim)
+  // Kesim bir alıntı, liste ya da kutunun içine düşüyorsa HTML bozulmasın diye bölme
+  const dengeli = ['blockquote', 'div', 'ul', 'ol', 'figure', 'table', 'section'].every(e =>
+    (bas.match(new RegExp(`<${e}[\\s>]`, 'gi'))?.length ?? 0) === (bas.match(new RegExp(`</${e}>`, 'gi'))?.length ?? 0))
+  return dengeli ? [bas, html.slice(kesim)] : [html, null]
+}
 import JsonLd from '@/components/JsonLd'
 import { coverUrl, kapakSrcSet } from '@/lib/coverUrl'
 import { sayfaMetadata, makaleSemasi, kirintiSemasi, kisalt } from '@/lib/seo'
@@ -198,23 +216,26 @@ export default async function YaziPage({ params }: { params: Promise<{ slug: str
           <span style={{ fontSize: '0.72rem', color: 'var(--muted)' }}>{post.read_time} {t.dkOkuma}</span>
         </div>
 
-        {post.content ? (
-          <div
-            className="post-content"
-            dangerouslySetInnerHTML={{ __html: cleanContent(post.content) }}
-          />
-        ) : (
+        {post.content ? (() => {
+          // Yazı içi reklam: 2. paragraftan sonra, yalnızca yeterince uzun yazılarda
+          const [bas, son] = ikiyeBol(cleanContent(post.content))
+          return son ? (
+            <>
+              <div className="post-content" dangerouslySetInnerHTML={{ __html: bas }} />
+              <AdBanner slot={REKLAM_SLOT.yaziIci} dil={dil} minHeight={250} />
+              <div className="post-content" dangerouslySetInnerHTML={{ __html: son }} />
+            </>
+          ) : (
+            <div className="post-content" dangerouslySetInnerHTML={{ __html: bas }} />
+          )
+        })() : (
           <p style={{ fontSize: '1.05rem', lineHeight: 1.85, color: 'var(--text)', fontStyle: 'italic' }}>
             {post.excerpt}
           </p>
         )}
 
         {/* Yazı sonu reklamı */}
-        <AdBanner
-          slot="0987654321"
-          format="fluid"
-          style={{ margin: '3rem 0', padding: '0.5rem 0' }}
-        />
+        <AdBanner slot={REKLAM_SLOT.yaziSonu} dil={dil} minHeight={250} style={{ margin: '3rem auto' }} />
 
         {/* Diğer dildeki sürüm */}
         {ceviri && (

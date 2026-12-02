@@ -6,6 +6,8 @@ import { sayfaMetadata } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import Sayfalama from '@/components/Sayfalama'
 import { dilim, sayfaYolu } from '@/lib/sayfalama'
+import { Fragment } from 'react'
+import { ListeReklami } from '@/components/AdBanner'
 
 export async function testlerMetadata(sayfa: number): Promise<Metadata> {
   return sayfaMetadata({
@@ -45,8 +47,9 @@ export async function TestlerListesi({ sayfa }: { sayfa: number }) {
         <p style={{ color: 'var(--muted)' }}>Henüz yayında test yok.</p>
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1.5rem' }}>
-          {liste.map(q => (
-            <Link key={q.id} href={`/test/${q.slug}`} style={{
+          {liste.map((q, i) => (
+            <Fragment key={q.id}>
+            <Link href={`/test/${q.slug}`} style={{
               background: '#fff', borderRadius: 14, overflow: 'hidden',
               border: '1px solid var(--border)', display: 'block', textDecoration: 'none', color: 'inherit',
             }}>
@@ -71,6 +74,8 @@ export async function TestlerListesi({ sayfa }: { sayfa: number }) {
                 </div>
               </div>
             </Link>
+            <ListeReklami sira={i} toplam={liste.length} />
+            </Fragment>
           ))}
         </div>
       )}

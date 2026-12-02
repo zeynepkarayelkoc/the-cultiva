@@ -772,3 +772,7 @@ button { cursor: pointer; font-family: inherit; }
     margin-right: 0;
   }
 }
+
+/* Reklam doldurulamazsa (onay öncesi, reklam engelleyici, uygun reklam yok)
+   boş kutu ve "reklam" etiketi görünmesin. */
+.reklam-alani:has(ins.adsbygoogle[data-ad-status="unfilled"]) { display: none !important; }

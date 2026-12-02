@@ -37,7 +37,7 @@ Son güncelleme: 2 Aralık 2026
 | Supabase projesi | ksprrlcgdiyrjovbgqda |
 | Vercel | zeynepkarayelkocs-projects / **the-cultiva-web** (domain burada) |
 | Search Console | `sc-domain:thecultiva.com` |
-| AdSense | yayıncı kimliği `ca-pub-8048861879926764`, site doğrulandı, **inceleme istendi (1 Aralık 2026)**. Ödeme bilgisi kullanıcı tarafından eklenecek. |
+| AdSense | yayıncı kimliği `ca-pub-8048861879926764`, site doğrulandı, **inceleme istendi (1 Aralık 2026)**. Ödeme bilgisi kullanıcı tarafından eklenecek. Reklam birimleri (`components/AdBanner.tsx` → `REKLAM_SLOT`): Test Sonucu 8141983276, Test Sayfasi 6828901606, Yazi Ici 3955326258, Yazi Sonu 1120620212, Liste Arasi 2642244588. Otomatik reklamlar açık, yalnızca alt şerit (anchor); /gunun-tablosu hariç. GDPR mesajı taslak. Soru ekranlarında, giriş/panel ve Günün Tablosu'nda elle reklam yok. |
 | Google Analytics 4 | Mülk "The Cultiva" (eski loveinartsz), ölçüm kimliği `G-P101RRVZ7Y`, akış https://www.thecultiva.com |
 | Keyword Planner | Google Ads hesabı "Okullar Ne Zaman Açılacak" (942-947-3931, ocid=6581377672). Hacimler aralık olarak geliyor. |
 | Üyelik e-postaları | Resend (bölge Tokyo) → Supabase SMTP entegrasyonu, gönderen `The Cultiva <merhaba@thecultiva.com>`. DNS (GoDaddy): resend._domainkey TXT, send + rsend CNAME. Kayıt doğrulama şablonu Türkçe ve `{{ .SiteURL }}/auth/callback?token_hash=…&type=email` bağlantılı (her cihazda çalışır). Supabase Site URL: https://www.thecultiva.com |
@@ -112,7 +112,7 @@ Son güncelleme: 2 Aralık 2026
 - EN: "what is impasto / triptych / mannerism" (Tate/MoMA dolu, zor); Narcissus myth, Prometheus myth (10K-100K).
 
 **Diğer:**
-- AdSense'te Gizlilik ve mesajlaşma → Avrupa için onay (GDPR) mesajı oluştur (kod onay modunu bekliyor). Yayınlamadan kullanıcıya sor.
+- AdSense onaylanınca: "The Cultiva GDPR" onay mesajını (Gizlilik ve mesajlaşma → Avrupa yönetmelikleri, şu an **taslak**) yayınla. Reklam birimleri ve otomatik reklamlar hazır (bkz. 3. bölüm).
 - Eski 75 dizine girmeyen yazı için öneri listesi: güçlendir / birleştir / noindex (silme yok, onaysız hiçbir şey yok).
 - Her teste özel 3-4 cümlelik giriş paragrafı (şablon izlenimini daha da azaltır).
 - Bir hafta sonra GA'da: hangi test en çok bitiriliyor, yarıda bırakma, "Sıradaki test" tıklanma oranı.
