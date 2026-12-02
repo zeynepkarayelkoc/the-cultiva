@@ -45,8 +45,8 @@ export default function Navbar() {
     { href: '/en', label: 'articles' },
     { href: '/en/quizzes', label: 'quizzes' },
   ]
-  const masaustuMenu = en ? enMenu : [...categories.slice(0, 3), { href: '/testler', label: 'testler' }]
-  const mobilMenu = en ? enMenu : [...categories, { href: '/testler', label: 'testler' }]
+  const masaustuMenu = en ? enMenu : [...categories.slice(0, 3), { href: '/testler', label: 'testler' }, { href: '/gunun-tablosu', label: 'günün tablosu' }]
+  const mobilMenu = en ? enMenu : [...categories, { href: '/testler', label: 'testler' }, { href: '/gunun-tablosu', label: 'günün tablosu' }]
   const dilBaglanti = en
     ? { href: '/', label: 'türkçe', hrefLang: 'tr' }
     : { href: '/en', label: 'EN', hrefLang: 'en' }
