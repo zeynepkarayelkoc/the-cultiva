@@ -65,27 +65,38 @@ export default function QuizPlayer({ quiz, siradaki = null }: { quiz: Quiz; sira
   const soru = sorular[i]
   const secenekler = soru ? [...soru.quiz_options].sort((a, b) => a.position - b.position) : []
 
+  // Bilgi testinde seçim anında doğru/yanlış gösterildiği için cevap kilitlenir.
+  // Kişilik testinde doğru cevap yok: "Sonraki"ye basana kadar seçim değiştirilebilir,
+  // cevap ancak ilerlerken kaydedilir.
   const cevapla = (optId: string) => {
-    if (secili) return
+    if (bilgi) {
+      if (secili) return
+      setSecili(optId)
+      if (secenekler.find(x => x.id === optId)?.is_correct) setDogru(d => d + 1)
+      return
+    }
     setSecili(optId)
-    const o = secenekler.find(x => x.id === optId)
-    if (bilgi && o?.is_correct) setDogru(d => d + 1)
-    if (!bilgi) setAnahtarlar(a => [...a, o?.outcome_key ?? null])
   }
 
   const ilerle = async () => {
+    let guncelAnahtarlar = anahtarlar
+    if (!bilgi) {
+      const o = secenekler.find(x => x.id === secili)
+      guncelAnahtarlar = [...anahtarlar, o?.outcome_key ?? null]
+      setAnahtarlar(guncelAnahtarlar)
+    }
     if (i + 1 < sorular.length) { setI(i + 1); setSecili(null); return }
     if (sayacRef.current) clearInterval(sayacRef.current)
     setDurum('sonuc')
-    const son = bilgi ? bilgiSonucu(quiz.quiz_outcomes, dogru) : kisilikSonucu(quiz.quiz_outcomes, anahtarlar)
+    const son = bilgi ? bilgiSonucu(quiz.quiz_outcomes, dogru) : kisilikSonucu(quiz.quiz_outcomes, guncelAnahtarlar)
     olay('quiz_complete', { quiz_slug: quiz.slug, quiz_type: quiz.type, quiz_lang: quiz.lang ?? 'tr', result: son?.title ?? null, correct: bilgi ? dogru : null, duration_sec: saniye })
-    await kaydet()
+    await kaydet(guncelAnahtarlar)
   }
 
-  const kaydet = async () => {
+  const kaydet = async (guncelAnahtarlar: (string | null)[]) => {
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) return
-    const sonuc = bilgi ? bilgiSonucu(quiz.quiz_outcomes, dogru) : kisilikSonucu(quiz.quiz_outcomes, anahtarlar)
+    const sonuc = bilgi ? bilgiSonucu(quiz.quiz_outcomes, dogru) : kisilikSonucu(quiz.quiz_outcomes, guncelAnahtarlar)
     const { error } = await supabase.from('quiz_attempts').insert({
       quiz_id: quiz.id,
       user_id: user.id,
@@ -211,19 +222,19 @@ export default function QuizPlayer({ quiz, siradaki = null }: { quiz: Quiz; sira
               else if (o.id === secili) { bg = '#fbecec'; bd = '#b03030'; tc = '#8c2222' }
               else op = 0.5
             } else if (secili && !bilgi) {
+              // Seçilmeyenler soluklaşmasın: kişilik testinde fikir değiştirilebiliyor
               if (o.id === secili) { bg = '#faf0e6'; bd = 'var(--terra)' }
-              else op = 0.5
             }
             return (
               <button
                 key={o.id}
                 onClick={() => cevapla(o.id)}
-                disabled={!!secili}
+                disabled={bilgi && !!secili}
                 style={{
                   textAlign: 'left', padding: '0.9rem 1rem', borderRadius: 10,
                   background: bg, border: `1px solid ${bd}`, color: tc, opacity: op,
                   fontSize: '0.95rem', fontFamily: 'inherit',
-                  cursor: secili ? 'default' : 'pointer', transition: 'all .15s',
+                  cursor: bilgi && secili ? 'default' : 'pointer', transition: 'all .15s',
                 }}
               >
                 <span style={{ display: 'inline-block', width: 24, color: 'var(--muted)' }}>
