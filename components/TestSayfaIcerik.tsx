@@ -172,6 +172,29 @@ export default function TestSayfaIcerik({ quiz, digerTestler }: Props) {
         </>
       )}
 
+      {/* Testteki sorular (yalnızca kişilik testleri; bilgi testinde cevabı ele vermesin).
+          Google "Taranmış, dizine eklenmemiş" diyordu: soruların hiçbiri HTML'de yoktu,
+          sayfalar şablon gibi görünüyordu. Sorular her teste özgü metin sağlıyor. */}
+      {kisilik && soruSayisi > 0 && (
+        <>
+          <h2 style={baslik}>{dil === 'en' ? 'The questions in this quiz' : 'Testteki sorular'}</h2>
+          <p style={paragraf}>
+            {dil === 'en'
+              ? `A preview of the ${soruSayisi} questions. Each has several answers; there are no right or wrong ones.`
+              : `${soruSayisi} sorunun ön izlemesi. Her sorunun birkaç cevabı var; doğru ya da yanlış cevap yok.`}
+          </p>
+          <ol style={{ margin: '0 0 2.5rem', paddingLeft: '1.3rem' }}>
+            {[...(quiz.quiz_questions ?? [])]
+              .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
+              .map(q => (
+                <li key={q.id} style={{ fontSize: '0.9rem', lineHeight: 1.7, color: 'var(--muted)', marginBottom: '0.35rem' }}>
+                  {q.text}
+                </li>
+              ))}
+          </ol>
+        </>
+      )}
+
       {/* Sık sorulanlar */}
       <h2 style={baslik}>{t.sss}</h2>
       <div style={{ marginBottom: '2.5rem' }}>
