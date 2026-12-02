@@ -86,6 +86,7 @@ Son güncelleme: 2 Aralık 2026
 - İngilizce "meaning" yazıları (ABD 1K-10K) ve mitoloji (10K-100K): Mona Lisa, Guernica, The Last Supper, The Scream, The Kiss, The Starry Night (eski yazı yenilendi), Creation of Adam, Great Wave, Orpheus and Eurydice, Hades and Persephone. Türkçe karşılığı olanlar hreflang ile eşleşti.
 - Kişilik testi sayfalarına "Testteki sorular" bölümü (Google'ın şablon sayfa izlenimini azaltmak için).
 - Benzer testler: her testin altında aynı kümeden testler (şehir/takım/dizi-karakter/mitoloji/sanat) + en yeni 2 test; sonuç ekranında "Sıradaki test" düğmesi.
+- İngilizce testler, 4. dalga (rakibi zayıf niş sorgular): Which Greek Goddess, Which Egyptian God, What Is My Aesthetic, What Color Is Your Aura, Which Famous Painting (`scripts/en-testler-4.js`). Not: "which art movement are you" testimiz birkaç günde Google'da 4. sıraya çıktı (Tate, BuzzFeed, Google Arts'tan sonra); sanat nişi işe yarıyor.
 - Google Analytics 4 kuruldu (onay modu + olaylar: `quiz_start`, `quiz_complete`, `share`, `next_quiz_click`).
 
 ## 6. Durum (2 Aralık 2026)
