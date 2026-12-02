@@ -20,7 +20,7 @@ Gönderen: `The Cultiva <merhaba@thecultiva.com>` (Resend'de thecultiva.com alan
       Üyeliğini tamamlamak için e-posta adresini doğrulaman yeterli.
     </p>
     <p style="margin:28px 0;text-align:center">
-      <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#8b2635;color:#ffffff;text-decoration:none;padding:14px 28px;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:15px">E-postamı doğrula</a>
+      <a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=email&next=/panel" style="display:inline-block;background:#8b2635;color:#ffffff;text-decoration:none;padding:14px 28px;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:15px">E-postamı doğrula</a>
     </p>
     <p style="margin:0 0 8px;font-size:14px;line-height:1.7;font-family:Arial,Helvetica,sans-serif;color:#7d7264">
       Doğruladıktan sonra test sonuçların profiline kaydedilecek ve bilgi testlerinde şampiyonluk tablosuna girebileceksin.
@@ -48,7 +48,7 @@ Gönderen: `The Cultiva <merhaba@thecultiva.com>` (Resend'de thecultiva.com alan
       Hesabın için bir şifre sıfırlama isteği aldık. Yeni şifre belirlemek için aşağıdaki düğmeye bas.
     </p>
     <p style="margin:28px 0;text-align:center">
-      <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#8b2635;color:#ffffff;text-decoration:none;padding:14px 28px;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:15px">Yeni şifre belirle</a>
+      <a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=recovery&next=/sifre-yenile" style="display:inline-block;background:#8b2635;color:#ffffff;text-decoration:none;padding:14px 28px;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:15px">Yeni şifre belirle</a>
     </p>
     <p style="margin:24px 0 0;font-size:12px;line-height:1.6;font-family:Arial,Helvetica,sans-serif;color:#a39a8f">
       Bu isteği sen yapmadıysan bu e-postayı yok sayabilirsin, şifren değişmeyecek.<br>
