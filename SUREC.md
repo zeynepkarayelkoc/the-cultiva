@@ -88,7 +88,7 @@ Son güncelleme: 2 Aralık 2026
 - Kişilik testi sayfalarına "Testteki sorular" bölümü (Google'ın şablon sayfa izlenimini azaltmak için).
 - Benzer testler: her testin altında aynı kümeden testler (şehir/takım/dizi-karakter/mitoloji/sanat) + en yeni 2 test; sonuç ekranında "Sıradaki test" düğmesi.
 - İngilizce testler, 4. dalga (rakibi zayıf niş sorgular): Which Greek Goddess, Which Egyptian God, What Is My Aesthetic, What Color Is Your Aura, Which Famous Painting (`scripts/en-testler-4.js`). Not: "which art movement are you" testimiz birkaç günde Google'da 4. sıraya çıktı (Tate, BuzzFeed, Google Arts'tan sonra); sanat nişi işe yarıyor.
-- Türkçe dizi testleri: Hangi Eşref Rüya Karakterisin, Hangi Kardeşlerim Karakterisin (`scripts/tr-dizi-testleri-aralik.js`). Seçim mantığı: Keyword Planner'da 100-1K, Google'da rakip yalnızca onedio + socialappbuilder/hangisen gibi zayıf test siteleri. Sıradaki aday: Sahipsizler (rakipler daha da zayıf, karakter bilgisi doğrulanmalı), Kızılcık Şerbeti, Güller ve Günahlar.
+- Türkçe dizi testleri: Hangi Eşref Rüya Karakterisin, Hangi Kardeşlerim Karakterisin (`scripts/tr-dizi-testleri-aralik.js`). Seçim mantığı: Keyword Planner'da 100-1K, Google'da rakip yalnızca onedio + socialappbuilder/hangisen gibi zayıf test siteleri. 3 Aralık'ta eklenenler: Hangi Ezel / Yeraltı / Kızılcık Şerbeti Karakterisin (`scripts/tr-dizi-testleri-aralik-2.js`, `scripts/tr-kizilcik-serbeti.js`), üçü de 100-1K. Şehir testlerinin yeni adayları (Kayseri, Samsun, Hatay vb.) Keyword Planner'da 10-100'ün altında, öncelik değil. Sıradaki dizi adayları: Tuzlu Kahve (yükselişte, 10-100), Behzat Ç. ve Gibi (100-1K ama düşüşte).
 - **Günün Tablosu** (`/gunun-tablosu`, `components/GununTablosu.tsx`, veri `lib/gununTablosu.ts`): Wordle tarzı günlük oyun, 45 kamu malı tablo, 1. gün 2 Aralık 2026. Listeye sadece SONA ekleme yapılır. Paylaşım kartları (`/og/...`), sayfalama (`/sayfa/N`, `/page/N`), şifremi unuttum (`/sifre-yenile`) aynı gün eklendi.
 - Google Analytics 4 kuruldu (onay modu + olaylar: `quiz_start`, `quiz_complete`, `share`, `next_quiz_click`).
 
@@ -101,6 +101,7 @@ Son güncelleme: 2 Aralık 2026
 ## 7. Sırada ne var
 
 **Dizine ekleme kuyruğu** (günde ~10, kota yüzünden bekliyor):
+0. **Önce bunlar (3 Aralık'ta yüklendi, kota doluydu):** /test/hangi-kizilcik-serbeti-karakterisin, /test/hangi-yeralti-karakterisin, /test/hangi-ezel-karakterisin
 1. orpheus-and-eurydice, hades-and-persephone, the-scream-meaning, the-kiss-klimt-meaning, mona-lisa-meaning
 2. what-animal-am-i, color-season, color-personality (yeni "sorular" bölümüyle tekrar)
 3. the-creation-of-adam-meaning, the-great-wave-meaning
