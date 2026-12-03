@@ -27,7 +27,7 @@ type TestOzet = { slug: string; title: string; type: string; category: string | 
 function kume(t: { slug: string; type: string; category: string | null }): string {
   const s = t.slug
   if (/besiktas|fenerbahce|galatasaray|trabzonspor/.test(s)) return 'takim'
-  if (/greek|god|mytholog|mitoloj|odysseia|tanri|creature|yaratik|parent/.test(s)) return 'mitoloji'
+  if (/greek|god|mytholog|mitoloj|odysseia|tanri|creature|yaratik|parent|percy|demigod/.test(s)) return 'mitoloji'
   if (/fanisin|karakter|karaktersin|character|hogwarts|sorting|dizi/.test(s)) return 'dizi-karakter'
   if (/^ne-kadar-[a-z]+l[iu]s[iu]n$/.test(s)) return 'sehir'
   if (/sanat|art-|ressam|tablo|painting|monet|van-gogh|akim/.test(s)) return 'sanat'

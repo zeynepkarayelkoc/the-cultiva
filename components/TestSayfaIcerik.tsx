@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Quiz, QuizOutcome } from '@/lib/quiz'
 import { METIN, testYolu, type Dil } from '@/lib/i18n'
 import AdBanner, { REKLAM_SLOT } from '@/components/AdBanner'
+import { testGirisi } from '@/lib/testGiris'
 
 /*
   Test sayfasının altındaki içerik bölümü.
@@ -150,9 +151,19 @@ export default function TestSayfaIcerik({ quiz, digerTestler }: Props) {
     (a, b) => (b.min_correct ?? 0) - (a.min_correct ?? 0),
   )
   const sss = sikSorulanlar(quiz)
+  const giris = testGirisi(quiz.slug)
 
   return (
     <section style={{ marginTop: '3.5rem', paddingTop: '2.5rem', borderTop: '1px solid var(--border)' }}>
+
+      {/* Teste özel giriş metni (lib/testGiris.ts) */}
+      {giris && (
+        <>
+          <h2 style={baslik}>{giris.baslik}</h2>
+          {giris.paragraflar.map((p, i) => <p key={i} style={paragraf}>{p}</p>)}
+          <div style={{ marginBottom: '2.5rem' }} />
+        </>
+      )}
 
       {/* Sonuç tipleri */}
       {sonuclar.length > 0 && (
