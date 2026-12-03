@@ -114,6 +114,10 @@ Son güncelleme: 2 Aralık 2026
 
 **Teste özel giriş metni:** `lib/testGiris.ts` (slug → başlık + paragraflar). İlk üçü godly parent ve iki Percy Jackson testi. Sıralamaya giren ama 9-15. sırada kalan testlere aynı şekilde eklenebilir.
 
+**Guess the Painting (EN Günün Tablosu):** `/en/guess-the-painting`, aynı tablo ve gün numarası, `components/GununTablosu.tsx` `dil="en"` ile. hreflang iki sayfa arasında. AdSense'te otomatik reklam hariç tutulanlara bu adres de eklenmeli.
+
+**Reklam engelleyici ricası:** `components/ReklamEngeliNotu.tsx`, `AKTIF = false`. AdSense onaylanıp reklamlar çıkınca true yap. İçeriği kilitlemez, kapatılınca 7 gün görünmez.
+
 **Diğer:**
 - AdSense onaylanınca: "The Cultiva GDPR" onay mesajını (Gizlilik ve mesajlaşma → Avrupa yönetmelikleri, şu an **taslak**) yayınla. Reklam birimleri ve otomatik reklamlar hazır (bkz. 3. bölüm).
 - Eski 75 dizine girmeyen yazı için öneri listesi: güçlendir / birleştir / noindex (silme yok, onaysız hiçbir şey yok).

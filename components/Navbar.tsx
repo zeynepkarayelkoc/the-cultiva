@@ -44,12 +44,14 @@ export default function Navbar() {
   const enMenu = [
     { href: '/en', label: 'articles' },
     { href: '/en/quizzes', label: 'quizzes' },
+    { href: '/en/guess-the-painting', label: 'guess the painting' },
   ]
   const masaustuMenu = en ? enMenu : [...categories.slice(0, 3), { href: '/testler', label: 'testler' }, { href: '/gunun-tablosu', label: 'günün tablosu' }]
   const mobilMenu = en ? enMenu : [...categories, { href: '/testler', label: 'testler' }, { href: '/gunun-tablosu', label: 'günün tablosu' }]
+  // Oyun sayfasında dil düğmesi diğer dildeki oyuna gitsin
   const dilBaglanti = en
-    ? { href: '/', label: 'türkçe', hrefLang: 'tr' }
-    : { href: '/en', label: 'EN', hrefLang: 'en' }
+    ? { href: pathname === '/en/guess-the-painting' ? '/gunun-tablosu' : '/', label: 'türkçe', hrefLang: 'tr' }
+    : { href: pathname === '/gunun-tablosu' ? '/en/guess-the-painting' : '/en', label: 'EN', hrefLang: 'en' }
 
   return (
     <nav style={{

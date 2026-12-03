@@ -498,3 +498,37 @@ export const gorselUrl = (t: Tablo) => {
 export function sade(s: string) {
   return s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim()
 }
+
+/* ---------- İngilizce sürüm (/en/guess-the-painting) ----------
+   Aynı tablo, aynı gün numarası; yalnızca metinler İngilizce. Müze, yıl ve
+   sanatçı alanları Türkçe tutulduğu için burada çevriliyor. */
+
+const MUZE_EN: Record<string, string> = {
+  'Santa Maria delle Grazie, Milano': 'Santa Maria delle Grazie, Milan',
+  'Norveç Ulusal Müzesi, Oslo': 'National Museum of Norway, Oslo',
+  'Belvedere, Viyana': 'Belvedere, Vienna',
+  'Mauritshuis, Lahey': 'Mauritshuis, The Hague',
+  'Uffizi, Floransa': 'Uffizi Gallery, Florence',
+  'Çok sayıda baskı (Met, British Museum…)': 'Many impressions (the Met, British Museum and others)',
+  'Sistina Şapeli, Vatikan': 'Sistine Chapel, Vatican City',
+  'Pera Müzesi, İstanbul': 'Pera Museum, Istanbul',
+  'National Gallery, Londra': 'National Gallery, London',
+  'Tate Britain, Londra': 'Tate Britain, London',
+  'Vatikan Müzeleri': 'Vatican Museums',
+  'Kunsthistorisches Museum, Viyana': 'Kunsthistorisches Museum, Vienna',
+  'Wallace Collection, Londra': 'Wallace Collection, London',
+  'Belçika Kraliyet Güzel Sanatlar Müzesi, Brüksel': 'Royal Museums of Fine Arts of Belgium, Brussels',
+  'Metropolitan Museum, New York': 'Metropolitan Museum of Art, New York',
+  'Van Gogh Müzesi, Amsterdam': 'Van Gogh Museum, Amsterdam',
+  'Kröller-Müller Müzesi, Otterlo': 'Kröller-Müller Museum, Otterlo',
+  'Palazzo Barberini, Roma': 'Palazzo Barberini, Rome',
+}
+
+export const enMuze = (t: Tablo) => MUZE_EN[t.muze] ?? t.muze
+export const enYil = (t: Tablo) => t.yil.replace(/^yaklaşık /, 'c. ').replace(/(\d{3,4})'ler$/, '$1s')
+export const enSanatci = (t: Tablo) => t.sanatci.replace('(atfedilen)', '(attributed)')
+
+/** İngilizce oyunda tahmin araması: İngilizce ad ve sanatçı. */
+export function sadeEn(s: string) {
+  return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim()
+}

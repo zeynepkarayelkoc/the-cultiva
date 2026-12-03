@@ -9,6 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
     aciklama: 'Her gün bir ünlü tablo, önce yalnızca küçük bir ayrıntısıyla. 6 tahminde bil, serini koru, sonucunu paylaş. Sanat severler için günlük oyun.',
     yol: '/gunun-tablosu',
     gorsel: '/og/gunun-tablosu',
+    dilAlternatifleri: { tr: '/gunun-tablosu', en: '/en/guess-the-painting', 'x-default': '/en/guess-the-painting' },
   })
 }
 

@@ -1,7 +1,8 @@
 'use client'
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
-import { TABLOLAR, bugununNumarasi, numaraninTablosu, gorselUrl, sade, type Tablo } from '@/lib/gununTablosu'
+import { TABLOLAR, bugununNumarasi, numaraninTablosu, gorselUrl, sade, sadeEn, enMuze, enYil, enSanatci, type Tablo } from '@/lib/gununTablosu'
+import { ceviriSlug } from '@/lib/translations'
 import { olay } from '@/lib/olcum'
 
 /*
@@ -11,7 +12,29 @@ import { olay } from '@/lib/olcum'
 
 const HAK = 6
 const YAKINLIK = [5, 3.6, 2.6, 1.9, 1.35, 1] // tahmin sayısına göre büyütme
-const ADRES = 'https://www.thecultiva.com/gunun-tablosu'
+
+/* Metinler. İngilizce sürüm /en/guess-the-painting; tablo ve gün numarası aynı,
+   durum (localStorage) iki dilde ortak. */
+const METIN = {
+  tr: {
+    adres: 'https://www.thecultiva.com/gunun-tablosu', oyunAdi: 'Günün Tablosu',
+    bildin: 'bildin', olmadi: 'bu seferlik olmadı', hakKaldi: (k: number) => `${k} hak kaldı`,
+    altGizli: 'Günün tablosundan bir ayrıntı', ipucuYil: 'İpucu:', ipucuRessam: 'İpucu: ressam',
+    yer: 'Tablonun adını yaz (ör. yıldızlı…)', etiket: 'Tahminin', pas: 'bilmiyorum, pas geç (biraz uzaklaşır)',
+    tahmindeBildin: (k: number) => `${k}. tahminde bildin`, cevap: 'Cevap', hikaye: 'Tablonun hikâyesini oku →',
+    kopyalandi: 'kopyalandı', paylas: 'sonucu paylaş', ist: ['oynanan', 'bilinen %', 'seri', 'en iyi seri'],
+    yeni: (s: string) => `Yeni tablo ${s} sonra.`, sa: 'sa', dk: 'dk',
+  },
+  en: {
+    adres: 'https://www.thecultiva.com/en/guess-the-painting', oyunAdi: 'Guess the Painting',
+    bildin: 'solved', olmadi: 'not this time', hakKaldi: (k: number) => `${k} guess${k === 1 ? '' : 'es'} left`,
+    altGizli: "A detail from today's painting", ipucuYil: 'Hint:', ipucuRessam: 'Hint: the artist is',
+    yer: "Type the painting's name (e.g. starry…)", etiket: 'Your guess', pas: 'no idea, skip (zooms out a little)',
+    tahmindeBildin: (k: number) => `Solved in ${k}`, cevap: 'The answer', hikaye: 'Read the story behind it →',
+    kopyalandi: 'copied', paylas: 'share your result', ist: ['played', 'win %', 'streak', 'best streak'],
+    yeni: (s: string) => `Next painting in ${s}.`, sa: 'h', dk: 'min',
+  },
+} as const
 
 type GunDurumu = { tahminler: string[]; bitti: boolean; kazandi: boolean }
 type Istatistik = { oynanan: number; kazanilan: number; seri: number; enIyiSeri: number; sonGun: number; dagilim: number[] }
@@ -31,15 +54,18 @@ function odak(t: Tablo) {
   return { x: 30 + (h % 40), y: 25 + ((h >> 5) % 40) }
 }
 
-function kalanSure() {
+function kalanSure(sa: string, dkEk: string) {
   const simdi = new Date()
   const ist = new Date(simdi.toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }))
   const gece = new Date(ist); gece.setHours(24, 0, 0, 0)
   const dk = Math.max(0, Math.round((gece.getTime() - ist.getTime()) / 60000))
-  return `${Math.floor(dk / 60)} sa ${dk % 60} dk`
+  return `${Math.floor(dk / 60)} ${sa} ${dk % 60} ${dkEk}`
 }
 
-export default function GununTablosu() {
+export default function GununTablosu({ dil = 'tr' }: { dil?: 'tr' | 'en' }) {
+  const M = METIN[dil]
+  const en = dil === 'en'
+  const ad = (t: Tablo) => (en ? t.en : t.tr)
   const [n, setN] = useState<number | null>(null)
   const [durum, setDurum] = useState<GunDurumu>({ tahminler: [], bitti: false, kazandi: false })
   const [ist, setIst] = useState<Istatistik>(bosIstatistik)
@@ -55,16 +81,20 @@ export default function GununTablosu() {
 
   const tablo = n ? numaraninTablosu(n) : null
   const oneriler = useMemo(() => {
-    const q = sade(arama)
+    const f = en ? sadeEn : sade
+    const q = f(arama)
     if (q.length < 2) return []
-    return TABLOLAR.filter(t => !durum.tahminler.includes(t.id) && (sade(t.tr).includes(q) || sade(t.en).includes(q) || sade(t.sanatci).includes(q))).slice(0, 6)
-  }, [arama, durum.tahminler])
+    return TABLOLAR.filter(t => !durum.tahminler.includes(t.id) && (f(t.tr).includes(q) || f(t.en).includes(q) || f(t.sanatci).includes(q))).slice(0, 6)
+  }, [arama, durum.tahminler, en])
 
   if (!n || !tablo) return <div style={{ minHeight: 420 }} />
 
   const yanlis = durum.tahminler.filter(t => t !== tablo.id).length
   const zoom = durum.bitti ? 1 : YAKINLIK[Math.min(yanlis, HAK - 1)]
   const o = odak(tablo)
+  // İç bağlantı aynı dilde kalsın: İngilizcede yalnızca yazının İngilizce karşılığı varsa
+  const ceviri = tablo.yazi ? ceviriSlug(tablo.yazi) : null
+  const yaziSlug = !tablo.yazi ? null : en ? (ceviri?.dil === 'en' ? ceviri.slug : null) : tablo.yazi
 
   const tahminEt = (id: string) => {
     if (durum.bitti) return
@@ -84,7 +114,7 @@ export default function GununTablosu() {
       } else s.seri = 0
       s.sonGun = n
       setIst(s); yaz('gt-istatistik', s)
-      olay('daily_painting_complete', { game_no: n, won: kazandi ? 1 : 0, guesses: tahminler.length })
+      olay('daily_painting_complete', { lang: dil, game_no: n, won: kazandi ? 1 : 0, guesses: tahminler.length })
     }
   }
 
@@ -97,7 +127,7 @@ export default function GununTablosu() {
 
   const paylas = async () => {
     const satir = durum.tahminler.map(kare).join('')
-    const metin = `Günün Tablosu #${n} ${durum.kazandi ? `${durum.tahminler.length}/${HAK}` : `X/${HAK}`}\n${satir}\n${ADRES}`
+    const metin = `${M.oyunAdi} #${n} ${durum.kazandi ? `${durum.tahminler.length}/${HAK}` : `X/${HAK}`}\n${satir}\n${M.adres}`
     olay('share', { method: 'daily_painting', item_id: String(n) })
     try {
       if (navigator.share) { await navigator.share({ text: metin }); return }
@@ -110,7 +140,7 @@ export default function GununTablosu() {
     <div style={{ maxWidth: 560, margin: '0 auto' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: '0.6rem' }}>
         <span>#{n}</span>
-        <span>{durum.bitti ? (durum.kazandi ? 'bildin' : 'bu seferlik olmadı') : `${HAK - durum.tahminler.length} hak kaldı`}</span>
+        <span>{durum.bitti ? (durum.kazandi ? M.bildin : M.olmadi) : M.hakKaldi(HAK - durum.tahminler.length)}</span>
       </div>
 
       {/* Görsel */}
@@ -118,7 +148,7 @@ export default function GununTablosu() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={gorselUrl(tablo)}
-          alt={durum.bitti ? `${tablo.tr}, ${tablo.sanatci}` : 'Günün tablosundan bir ayrıntı'}
+          alt={durum.bitti ? `${ad(tablo)}, ${en ? enSanatci(tablo) : tablo.sanatci}` : M.altGizli}
           style={{
             width: '100%', height: '100%', objectFit: durum.bitti ? 'contain' : 'cover',
             transform: `scale(${zoom})`, transformOrigin: `${o.x}% ${o.y}%`, transition: 'transform 0.6s ease',
@@ -134,20 +164,20 @@ export default function GununTablosu() {
         <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1rem', fontSize: '0.85rem', color: 'var(--muted)' }}>
           {durum.tahminler.filter(t => t !== 'pas' && t !== tablo.id).map(id => {
             const t = TABLOLAR.find(x => x.id === id)!
-            return <li key={id} style={{ textDecoration: 'line-through', marginBottom: 2 }}>{kare(id)} {t.tr} <span style={{ opacity: 0.7 }}>· {t.sanatci}</span></li>
+            return <li key={id} style={{ textDecoration: 'line-through', marginBottom: 2 }}>{kare(id)} {ad(t)} <span style={{ opacity: 0.7 }}>· {t.sanatci}</span></li>
           })}
         </ul>
       )}
 
       {!durum.bitti && (
         <>
-          {yanlis >= 2 && <p style={{ fontSize: '0.85rem', margin: '0 0 0.4rem' }}>İpucu: {tablo.yil}</p>}
-          {yanlis >= 4 && <p style={{ fontSize: '0.85rem', margin: '0 0 0.8rem' }}>İpucu: ressam <strong>{tablo.sanatci}</strong></p>}
+          {yanlis >= 2 && <p style={{ fontSize: '0.85rem', margin: '0 0 0.4rem' }}>{M.ipucuYil} {en ? enYil(tablo) : tablo.yil}</p>}
+          {yanlis >= 4 && <p style={{ fontSize: '0.85rem', margin: '0 0 0.8rem' }}>{M.ipucuRessam} <strong>{en ? enSanatci(tablo) : tablo.sanatci}</strong></p>}
           <div style={{ position: 'relative' }}>
             <input
               value={arama} onChange={e => setArama(e.target.value)}
-              placeholder="Tablonun adını yaz (ör. yıldızlı…)"
-              aria-label="Tahminin"
+              placeholder={M.yer}
+              aria-label={M.etiket}
               style={{ width: '100%', padding: '0.9rem 1rem', borderRadius: 12, border: '1px solid var(--border)', fontSize: '0.95rem', fontFamily: 'inherit', background: 'white' }}
             />
             {oneriler.length > 0 && (
@@ -155,7 +185,7 @@ export default function GununTablosu() {
                 {oneriler.map(t => (
                   <li key={t.id}>
                     <button type="button" onClick={() => tahminEt(t.id)} style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', padding: '0.6rem 0.7rem', borderRadius: 8, cursor: 'pointer', fontSize: '0.9rem', fontFamily: 'inherit' }}>
-                      {t.tr} <span style={{ color: 'var(--muted)', fontSize: '0.8rem' }}>· {t.sanatci}</span>
+                      {ad(t)} <span style={{ color: 'var(--muted)', fontSize: '0.8rem' }}>· {t.sanatci}</span>
                     </button>
                   </li>
                 ))}
@@ -164,7 +194,7 @@ export default function GununTablosu() {
           </div>
           <div style={{ textAlign: 'center', marginTop: '0.8rem' }}>
             <button type="button" onClick={() => tahminEt('pas')} style={{ background: 'none', border: 'none', color: 'var(--muted)', textDecoration: 'underline', cursor: 'pointer', fontSize: '0.8rem', fontFamily: 'inherit' }}>
-              bilmiyorum, pas geç (biraz uzaklaşır)
+              {M.pas}
             </button>
           </div>
         </>
@@ -173,27 +203,27 @@ export default function GununTablosu() {
       {durum.bitti && (
         <div style={{ background: 'white', border: '1px solid var(--border)', borderRadius: 16, padding: '1.5rem', marginTop: '0.5rem' }}>
           <p style={{ fontSize: '0.72rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--terra)', margin: '0 0 0.3rem' }}>
-            {durum.kazandi ? `${durum.tahminler.length}. tahminde bildin` : 'Cevap'}
+            {durum.kazandi ? M.tahmindeBildin(durum.tahminler.length) : M.cevap}
           </p>
-          <h2 style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: '1.7rem', fontWeight: 500, margin: '0 0 0.4rem' }}>{tablo.tr}</h2>
-          <p style={{ fontSize: '0.9rem', color: 'var(--muted)', margin: '0 0 1rem' }}>{tablo.sanatci} · {tablo.yil} · {tablo.muze}</p>
-          {tablo.yazi && (
+          <h2 style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: '1.7rem', fontWeight: 500, margin: '0 0 0.4rem' }}>{ad(tablo)}</h2>
+          <p style={{ fontSize: '0.9rem', color: 'var(--muted)', margin: '0 0 1rem' }}>{en ? `${enSanatci(tablo)} · ${enYil(tablo)} · ${enMuze(tablo)}` : `${tablo.sanatci} · ${tablo.yil} · ${tablo.muze}`}</p>
+          {yaziSlug && (
             <p style={{ margin: '0 0 1rem' }}>
-              <Link href={`/yazi/${tablo.yazi}`} style={{ color: 'var(--terra)', textDecoration: 'underline', fontSize: '0.9rem' }}>Tablonun hikâyesini oku →</Link>
+              <Link href={`/yazi/${yaziSlug}`} style={{ color: 'var(--terra)', textDecoration: 'underline', fontSize: '0.9rem' }}>{M.hikaye}</Link>
             </p>
           )}
           <button type="button" onClick={paylas} style={{ width: '100%', padding: '0.9rem', borderRadius: 50, border: 'none', background: 'var(--text)', color: 'var(--bg)', fontSize: '0.8rem', letterSpacing: '0.12em', textTransform: 'uppercase', cursor: 'pointer' }}>
-            {kopyalandi ? 'kopyalandı' : 'sonucu paylaş'}
+            {kopyalandi ? M.kopyalandi : M.paylas}
           </button>
           <div style={{ display: 'flex', justifyContent: 'space-around', marginTop: '1.3rem', textAlign: 'center' }}>
-            {[['oynanan', ist.oynanan], ['bilinen %', ist.oynanan ? Math.round((ist.kazanilan / ist.oynanan) * 100) : 0], ['seri', ist.seri], ['en iyi seri', ist.enIyiSeri]].map(([k, v]) => (
+            {[[M.ist[0], ist.oynanan], [M.ist[1], ist.oynanan ? Math.round((ist.kazanilan / ist.oynanan) * 100) : 0], [M.ist[2], ist.seri], [M.ist[3], ist.enIyiSeri]].map(([k, v]) => (
               <div key={String(k)}>
                 <div style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: '1.4rem' }}>{v}</div>
                 <div style={{ fontSize: '0.62rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--muted)' }}>{k}</div>
               </div>
             ))}
           </div>
-          <p style={{ textAlign: 'center', fontSize: '0.8rem', color: 'var(--muted)', margin: '1.2rem 0 0' }}>Yeni tablo {kalanSure()} sonra.</p>
+          <p style={{ textAlign: 'center', fontSize: '0.8rem', color: 'var(--muted)', margin: '1.2rem 0 0' }}>{M.yeni(kalanSure(M.sa, M.dk))}</p>
         </div>
       )}
     </div>

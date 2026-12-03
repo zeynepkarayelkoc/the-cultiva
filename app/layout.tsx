@@ -3,6 +3,7 @@ import { Open_Sans, Playfair_Display } from 'next/font/google'
 import './globals.css'
 import SiteChrome from '@/components/SiteChrome'
 import SiteFooter from '@/components/SiteFooter'
+import ReklamEngeliNotu from '@/components/ReklamEngeliNotu'
 import { siteAyarlari } from '@/lib/siteSettings'
 import { SITE_ADRES } from '@/lib/seo'
 
@@ -95,6 +96,7 @@ gtag('js',new Date());gtag('config','${GA_ID}');` }} />
         <SiteChrome />
         <main>{children}</main>
         <SiteFooter />
+        <ReklamEngeliNotu />
       </body>
     </html>
   )
