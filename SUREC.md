@@ -101,7 +101,7 @@ Son güncelleme: 2 Aralık 2026
 ## 7. Sırada ne var
 
 **Dizine ekleme kuyruğu** (günde ~10, kota yüzünden bekliyor):
-0. **Önce bunlar (3 Aralık'ta yüklendi, kota doluydu):** /test/hangi-kizilcik-serbeti-karakterisin, /test/hangi-yeralti-karakterisin, /test/hangi-ezel-karakterisin
+0. **Önce bunlar (3 Aralık'ta yüklendi, kota doluydu):** /en/quiz/godly-parent-quiz-which-greek-god-is-your-parent (güncellendi), /en/quiz/which-percy-jackson-character-are-you, /en/quiz/percy-jackson-quiz-how-well-do-you-know-the-books, /test/hangi-kizilcik-serbeti-karakterisin, /test/hangi-yeralti-karakterisin, /test/hangi-ezel-karakterisin
 1. orpheus-and-eurydice, hades-and-persephone, the-scream-meaning, the-kiss-klimt-meaning, mona-lisa-meaning
 2. what-animal-am-i, color-season, color-personality (yeni "sorular" bölümüyle tekrar)
 3. the-creation-of-adam-meaning, the-great-wave-meaning
@@ -111,6 +111,8 @@ Son güncelleme: 2 Aralık 2026
 - TR yazılar: Zeus, Hades, Afrodit, Prometheus, Sisifos (mitoloji); "sürrealizm nedir", "kübizm nedir", "pop art nedir". Rakipler zayıf (Vikipedi + oggusto + tablo siteleri).
 - TR testler: "aşk testi" (10K-100K, rakipler uygulamalar), Kızılcık Şerbeti karakter testi (karakter bilgisi doğrulanmalı), GoT, Disney prensesi, Stranger Things.
 - EN: "what is impasto / triptych / mannerism" (Tate/MoMA dolu, zor); Narcissus myth, Prometheus myth (10K-100K).
+
+**Teste özel giriş metni:** `lib/testGiris.ts` (slug → başlık + paragraflar). İlk üçü godly parent ve iki Percy Jackson testi. Sıralamaya giren ama 9-15. sırada kalan testlere aynı şekilde eklenebilir.
 
 **Diğer:**
 - AdSense onaylanınca: "The Cultiva GDPR" onay mesajını (Gizlilik ve mesajlaşma → Avrupa yönetmelikleri, şu an **taslak**) yayınla. Reklam birimleri ve otomatik reklamlar hazır (bkz. 3. bölüm).
