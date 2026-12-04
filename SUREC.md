@@ -101,11 +101,14 @@ Son güncelleme: 2 Aralık 2026
 ## 7. Sırada ne var
 
 **Dizine ekleme kuyruğu** (günde ~10, kota yüzünden bekliyor):
-0. **Önce bunlar (3 Aralık'ta yüklendi, kota doluydu):** /en/quiz/godly-parent-quiz-which-greek-god-is-your-parent (güncellendi), /en/quiz/which-percy-jackson-character-are-you, /en/quiz/percy-jackson-quiz-how-well-do-you-know-the-books, /test/hangi-kizilcik-serbeti-karakterisin, /test/hangi-yeralti-karakterisin, /test/hangi-ezel-karakterisin
 1. orpheus-and-eurydice, hades-and-persephone, the-scream-meaning, the-kiss-klimt-meaning, mona-lisa-meaning
 2. what-animal-am-i, color-season, color-personality (yeni "sorular" bölümüyle tekrar)
 3. the-creation-of-adam-meaning, the-great-wave-meaning
 4. guernica-meaning, the-last-supper-meaning, Hogwarts, Lord of the Rings, Greek Mythology Quiz, what fruit / dog breed / archetype, 3 güncellenen dizi testi
+
+**4 Aralık'ta dizine ekleme istendi:** Kızılcık Şerbeti, Yeraltı, Ezel, Hogwarts binası, Stranger Things, godly parent, Percy Jackson karakter ve bilgi testleri, /en/guess-the-painting.
+
+**Türkçe test adayları (Keyword Planner, 4 Aralık):** 1K-10K: Game of Thrones karakter (rakip onedio), Disney prensesi (onedio), BTS üyesi, bağlanma stili (-%90). 100-1K: anime/Naruto/One Piece, Squid Game, Wednesday, How I Met Your Mother, Arka Sokaklar, Yalan Dünya, Marvel, çizgi film karakteri, hangi çiçeksin, sevgi dili, bayrak/başkentler/Türkiye haritası testi, şarkı tahmin. Yapıldı: Hogwarts binası, Stranger Things.
 
 **İçerik adayları (araştırması yapıldı):**
 - TR yazılar: Zeus, Hades, Afrodit, Prometheus, Sisifos (mitoloji); "sürrealizm nedir", "kübizm nedir", "pop art nedir". Rakipler zayıf (Vikipedi + oggusto + tablo siteleri).
