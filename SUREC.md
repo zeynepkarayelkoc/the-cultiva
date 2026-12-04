@@ -106,7 +106,7 @@ Son güncelleme: 2 Aralık 2026
 3. the-creation-of-adam-meaning, the-great-wave-meaning
 4. guernica-meaning, the-last-supper-meaning, Hogwarts, Lord of the Rings, Greek Mythology Quiz, what fruit / dog breed / archetype, 3 güncellenen dizi testi
 
-**4 Aralık'ta dizine ekleme istendi:** Kızılcık Şerbeti, Yeraltı, Ezel, Hogwarts binası, Stranger Things, godly parent, Percy Jackson karakter ve bilgi testleri, /en/guess-the-painting.
+**4 Aralık'ta dizine ekleme istendi:** Futbol Quiz, Harry Potter Quiz, Friends Quiz (scripts/tr-quizler-aralik.js), Kızılcık Şerbeti, Yeraltı, Ezel, Hogwarts binası, Stranger Things, godly parent, Percy Jackson karakter ve bilgi testleri, /en/guess-the-painting.
 
 **Türkçe test adayları (Keyword Planner, 4 Aralık):** 1K-10K: Game of Thrones karakter (rakip onedio), Disney prensesi (onedio), BTS üyesi, bağlanma stili (-%90). 100-1K: anime/Naruto/One Piece, Squid Game, Wednesday, How I Met Your Mother, Arka Sokaklar, Yalan Dünya, Marvel, çizgi film karakteri, hangi çiçeksin, sevgi dili, bayrak/başkentler/Türkiye haritası testi, şarkı tahmin. Yapıldı: Hogwarts binası, Stranger Things.
 
@@ -116,6 +116,8 @@ Son güncelleme: 2 Aralık 2026
 - TR yazılar: Zeus, Hades, Afrodit, Prometheus, Sisifos (mitoloji); "sürrealizm nedir", "kübizm nedir", "pop art nedir". Rakipler zayıf (Vikipedi + oggusto + tablo siteleri).
 - TR testler: "aşk testi" (10K-100K, rakipler uygulamalar), Kızılcık Şerbeti karakter testi (karakter bilgisi doğrulanmalı), GoT, Disney prensesi, Stranger Things.
 - EN: "what is impasto / triptych / mannerism" (Tate/MoMA dolu, zor); Narcissus myth, Prometheus myth (10K-100K).
+
+**Test başlıklarında "quiz":** `lib/testSeo.ts` Türkçe testlerin <title>'ını değiştirir (H1 aynı). Bir dizinin hem bilgi hem kişilik testi varsa "Quiz" bilgi testine, "Karakter Testi" kişilik testine. Yeni test eklenince buraya da eklenebilir. Quizler 12 soru (kullanıcı tercihi: 20 yorar).
 
 **Teste özel giriş metni:** `lib/testGiris.ts` (slug → başlık + paragraflar). İlk üçü godly parent ve iki Percy Jackson testi. Sıralamaya giren ama 9-15. sırada kalan testlere aynı şekilde eklenebilir.
 
