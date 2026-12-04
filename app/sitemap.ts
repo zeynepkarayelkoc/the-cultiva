@@ -1,4 +1,5 @@
 import { TEST_KATEGORILERI, kategoriYolu } from '@/lib/testKategori'
+import { BURCLAR, TUM_CIFTLER, ciftSlug } from '@/lib/burclar'
 import type { MetadataRoute } from 'next'
 import { createPublicClient } from '@/lib/supabase/public'
 import { authorSlug } from '@/lib/authorSlug'
@@ -53,6 +54,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: SITE_ADRES,                     lastModified: bugun, changeFrequency: 'daily',  priority: 1, alternates: { languages: { tr: SITE_ADRES, en: `${SITE_ADRES}/en`, 'x-default': SITE_ADRES } } },
     { url: `${SITE_ADRES}/testler`,        lastModified: bugun, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${SITE_ADRES}/testler/siralama`, lastModified: bugun, changeFrequency: 'daily', priority: 0.4 },
+    { url: `${SITE_ADRES}/burc-uyumu`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.7 },
+    ...BURCLAR.map(b => ({ url: `${SITE_ADRES}/burc-uyumu/${b.slug}`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.5 })),
+    ...TUM_CIFTLER.map(([a, b]) => ({ url: `${SITE_ADRES}/burc-uyumu/${ciftSlug(a, b)}`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.5 })),
+    { url: `${SITE_ADRES}/isim-uyumu`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.6 },
     ...TEST_KATEGORILERI.map(k => ({ url: `${SITE_ADRES}${kategoriYolu(k)}`, lastModified: bugun, changeFrequency: 'weekly' as const, priority: 0.7 })),
     { url: `${SITE_ADRES}/gunun-tablosu`,  lastModified: bugun, changeFrequency: 'daily',  priority: 0.8 },
     { url: `${SITE_ADRES}/en`,             lastModified: bugun, changeFrequency: 'weekly', priority: 0.8, alternates: { languages: { tr: SITE_ADRES, en: `${SITE_ADRES}/en`, 'x-default': SITE_ADRES } } },
