@@ -10,7 +10,7 @@ import Link from 'next/link'
   Google Cloud'da OAuth istemcisi). Apple için Apple Developer hesabı gerekiyor;
   hazır olunca APPLE_AKTIF = true. Dönüş adresi /auth/callback (code akışı).
 */
-const GOOGLE_AKTIF = false  // Supabase'te Google sağlayıcısı açılınca true
+const GOOGLE_AKTIF = true
 const APPLE_AKTIF = false
 
 export default function GirisPage() {
