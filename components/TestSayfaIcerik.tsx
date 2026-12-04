@@ -24,6 +24,7 @@ import { testGirisi } from '@/lib/testGiris'
 type Props = {
   quiz: Quiz
   digerTestler: { slug: string; title: string; type: string }[]
+  yazilar?: { slug: string; title: string; excerpt: string | null }[]
 }
 
 export type SoruCevap = { soru: string; cevap: string }
@@ -143,7 +144,7 @@ function SonucKarti({ sonuc, kisilik, dil }: { sonuc: QuizOutcome; kisilik: bool
   )
 }
 
-export default function TestSayfaIcerik({ quiz, digerTestler }: Props) {
+export default function TestSayfaIcerik({ quiz, digerTestler, yazilar = [] }: Props) {
   const kisilik = quiz.type === 'kisilik'
   const dil: Dil = quiz.lang === 'en' ? 'en' : 'tr'
   const t = METIN[dil]
@@ -225,6 +226,23 @@ export default function TestSayfaIcerik({ quiz, digerTestler }: Props) {
           </div>
         ))}
       </div>
+
+      {/* İlgili yazılar: testlere gelen trafiği yazılara taşı (lib/testVeri.ts ilgiliYazilar) */}
+      {yazilar.length > 0 && (
+        <>
+          <h2 style={baslik}>{dil === 'en' ? 'Read next' : 'Bunları da oku'}</h2>
+          <ul style={{ padding: 0, margin: '0 0 2.5rem' }}>
+            {yazilar.map(y => (
+              <li key={y.slug} style={{ listStyle: 'none', marginBottom: '0.9rem' }}>
+                <Link href={`/yazi/${y.slug}`} style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: '1.05rem', color: 'var(--text)', borderBottom: '1px solid rgba(181,115,74,0.35)' }}>
+                  {y.title}
+                </Link>
+                {y.excerpt && <p style={{ fontSize: '0.85rem', color: 'var(--muted)', lineHeight: 1.6, margin: '0.25rem 0 0' }}>{y.excerpt.slice(0, 140)}{y.excerpt.length > 140 ? '…' : ''}</p>}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
 
       {/* Diğer testler: hem okuyucu için hem iç bağlantı için */}
       {digerTestler.length > 0 && (

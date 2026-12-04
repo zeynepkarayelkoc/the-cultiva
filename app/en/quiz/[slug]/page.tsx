@@ -9,7 +9,7 @@ import QuizPlayer from '@/components/QuizPlayer'
 import JsonLd from '@/components/JsonLd'
 import BelgeDili from '@/components/BelgeDili'
 import TestSayfaIcerik, { sikSorulanlar } from '@/components/TestSayfaIcerik'
-import { testGetir, digerTestleriGetir } from '@/lib/testVeri'
+import { testGetir, digerTestleriGetir, ilgiliYazilar } from '@/lib/testVeri'
 import { sayfaMetadata, mutlakAdres } from '@/lib/seo'
 import { METIN } from '@/lib/i18n'
 
@@ -37,7 +37,7 @@ export default async function EnQuizPage({ params }: { params: Promise<{ slug: s
   // Türkçe bir test bu adresle açılırsa asıl adresine gönder.
   if (quiz.lang !== 'en') permanentRedirect(`/test/${quiz.slug}`)
 
-  const digerTestler = await digerTestleriGetir(quiz, 'en')
+  const [digerTestler, yazilar] = await Promise.all([digerTestleriGetir(quiz, 'en'), ilgiliYazilar(quiz, 'en')])
   const sss = sikSorulanlar(quiz)
 
   return (
@@ -62,7 +62,7 @@ export default async function EnQuizPage({ params }: { params: Promise<{ slug: s
         <QuizPlayer quiz={quiz} siradaki={digerTestler[0] ?? null} />
       </div>
 
-      <TestSayfaIcerik quiz={quiz} digerTestler={digerTestler} />
+      <TestSayfaIcerik quiz={quiz} digerTestler={digerTestler} yazilar={yazilar} />
     </div>
   )
 }

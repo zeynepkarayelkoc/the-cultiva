@@ -1,6 +1,7 @@
 import { createPublicClient } from '@/lib/supabase/public'
 import type { Quiz } from '@/lib/quiz'
 import type { Dil } from '@/lib/i18n'
+import { yaziDili } from '@/lib/translations'
 
 // Test sayfaları (/test/<slug> ve /en/quiz/<slug>) aynı veriyi kullanıyor.
 
@@ -71,4 +72,50 @@ export async function testListesi(dil: Dil) {
     .eq('lang', dil)
     .order('created_at', { ascending: false })
   return data ?? []
+}
+
+/* ---------- Testten yazılara köprü ----------
+   Trafiğin neredeyse tamamı testlere geliyor, yazılar Google'da tıklanmıyor.
+   Test sayfasının altında konuyla ilgili 3 yazı gösteriyoruz: okur siteye
+   derinleşsin, Google da yazıları güçlü sayfalardan gelen bağlantılarla bulsun.
+   Eşleştirme: test başlığıyla yazı başlığında ortak anlamlı kelime, yoksa
+   testin kümesine uyan kategori. Dil her zaman aynı (TR teste TR yazı). */
+
+export type IlgiliYazi = { slug: string; title: string; excerpt: string | null }
+
+const DURAK = new Set(['hangi', 'karakterisin', 'karaktersin', 'karakteri', 'testi', 'test', 'quiz', 'kadar', 'ne', 'nasil', 'gercekten',
+  'biliyorsun', 'taniyorsun', 'taniyor', 'musun', 'misin', 'sen', 'senin', 'bir', 'icin', 'olan', 'soruda', 'soru', 'which', 'what', 'are',
+  'you', 'your', 'the', 'and', 'how', 'well', 'know', 'quiz', 'personality', 'character', 'kac', 'tanesini', 'bilirsin', 'kacini'])
+
+function kelimeler(s: string) {
+  return s.toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i')
+    .replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length >= 4 && !DURAK.has(w))
+}
+
+const KUME_KATEGORI: Record<string, string[]> = {
+  sanat: ['sanat'], mitoloji: ['sanat'], sehir: ['seyahat'], 'dizi-karakter': ['sinema', 'kitap'],
+  takim: ['yasam'], bilgi: ['sanat', 'yasam'], kisilik: ['yasam', 'sanat'],
+}
+
+export async function ilgiliYazilar(test: { slug: string; title: string; type: string; category: string | null }, dil: Dil, adet = 3): Promise<IlgiliYazi[]> {
+  const supabase = createPublicClient(300)
+  const { data } = await supabase
+    .from('posts')
+    .select('slug, title, excerpt, category')
+    .eq('published', true)
+    .order('created_at', { ascending: false })
+    .limit(500)
+  const yazilar = ((data ?? []) as { slug: string; title: string; excerpt: string | null; category: string | null }[])
+    .filter(y => yaziDili(y.slug) === dil)
+  if (!yazilar.length) return []
+
+  const aranan = new Set(kelimeler(test.title))
+  const kategoriler = KUME_KATEGORI[kume(test)] ?? []
+  const puanli = yazilar.map(y => {
+    const ortak = kelimeler(y.title).filter(w => aranan.has(w) || [...aranan].some(a => a.length >= 5 && (w.startsWith(a.slice(0, 5)))))
+    return { y, puan: ortak.length * 10 + (y.category && kategoriler.includes(y.category) ? 1 : 0) }
+  }).filter(p => p.puan > 0)
+  // Kelime eşleşmesi önce; yalnızca kategoriyle eşleşenlerden en yeni olanlar sona
+  puanli.sort((a, b) => b.puan - a.puan)
+  return puanli.slice(0, adet).map(({ y }) => ({ slug: y.slug, title: y.title, excerpt: y.excerpt }))
 }

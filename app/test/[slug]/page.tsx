@@ -5,7 +5,7 @@ export const revalidate = 300
 
 import { testSeoBasligi } from '@/lib/testSeo'
 import { notFound, permanentRedirect } from 'next/navigation'
-import { testGetir, digerTestleriGetir } from '@/lib/testVeri'
+import { testGetir, digerTestleriGetir, ilgiliYazilar } from '@/lib/testVeri'
 import Link from 'next/link'
 import QuizPlayer from '@/components/QuizPlayer'
 import JsonLd from '@/components/JsonLd'
@@ -38,7 +38,7 @@ export default async function TestPage({ params }: { params: Promise<{ slug: str
   // İngilizce testlerin adresi /en/quiz/<slug>
   if (quiz.lang === 'en') permanentRedirect(`/en/quiz/${quiz.slug}`)
 
-  const digerTestler = await digerTestleriGetir(quiz, 'tr')
+  const [digerTestler, yazilar] = await Promise.all([digerTestleriGetir(quiz, 'tr'), ilgiliYazilar(quiz, 'tr')])
 
   const sss = sikSorulanlar(quiz)
 
@@ -63,7 +63,7 @@ export default async function TestPage({ params }: { params: Promise<{ slug: str
         <QuizPlayer quiz={quiz} siradaki={digerTestler[0] ?? null} />
       </div>
 
-      <TestSayfaIcerik quiz={quiz} digerTestler={digerTestler} />
+      <TestSayfaIcerik quiz={quiz} digerTestler={digerTestler} yazilar={yazilar} />
     </div>
   )
 }
