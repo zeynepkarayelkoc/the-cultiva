@@ -25,7 +25,7 @@ type TestOzet = { slug: string; title: string; type: string; category: string | 
   testi); Friends'i çözen birine İzmir öneriliyordu ve yeni testler hiç bağlantı
   almıyordu. Kümeler slug'dan çıkarılıyor, yeni test eklenince kendiliğinden katılıyor.
 */
-function kume(t: { slug: string; type: string; category: string | null }): string {
+export function kume(t: { slug: string; type: string; category: string | null }): string {
   const s = t.slug
   if (/besiktas|fenerbahce|galatasaray|trabzonspor|futbol/.test(s)) return 'takim'
   if (/greek|god|mytholog|mitoloj|odysseia|tanri|creature|yaratik|parent|percy|demigod/.test(s)) return 'mitoloji'
