@@ -3,6 +3,7 @@
 // içerik, hızlanmaları doğrudan işimize yarıyor.
 export const revalidate = 300
 
+import { testSeoBasligi } from '@/lib/testSeo'
 import { notFound, permanentRedirect } from 'next/navigation'
 import { testGetir, digerTestleriGetir } from '@/lib/testVeri'
 import Link from 'next/link'
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const quiz = await testGetir(slug)
   if (!quiz) return { title: 'Test bulunamadı' }
   return sayfaMetadata({
-    baslik: quiz.title,
+    baslik: testSeoBasligi(quiz.slug, quiz.title),
     aciklama: quiz.description
       ?? `${quiz.title} testini çöz, sonucunu arkadaşlarınla paylaş.`,
     yol: `/test/${quiz.slug}`,

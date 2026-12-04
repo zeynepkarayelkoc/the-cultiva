@@ -11,8 +11,8 @@ import { ListeReklami } from '@/components/AdBanner'
 
 export async function testlerMetadata(sayfa: number): Promise<Metadata> {
   return sayfaMetadata({
-    baslik: sayfa > 1 ? `Testler, sayfa ${sayfa}` : 'Testler',
-    aciklama: 'Sanat, sinema, kitap ve kültür testleri. Puanlı bilgi testleri ve "sen kimsin" tarzı kişilik testleri.',
+    baslik: sayfa > 1 ? `Testler ve Quizler, sayfa ${sayfa}` : 'Testler ve Quizler: Kişilik Testleri, Bilgi Yarışmaları',
+    aciklama: 'Ücretsiz testler ve quizler: dizi karakter testleri, kişilik testleri, genel kültür ve futbol quizleri, bilgi yarışması soruları. Üye olmadan çöz, sonucunu paylaş.',
     yol: sayfaYolu('/testler', sayfa),
   })
 }

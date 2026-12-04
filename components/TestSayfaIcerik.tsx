@@ -39,7 +39,8 @@ export function sikSorulanlar(quiz: Quiz): SoruCevap[] {
 
   const liste: SoruCevap[] = [
     {
-      soru: `${quiz.title} testi kaç soru ve ne kadar sürer?`,
+      // Bilgi testlerinde "quiz" diye arayanlar da var (bkz. lib/testSeo.ts)
+      soru: kisilik ? `${quiz.title} testi kaç soru ve ne kadar sürer?` : `Bu quiz kaç soru ve ne kadar sürer?`,
       cevap: `Test ${soruSayisi} sorudan oluşuyor ve ortalama ${dakika} dakika sürüyor. Soruları sırayla cevaplıyorsun, geri dönüş yok.`,
     },
     {
