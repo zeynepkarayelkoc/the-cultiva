@@ -92,9 +92,10 @@ function kelimeler(s: string) {
     .replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length >= 4 && !DURAK.has(w))
 }
 
+// Kelime eşleşmesi yoksa yalnızca sanat ve mitoloji testlerinde kategoriyle doldur.
+// Şehir, dizi ve takım testlerinde bu alakasız yazılar getiriyordu (İzmir testine rokoko yazısı).
 const KUME_KATEGORI: Record<string, string[]> = {
-  sanat: ['sanat'], mitoloji: ['sanat'], sehir: ['seyahat'], 'dizi-karakter': ['sinema', 'kitap'],
-  takim: ['yasam'], bilgi: ['sanat', 'yasam'], kisilik: ['yasam', 'sanat'],
+  sanat: ['sanat'], mitoloji: ['sanat'],
 }
 
 export async function ilgiliYazilar(test: { slug: string; title: string; type: string; category: string | null }, dil: Dil, adet = 3): Promise<IlgiliYazi[]> {
