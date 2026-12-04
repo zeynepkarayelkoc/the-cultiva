@@ -110,6 +110,8 @@ Son güncelleme: 2 Aralık 2026
 
 **Türkçe test adayları (Keyword Planner, 4 Aralık):** 1K-10K: Game of Thrones karakter (rakip onedio), Disney prensesi (onedio), BTS üyesi, bağlanma stili (-%90). 100-1K: anime/Naruto/One Piece, Squid Game, Wednesday, How I Met Your Mother, Arka Sokaklar, Yalan Dünya, Marvel, çizgi film karakteri, hangi çiçeksin, sevgi dili, bayrak/başkentler/Türkiye haritası testi, şarkı tahmin. Yapıldı: Hogwarts binası, Stranger Things.
 
+**"Quiz" kelimesiyle aramalar (Keyword Planner, 4 Aralık):** "quiz" diye arayan bilgi testi istiyor; başlıkta "Quiz" geçmeli. futbol quiz 10K-100K (+%900, Türkçe rakip yok denecek kadar az); harry potter quiz, friends quiz (+%900), one piece quiz, müzik quiz 1K-10K; bilgi yarışması soruları, genel kültür soruları ve cevapları, tarih soruları, coğrafya soruları, mantık soruları, kim milyoner olmak ister soruları 1K-10K; bilmeceler ve cevapları, zeka soruları 10K-100K (liste yazısı biçimi, rakip gazeteler). 100-1K: kpop/bts/anime/naruto/marvel/stranger things/bayrak/tarih/rap/takım/minecraft/pokemon/brawl stars/valorant/futbolcu/şarkı quiz.
+
 **İçerik adayları (araştırması yapıldı):**
 - TR yazılar: Zeus, Hades, Afrodit, Prometheus, Sisifos (mitoloji); "sürrealizm nedir", "kübizm nedir", "pop art nedir". Rakipler zayıf (Vikipedi + oggusto + tablo siteleri).
 - TR testler: "aşk testi" (10K-100K, rakipler uygulamalar), Kızılcık Şerbeti karakter testi (karakter bilgisi doğrulanmalı), GoT, Disney prensesi, Stranger Things.
