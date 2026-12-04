@@ -14,7 +14,8 @@ import { kume } from '@/lib/testVeri'
 type TestOzet = { slug: string; type: string; category: string | null }
 
 export type TestKategori = {
-  tur: string                 // adres: /testler/<tur>
+  dil: 'tr' | 'en'
+  tur: string                 // adres: /testler/<tur> (TR) ya da /en/quizzes/<tur> (EN)
   ad: string                  // kısa ad (menü, bağlantı)
   baslik: string              // H1
   metaBaslik: string          // <title>, 60 karakteri geçmesin
@@ -27,6 +28,7 @@ const dizi = (t: TestOzet) => kume(t) === 'dizi-karakter' || /fanisin|quiz-diziy
 
 export const TEST_KATEGORILERI: TestKategori[] = [
   {
+    dil: 'tr',
     tur: 'dizi-karakter-testleri',
     ad: 'Dizi ve karakter testleri',
     baslik: 'Dizi Karakter Testleri: Hangi Karaktersin?',
@@ -39,6 +41,7 @@ export const TEST_KATEGORILERI: TestKategori[] = [
     uygun: dizi,
   },
   {
+    dil: 'tr',
     tur: 'sehir-testleri',
     ad: 'Şehir testleri',
     baslik: 'Şehir Testleri: Ne Kadar Memleketlisin?',
@@ -51,6 +54,7 @@ export const TEST_KATEGORILERI: TestKategori[] = [
     uygun: t => kume(t) === 'sehir' || /sehirde|karadeniz/.test(t.slug),
   },
   {
+    dil: 'tr',
     tur: 'kisilik-testleri',
     ad: 'Kişilik testleri',
     baslik: 'Kişilik Testleri: Kendini Biraz Daha Tanı',
@@ -63,6 +67,7 @@ export const TEST_KATEGORILERI: TestKategori[] = [
     uygun: t => t.type === 'kisilik' && !dizi(t) && kume(t) !== 'sehir',
   },
   {
+    dil: 'tr',
     tur: 'bilgi-yarismasi',
     ad: 'Bilgi yarışması ve quizler',
     baslik: 'Bilgi Yarışması ve Quizler',
@@ -74,12 +79,68 @@ export const TEST_KATEGORILERI: TestKategori[] = [
     ],
     uygun: t => t.type === 'bilgi' && kume(t) !== 'sehir',
   },
+
+  /* ---------- İngilizce: /en/quizzes/<tur> ---------- */
+  {
+    dil: 'en',
+    tur: 'greek-mythology-quizzes',
+    ad: 'Greek mythology quizzes',
+    baslik: 'Greek Mythology Quizzes',
+    metaBaslik: 'Greek Mythology Quizzes: Gods, Goddesses, Godly Parent',
+    aciklama: 'Free Greek mythology quizzes: which Greek god or goddess are you, the godly parent quiz, Percy Jackson quizzes and a Greek mythology trivia quiz with the myths behind every answer.',
+    giris: [
+      'Which Greek god are you, which goddess, and who would your godly parent be? These quizzes match your personality with the gods of Olympus and the creatures of myth, and every result tells you the real story behind it: what the god ruled, which heroes they fathered and how artists have painted them.',
+      'If you would rather test what you know, try the Greek mythology trivia quiz or the Percy Jackson quiz. Each answer comes with the ancient myth it is based on.',
+    ],
+    uygun: t => /greek|god|mytholog|creature|parent|percy|demigod|egyptian/.test(t.slug),
+  },
+  {
+    dil: 'en',
+    tur: 'character-quizzes',
+    ad: 'Character quizzes',
+    baslik: 'Which Character Are You? Book and Movie Character Quizzes',
+    metaBaslik: 'Which Character Are You? Character Quizzes',
+    aciklama: 'Which character are you? Free character quizzes from Harry Potter, The Lord of the Rings and Percy Jackson, including a Hogwarts house sorting quiz.',
+    giris: [
+      'Which Hogwarts house would the Sorting Hat choose for you? Are you a Frodo or an Aragorn, an Annabeth or a Percy? These character quizzes ask how you handle friends, fear and adventure, then match you with the character who reacts the same way.',
+      'There are no right or wrong answers, and no spoilers. Each result explains the character and the story or myth behind them.',
+    ],
+    uygun: t => /character|hogwarts|sorting|percy|lord-of-the-rings/.test(t.slug),
+  },
+  {
+    dil: 'en',
+    tur: 'personality-quizzes',
+    ad: 'Personality quizzes',
+    baslik: 'Fun Personality Quizzes',
+    metaBaslik: 'Fun Personality Quizzes: Aura, Aesthetic, Archetype',
+    aciklama: 'Free fun personality quizzes: what color is your aura, what is my aesthetic, which of the 12 archetypes are you, your spirit animal, mental age and color season.',
+    giris: [
+      'What color is your aura? What is your aesthetic, your spirit animal or your mental age? These quick personality quizzes take two or three minutes each and give you a result worth sharing.',
+      'They are made for fun rather than diagnosis, but some draw on real ideas: the archetype quiz uses Carl Jung\'s twelve archetypes, and the color season quiz follows the seasonal color analysis used by stylists.',
+    ],
+    uygun: t => t.type === 'kisilik' && !/greek|god|mytholog|parent|percy|egyptian|character|hogwarts|sorting|lord-of-the-rings/.test(t.slug),
+  },
+  {
+    dil: 'en',
+    tur: 'art-quizzes',
+    ad: 'Art quizzes',
+    baslik: 'Art Quizzes: Paintings, Symbols and Art History',
+    metaBaslik: 'Art Quizzes: Art History, Famous Paintings, Art Terms',
+    aciklama: 'Free art quizzes: which famous painting are you, which art movement, an art symbolism quiz and an art terms quiz on chiaroscuro, sfumato and more.',
+    giris: [
+      'Can you read a painting? These art quizzes test your eye for famous paintings, the symbols artists hid in them and the words art historians love, from chiaroscuro to sfumato.',
+      'Prefer something lighter? Find out which famous painting or art movement matches your personality, or play our daily game, Guess the Painting.',
+    ],
+    uygun: t => /art-|painting|symbolism/.test(t.slug),
+  },
 ]
 
-export const testKategorisi = (tur: string) => TEST_KATEGORILERI.find(k => k.tur === tur) ?? null
+export const testKategorisi = (tur: string, dil: 'tr' | 'en' = 'tr') => TEST_KATEGORILERI.find(k => k.tur === tur && k.dil === dil) ?? null
+export const dilKategorileri = (dil: 'tr' | 'en') => TEST_KATEGORILERI.filter(k => k.dil === dil)
+export const kategoriYolu = (k: TestKategori) => (k.dil === 'en' ? `/en/quizzes/${k.tur}` : `/testler/${k.tur}`)
 
 /** Bir testin ait olduğu ilk kategori (test sayfasından "tümü" bağlantısı için). */
-export function testinKategorisi(t: TestOzet): TestKategori | null {
-  // Dizi ve şehir daha özel; önce onlar
-  return TEST_KATEGORILERI.find(k => k.uygun(t)) ?? null
+export function testinKategorisi(t: TestOzet & { lang?: string | null }): TestKategori | null {
+  const dil = t.lang === 'en' ? 'en' : 'tr'
+  return TEST_KATEGORILERI.find(k => k.dil === dil && k.uygun(t)) ?? null
 }

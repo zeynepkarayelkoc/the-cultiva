@@ -6,7 +6,7 @@ import { sayfaMetadata } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import Sayfalama from '@/components/Sayfalama'
 import { dilim, sayfaYolu } from '@/lib/sayfalama'
-import { TEST_KATEGORILERI } from '@/lib/testKategori'
+import { dilKategorileri, kategoriYolu } from '@/lib/testKategori'
 import { Fragment } from 'react'
 import { ListeReklami } from '@/components/AdBanner'
 
@@ -46,8 +46,8 @@ export async function TestlerListesi({ sayfa }: { sayfa: number }) {
 
       {/* Kategori sayfaları (lib/testKategori.ts) */}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', margin: '-1rem 0 2.2rem' }}>
-        {TEST_KATEGORILERI.map(k => (
-          <Link key={k.tur} href={`/testler/${k.tur}`} style={{ fontSize: '0.8rem', padding: '0.5rem 1rem', borderRadius: 50, border: '1px solid var(--border)', background: 'white', color: 'var(--text)', textDecoration: 'none' }}>{k.ad}</Link>
+        {dilKategorileri('tr').map(k => (
+          <Link key={k.tur} href={kategoriYolu(k)} style={{ fontSize: '0.8rem', padding: '0.5rem 1rem', borderRadius: 50, border: '1px solid var(--border)', background: 'white', color: 'var(--text)', textDecoration: 'none' }}>{k.ad}</Link>
         ))}
       </div>
 

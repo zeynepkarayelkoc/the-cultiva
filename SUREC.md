@@ -117,7 +117,7 @@ Son güncelleme: 2 Aralık 2026
 - TR testler: "aşk testi" (10K-100K, rakipler uygulamalar), Kızılcık Şerbeti karakter testi (karakter bilgisi doğrulanmalı), GoT, Disney prensesi, Stranger Things.
 - EN: "what is impasto / triptych / mannerism" (Tate/MoMA dolu, zor); Narcissus myth, Prometheus myth (10K-100K).
 
-**Test kategori sayfaları:** `/testler/dizi-karakter-testleri`, `/testler/sehir-testleri`, `/testler/kisilik-testleri`, `/testler/bilgi-yarismasi`. Tanımlar ve hangi testin hangi sayfaya düştüğü `lib/testKategori.ts`'te (slug kümesine göre, yeni test otomatik katılır). /testler sayfasından, her Türkçe test sayfasından ve site haritasından bağlantı var. Hedef: "karakter testi", "kişilik testi", "bilgi yarışması" gibi genel aramalar.
+**Test kategori sayfaları:** EN: `/en/quizzes/greek-mythology-quizzes`, `/character-quizzes`, `/personality-quizzes`, `/art-quizzes` (ortak bileşen `components/TestKategoriSayfasi.tsx`). TR: `/testler/dizi-karakter-testleri`, `/testler/sehir-testleri`, `/testler/kisilik-testleri`, `/testler/bilgi-yarismasi`. Tanımlar ve hangi testin hangi sayfaya düştüğü `lib/testKategori.ts`'te (slug kümesine göre, yeni test otomatik katılır). /testler sayfasından, her Türkçe test sayfasından ve site haritasından bağlantı var. Hedef: "karakter testi", "kişilik testi", "bilgi yarışması" gibi genel aramalar.
 
 **Test başlıklarında "quiz":** `lib/testSeo.ts` Türkçe testlerin <title>'ını değiştirir (H1 aynı). Bir dizinin hem bilgi hem kişilik testi varsa "Quiz" bilgi testine, "Karakter Testi" kişilik testine. Yeni test eklenince buraya da eklenebilir. Quizler 12 soru (kullanıcı tercihi: 20 yorar).
 

@@ -6,11 +6,13 @@ import { sayfaMetadata } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import Sayfalama from '@/components/Sayfalama'
 import { dilim, sayfaYolu } from '@/lib/sayfalama'
+import Link from 'next/link'
+import { dilKategorileri, kategoriYolu } from '@/lib/testKategori'
 
 export async function quizzesMetadata(sayfa: number): Promise<Metadata> {
   return sayfaMetadata({
-    baslik: sayfa > 1 ? `Art History Quizzes, page ${sayfa}` : 'Art History Quizzes',
-    aciklama: 'Free art history and culture quizzes from The Cultiva. Test your eye for paintings, symbols and techniques.',
+    baslik: sayfa > 1 ? `Free Quizzes, page ${sayfa}` : 'Free Quizzes: Personality, Mythology and Art Quizzes',
+    aciklama: 'Free personality quizzes, Greek mythology quizzes, character quizzes and art quizzes from The Cultiva. No sign-up, results you can share.',
     yol: sayfaYolu('/en/quizzes', sayfa, 'page'),
     dil: 'en',
   })
@@ -27,8 +29,13 @@ export async function EnQuizListesi({ sayfa }: { sayfa: number }) {
         Quizzes
       </h1>
       <p style={{ color: 'var(--muted)', fontSize: '0.95rem', margin: '0 0 2.5rem' }}>
-        Test your eye for art: paintings, symbols, techniques and the stories behind them.
+        Personality quizzes, Greek mythology, book characters and art: find out who you are, or test what you know.
       </p>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', margin: '-1.5rem 0 2.2rem' }}>
+        {dilKategorileri('en').map(k => (
+          <Link key={k.tur} href={kategoriYolu(k)} style={{ fontSize: '0.8rem', padding: '0.5rem 1rem', borderRadius: 50, border: '1px solid var(--border)', background: 'white', color: 'var(--text)', textDecoration: 'none' }}>{k.ad}</Link>
+        ))}
+      </div>
       {testler.length === 0
         ? <p style={{ color: 'var(--muted)' }}>New quizzes are on the way.</p>
         : <TestKartlari testler={testler} reklamli />}

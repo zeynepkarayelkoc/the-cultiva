@@ -3,7 +3,7 @@ import type { Quiz, QuizOutcome } from '@/lib/quiz'
 import { METIN, testYolu, type Dil } from '@/lib/i18n'
 import AdBanner, { REKLAM_SLOT } from '@/components/AdBanner'
 import { testGirisi } from '@/lib/testGiris'
-import { testinKategorisi } from '@/lib/testKategori'
+import { testinKategorisi, kategoriYolu } from '@/lib/testKategori'
 
 /*
   Test sayfasının altındaki içerik bölümü.
@@ -249,10 +249,10 @@ export default function TestSayfaIcerik({ quiz, digerTestler, yazilar = [] }: Pr
       {digerTestler.length > 0 && (
         <>
           <h2 style={baslik}>{t.baskaTestler}</h2>
-          {dil === 'tr' && testinKategorisi(quiz) && (
+          {testinKategorisi(quiz) && (
             <p style={{ ...paragraf, margin: '-0.3rem 0 0.9rem' }}>
-              <Link href={`/testler/${testinKategorisi(quiz)!.tur}`} style={{ color: 'var(--terra)', borderBottom: '1px solid rgba(181,115,74,0.35)' }}>
-                Tüm {testinKategorisi(quiz)!.ad.toLocaleLowerCase('tr')} →
+              <Link href={kategoriYolu(testinKategorisi(quiz)!)} style={{ color: 'var(--terra)', borderBottom: '1px solid rgba(181,115,74,0.35)' }}>
+                {dil === 'en' ? `All ${testinKategorisi(quiz)!.ad.toLowerCase()} →` : `Tüm ${testinKategorisi(quiz)!.ad.toLocaleLowerCase('tr')} →`}
               </Link>
             </p>
           )}
