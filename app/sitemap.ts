@@ -1,5 +1,6 @@
 import { TEST_KATEGORILERI, kategoriYolu } from '@/lib/testKategori'
 import { BURCLAR, TUM_CIFTLER, ciftSlug } from '@/lib/burclar'
+import { SIGNS, ALL_PAIRS, pairSlug } from '@/lib/zodiac'
 import type { MetadataRoute } from 'next'
 import { createPublicClient } from '@/lib/supabase/public'
 import { authorSlug } from '@/lib/authorSlug'
@@ -57,6 +58,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_ADRES}/burc-uyumu`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.7 },
     ...BURCLAR.map(b => ({ url: `${SITE_ADRES}/burc-uyumu/${b.slug}`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.5 })),
     ...TUM_CIFTLER.map(([a, b]) => ({ url: `${SITE_ADRES}/burc-uyumu/${ciftSlug(a, b)}`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.5 })),
+    { url: `${SITE_ADRES}/en/zodiac-compatibility`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.7 },
+    ...SIGNS.map(s => ({ url: `${SITE_ADRES}/en/zodiac-compatibility/${s.slug}`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.5 })),
+    ...ALL_PAIRS.map(([a, b]) => ({ url: `${SITE_ADRES}/en/zodiac-compatibility/${pairSlug(a, b)}`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.5 })),
+    { url: `${SITE_ADRES}/en/name-compatibility`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.6 },
     { url: `${SITE_ADRES}/isim-uyumu`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.6 },
     ...TEST_KATEGORILERI.map(k => ({ url: `${SITE_ADRES}${kategoriYolu(k)}`, lastModified: bugun, changeFrequency: 'weekly' as const, priority: 0.7 })),
     { url: `${SITE_ADRES}/gunun-tablosu`,  lastModified: bugun, changeFrequency: 'daily',  priority: 0.8 },

@@ -10,6 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
     baslik: 'Burç Uyumu Hesaplama: Hangi Burçlar Uyumlu?',
     aciklama: 'Burç uyumu hesaplama: iki burcu seç, aşk, arkadaşlık, iletişim ve güven uyumunu gör. Koç, Boğa, İkizler, Yengeç, Aslan, Başak, Terazi, Akrep, Yay, Oğlak, Kova ve Balık için 78 burç çifti.',
     yol: '/burc-uyumu',
+    dilAlternatifleri: { tr: '/burc-uyumu', en: '/en/zodiac-compatibility' },
   })
 }
 

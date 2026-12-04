@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
+import { signOf, pairSlug } from '@/lib/zodiac'
 import { burcBul, ciftCoz, ciftSlug, uyumPuani, uyumEtiketi, ciftMetni, burcSiralamasi, type Burc } from '@/lib/burclar'
 import BurcHesaplayici from '@/components/BurcHesaplayici'
 import JsonLd from '@/components/JsonLd'
@@ -33,6 +34,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
       baslik: `${r.a.ad} Burcu Uyumu: ${r.a.ad} Hangi Burçlarla Uyumlu?`,
       aciklama: `${r.a.ad} burcu (${r.a.tarih}) aşkta ve arkadaşlıkta hangi burçlarla uyumlu? 12 burçla uyum puanları, en uyumlu ve en zorlu eşleşmeler.`,
       yol: `/burc-uyumu/${r.a.slug}`,
+      dilAlternatifleri: { tr: `/burc-uyumu/${r.a.slug}`, en: `/en/zodiac-compatibility/${signOf(r.a).slug}` },
     })
   }
   const { a, b } = r
@@ -41,6 +43,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
     baslik: ayni ? `${a.ad} ve ${a.ad} Uyumu: Aşk ve Arkadaşlık` : `${a.ad} ve ${b.ad} Uyumu: Aşk, Arkadaşlık ve Evlilik`,
     aciklama: `${a.ad} ve ${b.ad} burç uyumu: aşk, arkadaşlık, iletişim ve güven puanları, ilişkinin güçlü yanları, zorlukları ve tavsiyeler.`,
     yol: `/burc-uyumu/${ciftSlug(a, b)}`,
+    dilAlternatifleri: { tr: `/burc-uyumu/${ciftSlug(a, b)}`, en: `/en/zodiac-compatibility/${pairSlug(signOf(a), signOf(b))}` },
   })
 }
 

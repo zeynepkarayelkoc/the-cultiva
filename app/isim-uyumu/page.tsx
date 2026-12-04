@@ -10,6 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
     baslik: 'İsim Uyumu Hesaplama: Aşk Uyumu Testi',
     aciklama: 'İsim uyumu hesaplama: iki ismi yaz, aşk uyumunuzu yüzde olarak gör ve sonucu paylaş. Ücretsiz, eğlence amaçlı isim uyumu testi.',
     yol: '/isim-uyumu',
+    dilAlternatifleri: { tr: '/isim-uyumu', en: '/en/name-compatibility' },
   })
 }
 

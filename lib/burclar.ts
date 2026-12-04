@@ -67,8 +67,8 @@ export function ciftCoz(s: string): [Burc, Burc] | null {
 export const TUM_CIFTLER: [Burc, Burc][] = BURCLAR.flatMap((a, i) => BURCLAR.slice(i).map(b => [a, b] as [Burc, Burc]))
 
 /* ---------- Açı ---------- */
-type Aci = 'ayni' | 'komsu' | 'altmislik' | 'kare' | 'ucgen' | 'yuzellilik' | 'karsit'
-function aci(a: Burc, b: Burc): Aci {
+export type Aci = 'ayni' | 'komsu' | 'altmislik' | 'kare' | 'ucgen' | 'yuzellilik' | 'karsit'
+export function aci(a: Burc, b: Burc): Aci {
   const d = Math.abs(sira(a) - sira(b)); const m = Math.min(d, 12 - d)
   return (['ayni', 'komsu', 'altmislik', 'kare', 'ucgen', 'yuzellilik', 'karsit'] as const)[m]
 }

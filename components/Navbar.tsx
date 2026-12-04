@@ -1,9 +1,34 @@
 'use client'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
+import { burcBul, ciftCoz, ciftSlug } from '@/lib/burclar'
+import { signOf, signBySlug, parsePair, pairSlug } from '@/lib/zodiac'
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { yolDili } from '@/lib/translations'
+
+function enKarsilik(yol: string) {
+  if (yol === '/gunun-tablosu') return '/en/guess-the-painting'
+  if (yol === '/isim-uyumu') return '/en/name-compatibility'
+  if (yol.startsWith('/burc-uyumu')) {
+    const s = yol.split('/')[2]
+    if (!s) return '/en/zodiac-compatibility'
+    const tek = burcBul(s); if (tek) return `/en/zodiac-compatibility/${signOf(tek).slug}`
+    const c = ciftCoz(s); if (c) return `/en/zodiac-compatibility/${pairSlug(signOf(c[0]), signOf(c[1]))}`
+  }
+  return '/en'
+}
+function trKarsilik(yol: string) {
+  if (yol === '/en/guess-the-painting') return '/gunun-tablosu'
+  if (yol === '/en/name-compatibility') return '/isim-uyumu'
+  if (yol.startsWith('/en/zodiac-compatibility')) {
+    const s = yol.split('/')[3]
+    if (!s) return '/burc-uyumu'
+    const tek = signBySlug(s); if (tek) return `/burc-uyumu/${tek.tr.slug}`
+    const c = parsePair(s); if (c) return `/burc-uyumu/${ciftSlug(c[0].tr, c[1].tr)}`
+  }
+  return '/'
+}
 
 export default function Navbar() {
   const pathname = usePathname()
@@ -48,10 +73,10 @@ export default function Navbar() {
   ]
   const masaustuMenu = en ? enMenu : [...categories.slice(0, 3), { href: '/testler', label: 'testler' }, { href: '/gunun-tablosu', label: 'günün tablosu' }]
   const mobilMenu = en ? enMenu : [...categories, { href: '/testler', label: 'testler' }, { href: '/gunun-tablosu', label: 'günün tablosu' }]
-  // Oyun sayfasında dil düğmesi diğer dildeki oyuna gitsin
+  // Oyun ve uyum sayfalarında dil düğmesi diğer dildeki karşılığa gitsin
   const dilBaglanti = en
-    ? { href: pathname === '/en/guess-the-painting' ? '/gunun-tablosu' : '/', label: 'türkçe', hrefLang: 'tr' }
-    : { href: pathname === '/gunun-tablosu' ? '/en/guess-the-painting' : '/en', label: 'EN', hrefLang: 'en' }
+    ? { href: trKarsilik(pathname), label: 'türkçe', hrefLang: 'tr' }
+    : { href: enKarsilik(pathname), label: 'EN', hrefLang: 'en' }
 
   return (
     <nav style={{

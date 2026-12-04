@@ -35,6 +35,9 @@ export async function EnQuizListesi({ sayfa }: { sayfa: number }) {
         {dilKategorileri('en').map(k => (
           <Link key={k.tur} href={kategoriYolu(k)} style={{ fontSize: '0.8rem', padding: '0.5rem 1rem', borderRadius: 50, border: '1px solid var(--border)', background: 'white', color: 'var(--text)', textDecoration: 'none' }}>{k.ad}</Link>
         ))}
+        {[['/en/zodiac-compatibility', 'Zodiac compatibility'], ['/en/name-compatibility', 'Name compatibility']].map(([h, ad]) => (
+          <Link key={h} href={h} style={{ fontSize: '0.8rem', padding: '0.5rem 1rem', borderRadius: 50, border: '1px solid var(--border)', background: 'var(--cream, #f5f0e8)', color: 'var(--text)', textDecoration: 'none' }}>{ad}</Link>
+        ))}
       </div>
       {testler.length === 0
         ? <p style={{ color: 'var(--muted)' }}>New quizzes are on the way.</p>
