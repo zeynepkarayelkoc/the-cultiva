@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
     baslik: `Yaşam Yolu Sayısı ${s.no} Anlamı: Kişilik, Aşk ve Kariyer`,
     aciklama: `Yaşam yolu sayısı ${s.no} ne demek? ${s.no} sayısının kişilik özellikleri, aşkta ve kariyerde anlamı, güçlü yanları, zorlukları ve uyumlu olduğu sayılar.`,
     yol: `/yasam-yolu-sayisi/${s.slug}`,
+    dilAlternatifleri: { tr: `/yasam-yolu-sayisi/${s.slug}`, en: `/en/life-path-number/${s.slug}` },
   })
 }
 

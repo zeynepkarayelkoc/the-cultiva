@@ -9,6 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
     baslik: 'Melek Sayıları ve Anlamları: 111, 222, 333, 1111 Ne Demek?',
     aciklama: 'Melek sayıları ve anlamları: saatte, plakada sık gördüğün 111, 222, 333, 444, 555, 777, 1111 gibi tekrar eden sayılar ne demek? Aşk, iş ve genel anlamları.',
     yol: '/melek-sayilari',
+    dilAlternatifleri: { tr: '/melek-sayilari', en: '/en/angel-numbers' },
   })
 }
 

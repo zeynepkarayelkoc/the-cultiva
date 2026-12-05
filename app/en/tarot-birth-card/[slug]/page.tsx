@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { BIRTH_CARDS, cardBySlug } from '@/lib/tarotBirthCard'
+import { YEAR_TEXT } from '@/lib/tarotYearCard'
 import BirthCardCalculator from '@/components/BirthCardCalculator'
 import JsonLd from '@/components/JsonLd'
 import { sayfaMetadata, kirintiSemasi } from '@/lib/seo'
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   if (!c) return { title: 'Page not found' }
   return sayfaMetadata({
     baslik: `${c.name} Tarot Birth Card Meaning (Card ${c.no})`,
-    aciklama: `${c.name} as your tarot birth card: what card ${c.no} means for your personality and as a relationship card, its shadow side and its advice.`,
+    aciklama: `${c.name} as your tarot birth card: what card ${c.no} means for your personality, as a relationship card and as your 2027 year card, plus its shadow side and advice.`,
     yol: `/en/tarot-birth-card/${c.slug}`,
     dil: 'en',
     dilAlternatifleri: { tr: `/tema-karti/${c.trSlug}`, en: `/en/tarot-birth-card/${c.slug}` },
@@ -35,6 +36,7 @@ export default async function BirthCardDetail({ params }: P) {
     [`What does it mean if ${c.name} is my birth card?`, c.personal],
     [`What does ${c.name} mean as a relationship card?`, c.relationship],
     [`What is the shadow side of ${c.name}?`, c.shadow],
+    [`What does ${c.name} mean as a year card?`, YEAR_TEXT[c.no]],
   ]
 
   return (
@@ -61,6 +63,10 @@ export default async function BirthCardDetail({ params }: P) {
       <p style={p}>{c.shadow}</p>
       <h2 style={h2}>The card&apos;s advice</h2>
       <p style={{ ...p, fontStyle: 'italic' }}>&ldquo;{c.advice}&rdquo;</p>
+
+      <h2 id="year-card" style={h2}>{c.name} as your 2027 year card</h2>
+      <p style={p}>{YEAR_TEXT[c.no]}</p>
+      <p style={p}><Link href="/en/tarot-year-card" style={{ color: 'var(--terra)' }}>Calculate your 2027 year card →</Link></p>
 
       <h2 style={h2}>FAQ</h2>
       {faq.map(([q, a]) => (

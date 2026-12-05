@@ -13,6 +13,9 @@ function enKarsilik(yol: string) {
   if (yol === '/gunun-tablosu') return '/en/guess-the-painting'
   if (yol === '/isim-uyumu') return '/en/name-compatibility'
   if (yol === '/astroloji') return '/en/astrology'
+  if (yol === '/yil-karti') return '/en/tarot-year-card'
+  if (yol.startsWith('/yasam-yolu-sayisi')) return yol.replace('/yasam-yolu-sayisi', '/en/life-path-number')
+  if (yol.startsWith('/melek-sayilari')) return yol.replace('/melek-sayilari', '/en/angel-numbers')
   if (yol.startsWith('/tema-karti')) { const c = cardByTrSlug(yol.split('/')[2] ?? ''); return c ? `/en/tarot-birth-card/${c.slug}` : '/en/tarot-birth-card' }
   if (yol.startsWith('/burc-uyumu')) {
     const s = yol.split('/')[2]
@@ -26,6 +29,9 @@ function trKarsilik(yol: string) {
   if (yol === '/en/guess-the-painting') return '/gunun-tablosu'
   if (yol === '/en/name-compatibility') return '/isim-uyumu'
   if (yol === '/en/astrology') return '/astroloji'
+  if (yol === '/en/tarot-year-card') return '/yil-karti'
+  if (yol.startsWith('/en/life-path-number')) return yol.replace('/en/life-path-number', '/yasam-yolu-sayisi')
+  if (yol.startsWith('/en/angel-numbers')) return yol.replace('/en/angel-numbers', '/melek-sayilari')
   if (yol.startsWith('/en/tarot-birth-card')) { const c = cardBySlug(yol.split('/')[3] ?? ''); return c ? `/tema-karti/${c.trSlug}` : '/tema-karti' }
   if (yol.startsWith('/en/zodiac-compatibility')) {
     const s = yol.split('/')[3]

@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
     baslik: `${m.sayi} Melek Sayısı Anlamı: ${m.sayi}${s ? ` ve ${s}` : ''} Görmek Ne Demek?`,
     aciklama: `${m.sayi} ne demek? ${m.sayi} melek sayısının anlamı${s ? `, saatte ${s} görmek` : ''}, aşkta ve işte ne anlama geldiği. ${m.baslik}.`,
     yol: `/melek-sayilari/${m.sayi}`,
+    dilAlternatifleri: { tr: `/melek-sayilari/${m.sayi}`, en: `/en/angel-numbers/${m.sayi}` },
   })
 }
 

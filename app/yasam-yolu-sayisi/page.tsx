@@ -10,6 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
     baslik: 'Yaşam Yolu Sayısı Hesaplama: Numerolojide Sayın Kaç?',
     aciklama: 'Yaşam yolu sayısı hesaplama: doğum tarihini gir, numerolojideki yaşam yolu sayını bul. 1\'den 9\'a ve usta sayılar 11, 22, 33: kişilik, aşk, kariyer ve uyumlu sayılar.',
     yol: '/yasam-yolu-sayisi',
+    dilAlternatifleri: { tr: '/yasam-yolu-sayisi', en: '/en/life-path-number' },
   })
 }
 

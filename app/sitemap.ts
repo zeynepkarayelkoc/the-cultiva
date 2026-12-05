@@ -5,6 +5,8 @@ import { KARTLAR } from '@/lib/temaKarti'
 import { BIRTH_CARDS } from '@/lib/tarotBirthCard'
 import { SAYILAR } from '@/lib/yasamYolu'
 import { MELEK_SAYILARI } from '@/lib/melekSayilari'
+import { LIFE_PATHS } from '@/lib/lifePath'
+import { ANGEL_NUMBERS } from '@/lib/angelNumbers'
 import type { MetadataRoute } from 'next'
 import { createPublicClient } from '@/lib/supabase/public'
 import { authorSlug } from '@/lib/authorSlug'
@@ -74,6 +76,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...SAYILAR.map(s => ({ url: `${SITE_ADRES}/yasam-yolu-sayisi/${s.slug}`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.5 })),
     { url: `${SITE_ADRES}/melek-sayilari`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.7 },
     ...MELEK_SAYILARI.map(m => ({ url: `${SITE_ADRES}/melek-sayilari/${m.sayi}`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.5 })),
+    { url: `${SITE_ADRES}/en/tarot-year-card`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.8 },
+    { url: `${SITE_ADRES}/en/life-path-number`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.7 },
+    ...LIFE_PATHS.map(s => ({ url: `${SITE_ADRES}/en/life-path-number/${s.slug}`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.5 })),
+    { url: `${SITE_ADRES}/en/angel-numbers`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.7 },
+    ...ANGEL_NUMBERS.map(m => ({ url: `${SITE_ADRES}/en/angel-numbers/${m.number}`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.5 })),
     { url: `${SITE_ADRES}/en/astrology`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${SITE_ADRES}/en/tarot-birth-card`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.8 },
     ...BIRTH_CARDS.map(c => ({ url: `${SITE_ADRES}/en/tarot-birth-card/${c.slug}`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.5 })),

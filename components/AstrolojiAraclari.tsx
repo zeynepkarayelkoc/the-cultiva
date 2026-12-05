@@ -17,13 +17,16 @@ export const ARACLAR_TR = [
 
 export const ARACLAR_EN = [
   { href: '/en/tarot-birth-card', baslik: 'Tarot birth card', aciklama: 'Your birth card, soul card and relationship card', simge: '✦' },
+  { href: '/en/tarot-year-card', baslik: '2027 tarot year card', aciklama: 'What theme will the new year bring you?', simge: '☾' },
   { href: '/en/zodiac-compatibility', baslik: 'Zodiac compatibility', aciklama: 'Love and friendship scores for any two signs', simge: '♈' },
+  { href: '/en/life-path-number', baslik: 'Life path number', aciklama: 'Your core number in numerology', simge: '9' },
   { href: '/en/name-compatibility', baslik: 'Name compatibility', aciklama: 'Two names, one compatibility score', simge: '♥' },
+  { href: '/en/angel-numbers', baslik: 'Angel numbers', aciklama: 'What do 111, 222 and 11:11 mean?', simge: '∞' },
 ]
 
 /** Menüde "astroloji" hangi yollarda aktif görünsün */
 export const ASTROLOJI_YOLLARI = ['/astroloji', '/tema-karti', '/yil-karti', '/burc-uyumu', '/yasam-yolu-sayisi', '/isim-uyumu', '/melek-sayilari']
-export const ASTROLOGY_PATHS = ['/en/astrology', '/en/tarot-birth-card', '/en/zodiac-compatibility', '/en/name-compatibility']
+export const ASTROLOGY_PATHS = ['/en/astrology', '/en/tarot-birth-card', '/en/tarot-year-card', '/en/zodiac-compatibility', '/en/name-compatibility', '/en/life-path-number', '/en/angel-numbers']
 
 export default function AstrolojiAraclari({ dil = 'tr', baslik }: { dil?: 'tr' | 'en'; baslik?: string }) {
   const liste = dil === 'en' ? ARACLAR_EN : ARACLAR_TR

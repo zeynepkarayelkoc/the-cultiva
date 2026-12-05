@@ -10,6 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
     baslik: '2027 Yıl Kartı Hesaplama: Tarotta Yıl Kartım Ne?',
     aciklama: '2027 yıl kartı hesaplama: doğum günün ve ayınla tarottaki yıl kartını bul. Yıl kartı nasıl hesaplanır, 22 kartın yıl anlamı ve 2027\'de seni bekleyen tema.',
     yol: '/yil-karti',
+    dilAlternatifleri: { tr: '/yil-karti', en: '/en/tarot-year-card' },
   })
 }
 

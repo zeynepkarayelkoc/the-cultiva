@@ -10,6 +10,7 @@ import { ingilizceSluglar } from '@/lib/translations'
 import { sayfaMetadata, siteSemasi } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import Sayfalama from '@/components/Sayfalama'
+import AstrolojiAraclari from '@/components/AstrolojiAraclari'
 import { dilim, sayfaYolu } from '@/lib/sayfalama'
 
 const BASLIK = 'The Cultiva: Art, Myth and Culture Explained'
@@ -65,6 +66,16 @@ export async function EnAnasayfa({ sayfa }: { sayfa: number }) {
             <Link href="/en/quizzes" style={{ fontSize: '0.8rem', color: 'var(--terra)' }}>All quizzes →</Link>
           </div>
           <TestKartlari testler={testler.slice(0, 3)} />
+        </section>
+      )}
+
+      {sayfa === 1 && (
+        <section style={{ marginBottom: '3.5rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+            <h2 style={bolumBaslik}>Tarot and numerology tools</h2>
+            <Link href="/en/astrology" style={{ fontSize: '0.8rem', color: 'var(--terra)' }}>All tools →</Link>
+          </div>
+          <AstrolojiAraclari dil="en" />
         </section>
       )}
 
