@@ -101,7 +101,7 @@ Son güncelleme: 2 Aralık 2026
 ## 7. Sırada ne var
 
 **Dizine ekleme kuyruğu** (günde ~10, kota yüzünden bekliyor):
-0. **Sıradaki (5 Aralık'ta kota doluydu, site haritası yeniden gönderildi):** /yazi/alti-ustu-istanbul-oyunculari-ve-karakterleri, /yazi/kizilcik-serbeti-oyunculari-ve-karakterleri, /yazi/koc-burcu-ozellikleri (ve diğer 11 burç), /burc-uyumu, /isim-uyumu, /en/zodiac-compatibility, /en/name-compatibility, /testler/dizi-karakter-testleri, /testler/bilgi-yarismasi, /testler/kisilik-testleri, /testler/sehir-testleri, /en/quizzes/greek-mythology-quizzes, /en/quizzes/personality-quizzes. Kota 24 saatte bir açılıyor, saat olarak son taleplerden sonra.
+0. **Sıradaki (5 Aralık'ta kota doluydu, site haritası yeniden gönderildi):** /test/hangi-aile-arasinda-karakterisin (2 Aile Arasında 4 Aralık'ta vizyonda, acil), /test/hangi-dune-karakterisin, /en/quiz/which-dune-character-are-you, /yazi/alti-ustu-istanbul-oyunculari-ve-karakterleri, /yazi/kizilcik-serbeti-oyunculari-ve-karakterleri, /yazi/koc-burcu-ozellikleri (ve diğer 11 burç), /burc-uyumu, /isim-uyumu, /en/zodiac-compatibility, /en/name-compatibility, /testler/dizi-karakter-testleri, /testler/bilgi-yarismasi, /testler/kisilik-testleri, /testler/sehir-testleri, /en/quizzes/greek-mythology-quizzes, /en/quizzes/personality-quizzes. Kota 24 saatte bir açılıyor, saat olarak son taleplerden sonra.
 1. orpheus-and-eurydice, hades-and-persephone, the-scream-meaning, the-kiss-klimt-meaning, mona-lisa-meaning
 2. what-animal-am-i, color-season, color-personality (yeni "sorular" bölümüyle tekrar)
 3. the-creation-of-adam-meaning, the-great-wave-meaning
