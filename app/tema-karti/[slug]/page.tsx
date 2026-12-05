@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { KARTLAR, kartBul } from '@/lib/temaKarti'
 import { cardByTrSlug } from '@/lib/tarotBirthCard'
+import { YIL_METNI } from '@/lib/yilKarti'
 import TemaKartiHesaplayici from '@/components/TemaKartiHesaplayici'
 import JsonLd from '@/components/JsonLd'
 import { sayfaMetadata, kirintiSemasi } from '@/lib/seo'
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   if (!k) return { title: 'Sayfa bulunamadı' }
   return sayfaMetadata({
     baslik: `Tema Kartı ${k.no}: ${k.ad} Kartı Ne Demek?`,
-    aciklama: `Tema kartı ${k.no} ${k.ad} ne demek? ${k.ad} kartının kişisel tema kartı ve ilişki tema kartı olarak anlamı, gölge yanı ve tavsiyesi.`,
+    aciklama: `Tema kartı ${k.no} ${k.ad} ne demek? ${k.ad} kartının kişisel tema kartı, ilişki tema kartı ve 2027 yıl kartı olarak anlamı, gölge yanı ve tavsiyesi.`,
     yol: `/tema-karti/${k.slug}`,
     dilAlternatifleri: { tr: `/tema-karti/${k.slug}`, en: `/en/tarot-birth-card/${cardByTrSlug(k.slug)!.slug}` },
   })
@@ -35,6 +36,7 @@ export default async function TemaKartiDetay({ params }: P) {
     [`Tema kartı ${k.no} ne demek?`, `Tema kartı ${k.no}, Büyük Arkana'nın ${k.ad} (${k.en}) kartıdır. ${k.kisisel.split('. ').slice(1, 2).join('')}.`],
     [`İlişki tema kartı ${k.no} ne demek?`, k.iliski],
     [`${k.ad} kartının gölge yanı nedir?`, k.golge],
+    [`Yıl kartı ${k.no} ne demek?`, YIL_METNI[k.no]],
   ]
 
   return (
@@ -62,6 +64,10 @@ export default async function TemaKartiDetay({ params }: P) {
       <p style={p}>{k.golge}</p>
       <h2 style={h2}>Kartın tavsiyesi</h2>
       <p style={{ ...p, fontStyle: 'italic' }}>“{k.tavsiye}”</p>
+
+      <h2 id="yil-karti" style={h2}>Yıl kartı olarak {k.ad}: 2027&apos;de seni ne bekliyor?</h2>
+      <p style={p}>{YIL_METNI[k.no]}</p>
+      <p style={p}><Link href="/yil-karti" style={{ color: 'var(--terra)' }}>2027 yıl kartını hesapla →</Link></p>
 
       <h2 style={h2}>Sık sorulanlar</h2>
       {sss.map(([q, a]) => (

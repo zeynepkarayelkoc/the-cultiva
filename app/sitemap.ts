@@ -3,6 +3,8 @@ import { BURCLAR, TUM_CIFTLER, ciftSlug } from '@/lib/burclar'
 import { SIGNS, ALL_PAIRS, pairSlug } from '@/lib/zodiac'
 import { KARTLAR } from '@/lib/temaKarti'
 import { BIRTH_CARDS } from '@/lib/tarotBirthCard'
+import { SAYILAR } from '@/lib/yasamYolu'
+import { MELEK_SAYILARI } from '@/lib/melekSayilari'
 import type { MetadataRoute } from 'next'
 import { createPublicClient } from '@/lib/supabase/public'
 import { authorSlug } from '@/lib/authorSlug'
@@ -67,6 +69,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_ADRES}/isim-uyumu`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.6 },
     { url: `${SITE_ADRES}/tema-karti`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.8 },
     ...KARTLAR.map(k => ({ url: `${SITE_ADRES}/tema-karti/${k.slug}`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.5 })),
+    { url: `${SITE_ADRES}/yil-karti`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.8 },
+    { url: `${SITE_ADRES}/yasam-yolu-sayisi`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.7 },
+    ...SAYILAR.map(s => ({ url: `${SITE_ADRES}/yasam-yolu-sayisi/${s.slug}`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.5 })),
+    { url: `${SITE_ADRES}/melek-sayilari`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.7 },
+    ...MELEK_SAYILARI.map(m => ({ url: `${SITE_ADRES}/melek-sayilari/${m.sayi}`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.5 })),
     { url: `${SITE_ADRES}/en/tarot-birth-card`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.8 },
     ...BIRTH_CARDS.map(c => ({ url: `${SITE_ADRES}/en/tarot-birth-card/${c.slug}`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.5 })),
     ...TEST_KATEGORILERI.map(k => ({ url: `${SITE_ADRES}${kategoriYolu(k)}`, lastModified: bugun, changeFrequency: 'weekly' as const, priority: 0.7 })),

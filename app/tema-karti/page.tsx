@@ -67,7 +67,7 @@ export default function TemaKartiSayfasi() {
 
       <h2 style={h2}>Başka neler var?</h2>
       <p style={p}>
-        Burcunuzla da bakmak istersen <Link href="/burc-uyumu" style={{ color: 'var(--terra)' }}>burç uyumu hesaplamayı</Link>, isimlerinizle bakmak istersen <Link href="/isim-uyumu" style={{ color: 'var(--terra)' }}>isim uyumunu</Link> dene. Diğer <Link href="/testler/kisilik-testleri" style={{ color: 'var(--terra)' }}>kişilik testlerimiz</Link> de seni bekliyor.
+        Burcunuzla da bakmak istersen <Link href="/burc-uyumu" style={{ color: 'var(--terra)' }}>burç uyumu hesaplamayı</Link>, isimlerinizle bakmak istersen <Link href="/isim-uyumu" style={{ color: 'var(--terra)' }}>isim uyumunu</Link> dene. Yeni yılın teması için <Link href="/yil-karti" style={{ color: 'var(--terra)' }}>2027 yıl kartını</Link>, numerolojide sayın için <Link href="/yasam-yolu-sayisi" style={{ color: 'var(--terra)' }}>yaşam yolu sayısını</Link>, sık gördüğün sayılar için <Link href="/melek-sayilari" style={{ color: 'var(--terra)' }}>melek sayılarını</Link> da inceleyebilirsin. Diğer <Link href="/testler/kisilik-testleri" style={{ color: 'var(--terra)' }}>kişilik testlerimiz</Link> de seni bekliyor.
       </p>
       <p style={{ ...p, fontSize: '0.8rem' }}>Tema kartı yorumları tarotun sembolik geleneğine dayanır ve eğlence amaçlıdır; kişisel kararlar için bir kehanet değildir. Kart görselleri: Pamela Colman Smith, Rider-Waite destesi (1909), kamu malı, Wikimedia Commons.</p>
     </div>
