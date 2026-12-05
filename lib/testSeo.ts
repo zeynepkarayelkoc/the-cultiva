@@ -39,6 +39,8 @@ export const TEST_SEO_BASLIK: Record<string, string> = {
   'hangi-gilmore-girls-karakterisin': 'Hangi Gilmore Girls Karakterisin? Gilmore Girls Quiz',
   'hangi-friends-karakterisin': 'Hangi Friends Karakterisin? Friends Karakter Testi',
   'hangi-stranger-things-karakterisin': 'Hangi Stranger Things Karakterisin? Stranger Things Quiz',
+  'hangi-dune-karakterisin': 'Hangi Dune Karakterisin? Dune Karakter Testi',
+  'hangi-aile-arasinda-karakterisin': 'Hangi Aile Arasında Karakterisin? 2 Aile Arasında Testi',
   'hangi-harry-potter-karakterisin': 'Hangi Harry Potter Karakterisin? Karakter Testi',
   'hangi-harry-potter-binasindasin-secmen-sapka-testi': 'Hangi Harry Potter Binasındasın? Hogwarts Binası Testi',
 
