@@ -41,7 +41,7 @@ export default function IsimUyumuSayfasi() {
 
       <h2 style={h2}>Burç uyumunuza da bakın</h2>
       <p style={p}>
-        Astrolojiye göre ne kadar uyumlu olduğunuzu merak ediyorsan <Link href="/burc-uyumu" style={{ color: 'var(--terra)' }}>burç uyumu hesaplamayı</Link> dene.
+        Astrolojiye göre ne kadar uyumlu olduğunuzu merak ediyorsan <Link href="/burc-uyumu" style={{ color: 'var(--terra)' }}>burç uyumu hesaplamayı</Link>, iki doğum tarihiyle ilişkinizin tarot kartını görmek istersen <Link href="/tema-karti" style={{ color: 'var(--terra)' }}>tema kartı hesaplamayı</Link> dene.
         İlişkide neye ihtiyaç duyduğunu öğrenmek için <Link href="/test/ruh-esi-testi-ruh-esin-nasil-biri" style={{ color: 'var(--terra)' }}>ruh eşi testi</Link> de var.
       </p>
     </div>

@@ -58,7 +58,7 @@ export default function BurcUyumuSayfasi() {
 
       <h2 style={h2}>Başka neler var?</h2>
       <p style={p}>
-        Burcun yerine isimlerinize bakmak istersen <Link href="/isim-uyumu" style={{ color: 'var(--terra)' }}>isim uyumu hesaplamayı</Link> dene.
+        Burcun yerine isimlerinize bakmak istersen <Link href="/isim-uyumu" style={{ color: 'var(--terra)' }}>isim uyumu hesaplamayı</Link>, doğum tarihlerinizle tarottaki kartınızı bulmak istersen <Link href="/tema-karti" style={{ color: 'var(--terra)' }}>tema kartı hesaplamayı</Link> dene.
         İlişkide neye ihtiyaç duyduğunu merak ediyorsan <Link href="/test/ruh-esi-testi-ruh-esin-nasil-biri" style={{ color: 'var(--terra)' }}>ruh eşi testini</Link> ya da diğer <Link href="/testler/kisilik-testleri" style={{ color: 'var(--terra)' }}>kişilik testlerimizi</Link> çözebilirsin.
       </p>
     </div>
