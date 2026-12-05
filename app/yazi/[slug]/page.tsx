@@ -15,12 +15,12 @@ import AdBanner, { REKLAM_SLOT } from '@/components/AdBanner'
 function ikiyeBol(html: string): [string, string | null] {
   const paragraflar = html.match(/<\/p>/gi)?.length ?? 0
   if (paragraflar < 5) return [html, null]
-  let konum = -1
-  for (let i = 0; i < 2; i++) {
-    konum = html.toLowerCase().indexOf('</p>', konum + 1)
-    if (konum === -1) return [html, null]
-  }
-  const kesim = konum + 4
+  // Not: toLowerCase() kullanma. "İ" küçültülünce iki karaktere dönüşüyor, konumlar
+  // kayıyor ve kesim bir etiketin ortasına düşüyordu ("<" REKLAM "h2>" hatası).
+  const re = /<\/p>/gi
+  let m: RegExpExecArray | null = null
+  for (let i = 0; i < 2; i++) { m = re.exec(html); if (!m) return [html, null] }
+  const kesim = m!.index + m![0].length
   const bas = html.slice(0, kesim)
   // Kesim bir alıntı, liste ya da kutunun içine düşüyorsa HTML bozulmasın diye bölme
   const dengeli = ['blockquote', 'div', 'ul', 'ol', 'figure', 'table', 'section'].every(e =>
