@@ -130,6 +130,10 @@ Son güncelleme: 2 Aralık 2026
 
 **Guess the Painting (EN Günün Tablosu):** `/en/guess-the-painting`, aynı tablo ve gün numarası, `components/GununTablosu.tsx` `dil="en"` ile. hreflang iki sayfa arasında. AdSense'te otomatik reklam hariç tutulanlara bu adres de eklenmeli.
 
+**Eski yazıları yenileme (5 Aralık başladı):** Search Console'da 4-20. sırada gösterim alan eski yazılar editör gözüyle yeniden yazılıyor: slug ve yazar korunur, başlık/meta sorguya göre, "Kısaca" bilgi kutusu, soru biçiminde H2'ler, olgular doğrulanır, SSS, Commons görselleri (loveinartsz.com görselleri çıkarılır), aynı dilde iç bağlantı, yanlış kategori (seyahat) düzeltilir. Dosyalar `scripts/yenileme/`, yükleme `/api/yazi-kaydet` (yalnızca gönderilen alanları günceller). Tam yedek: `/api/yazi-yedek` (admin GET), 5 Aralık yedeği Downloads'a indirildi (`the-cultiva-yazilar-yedek-2026-12-05.json`, 552 yazı) → `yedekler/` klasörüne taşınmalı.
+- Yapıldı (yenileme-1.json): john-bergerin-aklindan-cikmayan-turk-tablosu (Ormanda Oduncu), rodinin-opucuk-heykeli (tarih hataları düzeltildi, kategori sanat), uzun-boyunlu-meryem.
+- Sırada: rokoko-ressamlari, bellininin-idealindeki-fatih-portresi-nasil-olustu, karun-hazinesi-iki-kez-calindi, papayi-resmetti-kimsesiz-oldu-mihri-musfik, mitolojinin-tablosu-cocuklarini-yiyen-saturn, chiaroscuro-vs-tenebrism (EN), moonlight-sonatanin-hikayesi. Bitenler dizine ekleme kuyruğuna.
+
 **Reklam engelleyici ricası:** `components/ReklamEngeliNotu.tsx`, `AKTIF = false`. AdSense onaylanıp reklamlar çıkınca true yap. İçeriği kilitlemez, kapatılınca 7 gün görünmez.
 
 **Diğer:**
