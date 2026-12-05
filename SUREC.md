@@ -132,7 +132,8 @@ Son güncelleme: 2 Aralık 2026
 
 **Eski yazıları yenileme (5 Aralık başladı):** Search Console'da 4-20. sırada gösterim alan eski yazılar editör gözüyle yeniden yazılıyor: slug ve yazar korunur, başlık/meta sorguya göre, "Kısaca" bilgi kutusu, soru biçiminde H2'ler, olgular doğrulanır, SSS, Commons görselleri (loveinartsz.com görselleri çıkarılır), aynı dilde iç bağlantı, yanlış kategori (seyahat) düzeltilir. Dosyalar `scripts/yenileme/`, yükleme `/api/yazi-kaydet` (yalnızca gönderilen alanları günceller). Tam yedek: `/api/yazi-yedek` (admin GET), 5 Aralık yedeği Downloads'a indirildi (`the-cultiva-yazilar-yedek-2026-12-05.json`, 552 yazı) → `yedekler/` klasörüne taşınmalı.
 - Yapıldı (yenileme-1.json): john-bergerin-aklindan-cikmayan-turk-tablosu (Ormanda Oduncu), rodinin-opucuk-heykeli (tarih hataları düzeltildi, kategori sanat), uzun-boyunlu-meryem.
-- Sırada: rokoko-ressamlari, bellininin-idealindeki-fatih-portresi-nasil-olustu, karun-hazinesi-iki-kez-calindi, papayi-resmetti-kimsesiz-oldu-mihri-musfik, mitolojinin-tablosu-cocuklarini-yiyen-saturn, chiaroscuro-vs-tenebrism (EN), moonlight-sonatanin-hikayesi. Bitenler dizine ekleme kuyruğuna.
+- Yapıldı (yenileme-2/3.json): bellininin-idealindeki-fatih-portresi-nasil-olustu (yanlış "Georgio Bellini", "Bellini Fatih'i görmedi" iddiası düzeltildi), mitolojinin-tablosu-cocuklarini-yiyen-saturn (kategori sanat), rokoko-ressamlari (kategori sanat; Rokoko olmayan çağdaşlar ayrı başlıkta), moonlight-sonatanin-hikayesi (baştan). Karun Hazinesi ve Mihri Müşfik zaten iyi durumdaydı: yalnızca Kısaca kutusu, SSS ve meta eklendi. chiaroscuro-vs-tenebrism zaten yenilenmişti, dokunulmadı.
+- 10 yazının hepsi dizine ekleme kuyruğunda. Sonraki tur: Search Console'da 4-20. sıradaki diğer eski yazılar.
 
 **Reklam engelleyici ricası:** `components/ReklamEngeliNotu.tsx`, `AKTIF = false`. AdSense onaylanıp reklamlar çıkınca true yap. İçeriği kilitlemez, kapatılınca 7 gün görünmez.
 
