@@ -101,7 +101,7 @@ Son güncelleme: 2 Aralık 2026
 ## 7. Sırada ne var
 
 **Dizine ekleme kuyruğu** (günde ~10, kota yüzünden bekliyor):
-0. **Sıradaki (5 Aralık'ta kota doluydu, site haritası yeniden gönderildi):** /burc-uyumu, /isim-uyumu, /en/zodiac-compatibility, /en/name-compatibility, /testler/dizi-karakter-testleri, /testler/bilgi-yarismasi, /testler/kisilik-testleri, /testler/sehir-testleri, /en/quizzes/greek-mythology-quizzes, /en/quizzes/personality-quizzes. Kota 24 saatte bir açılıyor, saat olarak son taleplerden sonra.
+0. **Sıradaki (5 Aralık'ta kota doluydu, site haritası yeniden gönderildi):** /yazi/alti-ustu-istanbul-oyunculari-ve-karakterleri, /yazi/kizilcik-serbeti-oyunculari-ve-karakterleri, /yazi/koc-burcu-ozellikleri (ve diğer 11 burç), /burc-uyumu, /isim-uyumu, /en/zodiac-compatibility, /en/name-compatibility, /testler/dizi-karakter-testleri, /testler/bilgi-yarismasi, /testler/kisilik-testleri, /testler/sehir-testleri, /en/quizzes/greek-mythology-quizzes, /en/quizzes/personality-quizzes. Kota 24 saatte bir açılıyor, saat olarak son taleplerden sonra.
 1. orpheus-and-eurydice, hades-and-persephone, the-scream-meaning, the-kiss-klimt-meaning, mona-lisa-meaning
 2. what-animal-am-i, color-season, color-personality (yeni "sorular" bölümüyle tekrar)
 3. the-creation-of-adam-meaning, the-great-wave-meaning
@@ -117,6 +117,8 @@ Son güncelleme: 2 Aralık 2026
 - TR yazılar: Zeus, Hades, Afrodit, Prometheus, Sisifos (mitoloji); "sürrealizm nedir", "kübizm nedir", "pop art nedir". Rakipler zayıf (Vikipedi + oggusto + tablo siteleri).
 - TR testler: "aşk testi" (10K-100K, rakipler uygulamalar), Kızılcık Şerbeti karakter testi (karakter bilgisi doğrulanmalı), GoT, Disney prensesi, Stranger Things.
 - EN: "what is impasto / triptych / mannerism" (Tate/MoMA dolu, zor); Narcissus myth, Prometheus myth (10K-100K).
+
+**Dizi ve astroloji yazıları (ana sayfada gizli):** `dizi` ve `astroloji` kategorileri (Supabase categories tablosunda da var). app/page.tsx'te `ANASAYFADA_GIZLI` ile slider, liste ve kategori bloklarından çıkarılıyor; menüde yok. Yazılar: Altı Üstü İstanbul oyuncuları (scripts/alti-ustu-istanbul-oyunculari.html), Kızılcık Şerbeti oyuncuları (scripts/kizilcik-serbeti-oyunculari.html), 12 burç özellikleri (scripts/burc-ozellikleri.py). Kaynak: televizyongazetesi.com kadro/karakter sayfaları, Vikipedi. Yazı sonunda başlığı eşleşen test varsa "Testi çöz" kutusu (lib/testVeri.ts yaziIcinTestler). Hedef: dizi oyuncuları aramaları 100K-1M, burç özellikleri 10K-100K.
 
 **Burç ve isim uyumu:** EN: `/en/zodiac-compatibility` (+12 burç, 78 çift, aynı puanlar, metin `lib/zodiac.ts`), `/en/name-compatibility`; TR-EN hreflang ve Navbar dil düğmesi eşleşiyor. TR: `/burc-uyumu` (hesaplayıcı), `/burc-uyumu/<a>-<b>` (78 çift, ters sıra kalıcı adrese yönlenir), `/burc-uyumu/<burç>` (12 burç), `/isim-uyumu`. Veri ve metin üretimi `lib/burclar.ts` (açı + element + nitelik + burcun aşktaki hâli), isim hesabı `components/IsimUyumu.tsx` (isimlerden sabit puan, sıra fark etmez, hiçbir yere gönderilmez). Keyword Planner: burç uyumu hesaplama 1K-10K, her çift 100-1K; isim uyumu testi 100-1K (+%900).
 
