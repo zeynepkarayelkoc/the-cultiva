@@ -71,6 +71,7 @@ export default async function BurcUyumuDetay({ params }: P) {
         <nav style={{ fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '1rem' }}><Link href="/burc-uyumu" style={{ color: 'var(--terra)' }}>Burç uyumu</Link> / {a.ad}</nav>
         <h1 style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: 'clamp(1.9rem, 5vw, 2.6rem)', fontWeight: 400, margin: '0 0 1rem' }}>{a.simge} {a.ad} Burcu Uyumu</h1>
         <p style={p}>{a.ad} ({a.tarih}) bir {a.element} burcu; niteliği {a.nitelik}, yöneticisi {a.gezegen}. Genel olarak {a.ozet} biri olarak tanımlanır. {a.askta} İlişkilerde en çok zorlandığı şey ise {a.zaaf}.</p>
+        <p style={p}><Link href={`/yazi/${a.slug}-burcu-ozellikleri`} style={{ color: 'var(--terra)', borderBottom: '1px solid rgba(181,115,74,0.35)' }}>{a.ad} burcu özellikleri: kadını, erkeği, aşkta ve iş hayatında →</Link></p>
         <h2 style={h2}>{a.ad} burcunun 12 burçla uyumu</h2>
         <ol style={{ paddingLeft: '1.3rem', margin: 0 }}>
           {liste.map(({ b, p: pu }) => (
