@@ -144,6 +144,6 @@ export const METIN: Record<Dil, Metinler> = { tr, en }
 
 /** Kategori adları, dile göre. */
 export const KATEGORI_ADI: Record<Dil, Record<string, string>> = {
-  tr: { yasam: 'yaşam', seyahat: 'seyahat', sanat: 'sanat', sinema: 'sinema', rehber: 'rehber', kitap: 'kitap' },
-  en: { yasam: 'life', seyahat: 'travel', sanat: 'art', sinema: 'film', rehber: 'guides', kitap: 'books' },
+  tr: { yasam: 'yaşam', seyahat: 'seyahat', sanat: 'sanat', sinema: 'sinema', rehber: 'rehber', kitap: 'kitap', dizi: 'dizi', astroloji: 'astroloji' },
+  en: { yasam: 'life', seyahat: 'travel', sanat: 'art', sinema: 'film', rehber: 'guides', kitap: 'books', dizi: 'TV', astroloji: 'astrology' },
 }

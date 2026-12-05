@@ -29,7 +29,7 @@ const categoryColors: Record<string, string> = {
 }
 const categoryLabels: Record<string, string> = {
   yasam: 'yaşam', seyahat: 'seyahat', sanat: 'sanat',
-  sinema: 'sinema', rehber: 'rehber', kitap: 'kitap',
+  sinema: 'sinema', rehber: 'rehber', kitap: 'kitap', dizi: 'dizi', astroloji: 'astroloji',
 }
 
 const editorialCats = [
@@ -49,7 +49,9 @@ export default async function Home() {
     .order('created_at', { ascending: false })
   // İngilizce yazılar /en'de listeleniyor; Türkçe ana sayfada gösterme.
   // (Panelden öne çıkarılan yazılar bu filtreye takılmaz.)
-  const posts = (tumu ?? []).filter(p => yaziDili(p.slug) === 'tr')
+  // Dizi ve astroloji rehberleri aramadan trafik için var; ana sayfanın dergi kimliğine uymuyor, gösterme.
+  const ANASAYFADA_GIZLI = ['dizi', 'astroloji']
+  const posts = (tumu ?? []).filter(p => yaziDili(p.slug) === 'tr' && !ANASAYFADA_GIZLI.includes(p.category))
 
   // Öne çıkan yazılar + slider ayarı
   const [{ data: featuredPosts }, { data: sliderSetting }] = await Promise.all([

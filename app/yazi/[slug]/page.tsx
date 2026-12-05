@@ -31,10 +31,11 @@ import JsonLd from '@/components/JsonLd'
 import { coverUrl, kapakSrcSet } from '@/lib/coverUrl'
 import { sayfaMetadata, makaleSemasi, kirintiSemasi, kisalt } from '@/lib/seo'
 import { yaziDili, ceviriSlug, dilAlternatifleri } from '@/lib/translations'
-import { METIN, KATEGORI_ADI, tarihYerel } from '@/lib/i18n'
+import { METIN, KATEGORI_ADI, tarihYerel, testYolu } from '@/lib/i18n'
+import { yaziIcinTestler } from '@/lib/testVeri'
 import BelgeDili from '@/components/BelgeDili'
 
-const labels: Record<string, string> = { yasam: 'yaşam', seyahat: 'seyahat', sanat: 'sanat', sinema: 'sinema', rehber: 'rehber', kitap: 'kitap' }
+const labels: Record<string, string> = { yasam: 'yaşam', seyahat: 'seyahat', sanat: 'sanat', sinema: 'sinema', rehber: 'rehber', kitap: 'kitap', dizi: 'dizi', astroloji: 'astroloji' }
 
 async function yaziGetir(slug: string) {
   const supabase = createPublicClient(300)
@@ -107,6 +108,7 @@ export default async function YaziPage({ params }: { params: Promise<{ slug: str
 
   const kategoriAdi = labels[post.category ?? ''] ?? post.category ?? ''
   const dil = yaziDili(post.slug)
+  const ilgiliTestler = await yaziIcinTestler(post.title, dil)
   const ceviri = ceviriSlug(post.slug)
   // Arayüz metinleri yazının diline göre. Türkçe yazılarda eskisiyle aynı.
   const t = METIN[dil]
@@ -232,6 +234,18 @@ export default async function YaziPage({ params }: { params: Promise<{ slug: str
           <p style={{ fontSize: '1.05rem', lineHeight: 1.85, color: 'var(--text)', fontStyle: 'italic' }}>
             {post.excerpt}
           </p>
+        )}
+
+        {/* Yazıyla ilgili testler: yazıdan teste köprü (dizi rehberi → karakter testi gibi) */}
+        {ilgiliTestler.length > 0 && (
+          <div style={{ marginTop: '2.5rem', padding: '1.3rem 1.4rem', borderRadius: 14, background: 'rgba(181,115,74,0.07)', border: '1px solid var(--border)' }}>
+            <p style={{ fontSize: '0.68rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--terra)', margin: '0 0 0.6rem' }}>{dil === 'en' ? 'Take the quiz' : 'Testi çöz'}</p>
+            {ilgiliTestler.map(q => (
+              <Link key={q.slug} href={testYolu(q.slug, dil)} style={{ display: 'block', fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: '1.1rem', color: 'var(--text)', margin: '0.3rem 0' }}>
+                {q.title} →
+              </Link>
+            ))}
+          </div>
         )}
 
         {/* Yazı sonu reklamı */}

@@ -71,7 +71,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]
 
   // categories tablosu okunamazsa (RLS) site haritası kategorisiz kalmasın.
-  const VARSAYILAN_KATEGORILER = ['yasam', 'seyahat', 'sanat', 'sinema', 'rehber', 'kitap']
+  const VARSAYILAN_KATEGORILER = ['yasam', 'seyahat', 'sanat', 'sinema', 'rehber', 'kitap', 'dizi', 'astroloji']
   const kategoriSluglari = kategoriler.data?.length
     ? kategoriler.data.map(k => k.slug)
     : VARSAYILAN_KATEGORILER

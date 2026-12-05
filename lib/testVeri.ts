@@ -120,3 +120,21 @@ export async function ilgiliYazilar(test: { slug: string; title: string; type: s
   puanli.sort((a, b) => b.puan - a.puan)
   return puanli.slice(0, adet).map(({ y }) => ({ slug: y.slug, title: y.title, excerpt: y.excerpt }))
 }
+
+/** Yazının altında gösterilecek testler: yazı başlığıyla test başlığında ortak anlamlı kelime. */
+export async function yaziIcinTestler(baslik: string, dil: Dil, adet = 2): Promise<IlgiliTest[]> {
+  const supabase = createPublicClient(300)
+  const { data } = await supabase
+    .from('quizzes')
+    .select('slug, title, type, play_count')
+    .eq('published', true)
+    .eq('lang', dil)
+  const aranan = new Set(kelimeler(baslik))
+  if (!aranan.size) return []
+  return ((data ?? []) as (IlgiliTest & { play_count: number | null })[])
+    .map(t => ({ t, puan: kelimeler(t.title).filter(w => aranan.has(w)).length }))
+    .filter(x => x.puan > 0)
+    .sort((a, b) => b.puan - a.puan || (b.t.play_count ?? 0) - (a.t.play_count ?? 0))
+    .slice(0, adet)
+    .map(({ t }) => ({ slug: t.slug, title: t.title, type: t.type }))
+}

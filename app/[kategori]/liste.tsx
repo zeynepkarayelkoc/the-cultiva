@@ -11,8 +11,8 @@ import { dilim, sayfaYolu } from '@/lib/sayfalama'
 import { Fragment } from 'react'
 import { ListeReklami } from '@/components/AdBanner'
 
-export const valid =['yasam', 'seyahat', 'sanat', 'sinema', 'rehber', 'kitap']
-const labels: Record<string, string> = { yasam: 'yaşam', seyahat: 'seyahat', sanat: 'sanat', sinema: 'sinema', rehber: 'rehber', kitap: 'kitap' }
+export const valid =['yasam', 'seyahat', 'sanat', 'sinema', 'rehber', 'kitap', 'dizi', 'astroloji']
+const labels: Record<string, string> = { yasam: 'yaşam', seyahat: 'seyahat', sanat: 'sanat', sinema: 'sinema', rehber: 'rehber', kitap: 'kitap', dizi: 'dizi', astroloji: 'astroloji' }
 
 // Kategori sayfalarının arama sonucundaki açıklaması. Genel bir cümle yerine
 // her kategoriye özel yazıldı, çünkü aynı açıklama Google'da tekrar sayılıyor.
@@ -23,6 +23,8 @@ const kategoriAciklama: Record<string, string> = {
   sinema: 'Filmler, yönetmenler ve sahneler üzerine yazılar. İzledikten sonra konuşmak isteyeceğin şeyler.',
   rehber: 'Adım adım anlatılan pratik rehberler. Nereden başlanır, neye dikkat edilir, ne işe yarar.',
   kitap: 'Kitaplar, yazarlar ve okuma notları. Ne okumalı sorusuna verilmiş uzun cevaplar.',
+  dizi: 'Dizi rehberleri: oyuncular, karakterler ve kim kimin nesi. Sevdiğin dizinin dünyasını tek sayfada.',
+  astroloji: 'Burçların özellikleri, tarihleri ve uyumları. Eğlence amaçlı astroloji rehberleri.',
 }
 
 export async function kategoriMetadata(kategori: string, sayfa: number): Promise<Metadata> {
@@ -35,7 +37,7 @@ export async function kategoriMetadata(kategori: string, sayfa: number): Promise
     yol: sayfaYolu(`/${kategori}`, sayfa),
   })
 }
-const colors: Record<string, string> = { yasam: '#d4c0a0', seyahat: '#a0b8c0', sanat: '#c0b0c8', sinema: '#b89aa8', rehber: '#a0c0a8', kitap: '#c8c0a0' }
+const colors: Record<string, string> = { yasam: '#d4c0a0', seyahat: '#a0b8c0', sanat: '#c0b0c8', sinema: '#b89aa8', rehber: '#a0c0a8', kitap: '#c8c0a0', dizi: '#b8a0a8', astroloji: '#a8a0c0' }
 
 export async function KategoriListesi({ kategori, sayfa }: { kategori: string; sayfa: number }) {
   if (!valid.includes(kategori)) notFound()
