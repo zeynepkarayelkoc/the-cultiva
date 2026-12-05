@@ -74,6 +74,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...SAYILAR.map(s => ({ url: `${SITE_ADRES}/yasam-yolu-sayisi/${s.slug}`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.5 })),
     { url: `${SITE_ADRES}/melek-sayilari`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.7 },
     ...MELEK_SAYILARI.map(m => ({ url: `${SITE_ADRES}/melek-sayilari/${m.sayi}`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.5 })),
+    { url: `${SITE_ADRES}/en/astrology`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${SITE_ADRES}/en/tarot-birth-card`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.8 },
     ...BIRTH_CARDS.map(c => ({ url: `${SITE_ADRES}/en/tarot-birth-card/${c.slug}`, lastModified: bugun, changeFrequency: 'monthly' as const, priority: 0.5 })),
     ...TEST_KATEGORILERI.map(k => ({ url: `${SITE_ADRES}${kategoriYolu(k)}`, lastModified: bugun, changeFrequency: 'weekly' as const, priority: 0.7 })),

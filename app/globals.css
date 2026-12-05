@@ -776,3 +776,9 @@ button { cursor: pointer; font-family: inherit; }
 /* Reklam doldurulamazsa (onay öncesi, reklam engelleyici, uygun reklam yok)
    boş kutu ve "reklam" etiketi görünmesin. */
 .reklam-alani:has(ins.adsbygoogle[data-ad-status="unfilled"]) { display: none !important; }
+
+/* Navbar'a "astroloji" eklenince orta genişlikte sıkışmasın */
+@media (min-width: 769px) and (max-width: 1080px) {
+  ul.nav-desktop { gap: 1.1rem !important; }
+  ul.nav-desktop .nav-link { letter-spacing: 0.04em !important; font-size: 0.7rem !important; }
+}

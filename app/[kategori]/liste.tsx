@@ -10,6 +10,7 @@ import Sayfalama from '@/components/Sayfalama'
 import { dilim, sayfaYolu } from '@/lib/sayfalama'
 import { Fragment } from 'react'
 import { ListeReklami } from '@/components/AdBanner'
+import AstrolojiAraclari from '@/components/AstrolojiAraclari'
 
 export const valid =['yasam', 'seyahat', 'sanat', 'sinema', 'rehber', 'kitap', 'dizi', 'astroloji']
 const labels: Record<string, string> = { yasam: 'yaşam', seyahat: 'seyahat', sanat: 'sanat', sinema: 'sinema', rehber: 'rehber', kitap: 'kitap', dizi: 'dizi', astroloji: 'astroloji' }
@@ -24,7 +25,7 @@ const kategoriAciklama: Record<string, string> = {
   rehber: 'Adım adım anlatılan pratik rehberler. Nereden başlanır, neye dikkat edilir, ne işe yarar.',
   kitap: 'Kitaplar, yazarlar ve okuma notları. Ne okumalı sorusuna verilmiş uzun cevaplar.',
   dizi: 'Dizi rehberleri: oyuncular, karakterler ve kim kimin nesi. Sevdiğin dizinin dünyasını tek sayfada.',
-  astroloji: 'Burçların özellikleri, tarihleri ve uyumları. Eğlence amaçlı astroloji rehberleri.',
+  astroloji: 'Burç uyumu, tema kartı, 2027 yıl kartı, yaşam yolu sayısı, melek sayıları ve 12 burcun özellikleri. Eğlence amaçlı astroloji, tarot ve numeroloji.',
 }
 
 export async function kategoriMetadata(kategori: string, sayfa: number): Promise<Metadata> {
@@ -32,7 +33,7 @@ export async function kategoriMetadata(kategori: string, sayfa: number): Promise
   const ad = labels[kategori]
   const Ad = `${ad.charAt(0).toLocaleUpperCase('tr')}${ad.slice(1)}`
   return sayfaMetadata({
-    baslik: sayfa > 1 ? `${Ad} yazıları, sayfa ${sayfa}` : `${Ad} yazıları`,
+    baslik: kategori === 'astroloji' && sayfa === 1 ? 'Astroloji: Burç Uyumu, Tema Kartı ve Burç Özellikleri' : sayfa > 1 ? `${Ad} yazıları, sayfa ${sayfa}` : `${Ad} yazıları`,
     aciklama: kategoriAciklama[kategori] ?? '',
     yol: sayfaYolu(`/${kategori}`, sayfa),
   })
@@ -82,6 +83,12 @@ export async function KategoriListesi({ kategori, sayfa }: { kategori: string; s
 
       {/* Posts */}
       <div className="section-pad" style={{ maxWidth: 1100, margin: '0 auto', padding: '4rem 2.5rem' }}>
+        {kategori === 'astroloji' && sayfa === 1 && (
+          <div style={{ marginBottom: '3rem' }}>
+            <AstrolojiAraclari baslik="Hesapla, bul, paylaş" />
+            <h2 style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: '1.4rem', fontWeight: 500, margin: '3rem 0 0' }}>Burç yazıları</h2>
+          </div>
+        )}
         {posts?.length === 0 ? (
           <p style={{ color: 'var(--muted)', textAlign: 'center', padding: '4rem' }}>Henüz yazı yok.</p>
         ) : (

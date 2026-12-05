@@ -7,6 +7,7 @@ import { notFound } from 'next/navigation'
 import Sayfalama from '@/components/Sayfalama'
 import { dilim, sayfaYolu } from '@/lib/sayfalama'
 import { dilKategorileri, kategoriYolu } from '@/lib/testKategori'
+import { ARACLAR_TR } from '@/components/AstrolojiAraclari'
 import { Fragment } from 'react'
 import { ListeReklami } from '@/components/AdBanner'
 
@@ -49,7 +50,7 @@ export async function TestlerListesi({ sayfa }: { sayfa: number }) {
         {dilKategorileri('tr').map(k => (
           <Link key={k.tur} href={kategoriYolu(k)} style={{ fontSize: '0.8rem', padding: '0.5rem 1rem', borderRadius: 50, border: '1px solid var(--border)', background: 'white', color: 'var(--text)', textDecoration: 'none' }}>{k.ad}</Link>
         ))}
-        {[['/burc-uyumu', 'Burç uyumu'], ['/isim-uyumu', 'İsim uyumu']].map(([h, ad]) => (
+        {ARACLAR_TR.map(({ href: h, baslik: ad }) => (
           <Link key={h} href={h} style={{ fontSize: '0.8rem', padding: '0.5rem 1rem', borderRadius: 50, border: '1px solid var(--border)', background: 'var(--cream, #f5f0e8)', color: 'var(--text)', textDecoration: 'none' }}>{ad}</Link>
         ))}
       </div>

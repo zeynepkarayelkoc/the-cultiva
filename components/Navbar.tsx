@@ -7,10 +7,12 @@ import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { yolDili } from '@/lib/translations'
 import { cardBySlug, cardByTrSlug } from '@/lib/tarotBirthCard'
+import { ASTROLOJI_YOLLARI, ASTROLOGY_PATHS } from '@/components/AstrolojiAraclari'
 
 function enKarsilik(yol: string) {
   if (yol === '/gunun-tablosu') return '/en/guess-the-painting'
   if (yol === '/isim-uyumu') return '/en/name-compatibility'
+  if (yol === '/astroloji') return '/en/astrology'
   if (yol.startsWith('/tema-karti')) { const c = cardByTrSlug(yol.split('/')[2] ?? ''); return c ? `/en/tarot-birth-card/${c.slug}` : '/en/tarot-birth-card' }
   if (yol.startsWith('/burc-uyumu')) {
     const s = yol.split('/')[2]
@@ -23,6 +25,7 @@ function enKarsilik(yol: string) {
 function trKarsilik(yol: string) {
   if (yol === '/en/guess-the-painting') return '/gunun-tablosu'
   if (yol === '/en/name-compatibility') return '/isim-uyumu'
+  if (yol === '/en/astrology') return '/astroloji'
   if (yol.startsWith('/en/tarot-birth-card')) { const c = cardBySlug(yol.split('/')[3] ?? ''); return c ? `/tema-karti/${c.trSlug}` : '/tema-karti' }
   if (yol.startsWith('/en/zodiac-compatibility')) {
     const s = yol.split('/')[3]
@@ -59,7 +62,10 @@ export default function Navbar() {
   // İngilizce sayfalarda (/en/... ve İngilizce yazılar) menü İngilizce.
   // Türkçe menü eskisiyle aynı; yalnızca sağa küçük bir "EN" bağlantısı eklendi.
   const en = yolDili(pathname) === 'en'
-  const aktif = (href: string) => href === '/en' ? pathname === '/en' : pathname.startsWith(href)
+  const aktif = (href: string) => href === '/en' ? pathname === '/en'
+    : href === '/astroloji' ? ASTROLOJI_YOLLARI.some(y => pathname.startsWith(y))
+    : href === '/en/astrology' ? ASTROLOGY_PATHS.some(y => pathname.startsWith(y))
+    : pathname.startsWith(href)
 
   const categories = [
     { href: '/yasam', label: 'yaşam' },
@@ -73,9 +79,10 @@ export default function Navbar() {
     { href: '/en', label: 'articles' },
     { href: '/en/quizzes', label: 'quizzes' },
     { href: '/en/guess-the-painting', label: 'guess the painting' },
+    { href: '/en/astrology', label: 'astrology' },
   ]
-  const masaustuMenu = en ? enMenu : [...categories.slice(0, 3), { href: '/testler', label: 'testler' }, { href: '/gunun-tablosu', label: 'günün tablosu' }]
-  const mobilMenu = en ? enMenu : [...categories, { href: '/testler', label: 'testler' }, { href: '/gunun-tablosu', label: 'günün tablosu' }]
+  const masaustuMenu = en ? enMenu : [...categories.slice(0, 3), { href: '/testler', label: 'testler' }, { href: '/astroloji', label: 'astroloji' }, { href: '/gunun-tablosu', label: 'günün tablosu' }]
+  const mobilMenu = en ? enMenu : [...categories, { href: '/testler', label: 'testler' }, { href: '/astroloji', label: 'astroloji' }, { href: '/gunun-tablosu', label: 'günün tablosu' }]
   // Oyun ve uyum sayfalarında dil düğmesi diğer dildeki karşılığa gitsin
   const dilBaglanti = en
     ? { href: trKarsilik(pathname), label: 'türkçe', hrefLang: 'tr' }
