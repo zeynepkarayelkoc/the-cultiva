@@ -34,6 +34,7 @@ import { yaziDili, ceviriSlug, dilAlternatifleri } from '@/lib/translations'
 import { METIN, KATEGORI_ADI, tarihYerel, testYolu } from '@/lib/i18n'
 import { yaziIcinTestler, benzerYazilar } from '@/lib/testVeri'
 import BelgeDili from '@/components/BelgeDili'
+import AstrolojiAraclari from '@/components/AstrolojiAraclari'
 
 const labels: Record<string, string> = { yasam: 'yaşam', seyahat: 'seyahat', sanat: 'sanat', sinema: 'sinema', rehber: 'rehber', kitap: 'kitap', dizi: 'dizi', astroloji: 'astroloji' }
 
@@ -250,6 +251,11 @@ export default async function YaziPage({ params }: { params: Promise<{ slug: str
 
         {/* Yazı sonu reklamı */}
         <AdBanner slot={REKLAM_SLOT.yaziSonu} dil={dil} minHeight={250} style={{ margin: '3rem auto' }} />
+
+        {/* Burç yazılarının sonunda astroloji araçları */}
+        {post.category === 'astroloji' && dil === 'tr' && (
+          <div style={{ marginTop: '2.5rem' }}><AstrolojiAraclari baslik="Kendi kartını, sayını ve uyumunu bul" /></div>
+        )}
 
         {/* İlgili yazılar: eski yazılar da iç bağlantı alsın */}
         {ilgiliYazilar.length > 0 && (

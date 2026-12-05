@@ -2,6 +2,7 @@
 export const revalidate = 120
 
 import { yaziDili } from '@/lib/translations'
+import AnaSayfaAraclari from '@/components/AnaSayfaAraclari'
 import { createPublicClient, YAZI_LISTE_ALANLARI } from '@/lib/supabase/public'
 import { coverUrl } from '@/lib/coverUrl'
 import Link from 'next/link'
@@ -90,6 +91,9 @@ export default async function Home() {
 
       {/* Ana sayfada elle reklam yok: hero'nun hemen altı hem LCP'yi hem ilk izlenimi bozuyordu.
           Ana sayfadaki reklamları otomatik reklamlar (alt şerit) karşılıyor. */}
+
+      {/* ── ARAÇ ŞERİDİ (tema kartı, yıl kartı, burç uyumu) ── */}
+      <AnaSayfaAraclari />
 
       {/* ── EDİTORYAL KATEGORİ BÖLÜMÜ ── */}
       <section className="editorial-section">

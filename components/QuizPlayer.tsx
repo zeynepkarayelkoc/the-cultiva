@@ -341,6 +341,20 @@ export default function QuizPlayer({ quiz, siradaki = null }: { quiz: Quiz; sira
         </Link>
       )}
 
+      {/* Kişilik testinden astroloji araçlarına köprü: test trafiğini tema kartına taşı */}
+      {!bilgi && (
+        <Link href={dil === 'en' ? '/en/tarot-birth-card' : '/tema-karti'} onClick={() => olay('arac_click', { from: quiz.slug, to: 'tema_karti' })} style={{
+          display: 'flex', alignItems: 'center', gap: '0.8rem', marginTop: '0.8rem', padding: '0.9rem 1.2rem', borderRadius: 12,
+          background: '#fff', border: '1px solid var(--border)', color: 'var(--text)', textDecoration: 'none', textAlign: 'left',
+        }}>
+          <span aria-hidden style={{ fontSize: '1.4rem', color: 'var(--terra)' }}>✦</span>
+          <span>
+            <span style={{ display: 'block', fontSize: '0.95rem', fontWeight: 500 }}>{dil === 'en' ? 'What is your tarot birth card?' : 'Tema kartın ne?'}</span>
+            <span style={{ display: 'block', fontSize: '0.78rem', color: 'var(--muted)', marginTop: 2 }}>{dil === 'en' ? 'Find it from your date of birth in seconds →' : 'Doğum tarihinden tarottaki kartını bul →'}</span>
+          </span>
+        </Link>
+      )}
+
       {tr && <div style={{ fontSize: '0.78rem', color: 'var(--muted)', marginTop: '1.2rem' }}>
         {girisYapti === false
           ? bilgi
