@@ -140,3 +140,22 @@ export async function yaziIcinTestler(baslik: string, dil: Dil, adet = 2): Promi
     .slice(0, adet)
     .map(({ t }) => ({ slug: t.slug, title: t.title, type: t.type }))
 }
+
+/** Yazının altında "İlgili yazılar": aynı dil, önce başlıkta ortak kelime, sonra aynı kategoriden yeni yazılar. */
+export async function benzerYazilar(post: { slug: string; title: string; category: string | null }, dil: Dil, adet = 3): Promise<IlgiliYazi[]> {
+  const supabase = createPublicClient(300)
+  const { data } = await supabase
+    .from('posts')
+    .select('slug, title, excerpt, category, created_at')
+    .eq('published', true)
+    .order('created_at', { ascending: false })
+    .limit(600)
+  const aranan = new Set(kelimeler(post.title))
+  return ((data ?? []) as { slug: string; title: string; excerpt: string | null; category: string | null }[])
+    .filter(y => y.slug !== post.slug && yaziDili(y.slug) === dil)
+    .map((y, i) => ({ y, puan: kelimeler(y.title).filter(w => aranan.has(w)).length * 10 + (y.category === post.category ? 3 : 0) - i / 1000 }))
+    .filter(x => x.puan > 0)
+    .sort((a, b) => b.puan - a.puan)
+    .slice(0, adet)
+    .map(({ y }) => ({ slug: y.slug, title: y.title, excerpt: y.excerpt }))
+}

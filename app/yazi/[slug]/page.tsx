@@ -32,7 +32,7 @@ import { coverUrl, kapakSrcSet } from '@/lib/coverUrl'
 import { sayfaMetadata, makaleSemasi, kirintiSemasi, kisalt } from '@/lib/seo'
 import { yaziDili, ceviriSlug, dilAlternatifleri } from '@/lib/translations'
 import { METIN, KATEGORI_ADI, tarihYerel, testYolu } from '@/lib/i18n'
-import { yaziIcinTestler } from '@/lib/testVeri'
+import { yaziIcinTestler, benzerYazilar } from '@/lib/testVeri'
 import BelgeDili from '@/components/BelgeDili'
 
 const labels: Record<string, string> = { yasam: 'yaşam', seyahat: 'seyahat', sanat: 'sanat', sinema: 'sinema', rehber: 'rehber', kitap: 'kitap', dizi: 'dizi', astroloji: 'astroloji' }
@@ -108,7 +108,7 @@ export default async function YaziPage({ params }: { params: Promise<{ slug: str
 
   const kategoriAdi = labels[post.category ?? ''] ?? post.category ?? ''
   const dil = yaziDili(post.slug)
-  const ilgiliTestler = await yaziIcinTestler(post.title, dil)
+  const [ilgiliTestler, ilgiliYazilar] = await Promise.all([yaziIcinTestler(post.title, dil), benzerYazilar(post, dil)])
   const ceviri = ceviriSlug(post.slug)
   // Arayüz metinleri yazının diline göre. Türkçe yazılarda eskisiyle aynı.
   const t = METIN[dil]
@@ -250,6 +250,19 @@ export default async function YaziPage({ params }: { params: Promise<{ slug: str
 
         {/* Yazı sonu reklamı */}
         <AdBanner slot={REKLAM_SLOT.yaziSonu} dil={dil} minHeight={250} style={{ margin: '3rem auto' }} />
+
+        {/* İlgili yazılar: eski yazılar da iç bağlantı alsın */}
+        {ilgiliYazilar.length > 0 && (
+          <div style={{ marginTop: '2.5rem' }}>
+            <p style={{ fontSize: '0.68rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--terra)', margin: '0 0 0.8rem' }}>{dil === 'en' ? 'Read next' : 'İlgili yazılar'}</p>
+            {ilgiliYazilar.map(y => (
+              <div key={y.slug} style={{ marginBottom: '1rem' }}>
+                <Link href={`/yazi/${y.slug}`} style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: '1.05rem', color: 'var(--text)', borderBottom: '1px solid rgba(181,115,74,0.35)' }}>{y.title}</Link>
+                {y.excerpt && <p style={{ fontSize: '0.84rem', color: 'var(--muted)', lineHeight: 1.6, margin: '0.25rem 0 0' }}>{y.excerpt.slice(0, 140)}{y.excerpt.length > 140 ? '…' : ''}</p>}
+              </div>
+            ))}
+          </div>
+        )}
 
         {/* Diğer dildeki sürüm */}
         {ceviri && (
