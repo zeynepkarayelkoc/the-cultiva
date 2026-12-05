@@ -115,7 +115,9 @@ export async function ilgiliYazilar(test: { slug: string; title: string; type: s
   const puanli = yazilar.map(y => {
     const ortak = kelimeler(y.title).filter(w => aranan.has(w) || [...aranan].some(a => a.length >= 5 && (w.startsWith(a.slice(0, 5)))))
     return { y, puan: ortak.length * 10 + (y.category && kategoriler.includes(y.category) ? 1 : 0) }
-  }).filter(p => p.puan > 0)
+  // Test adında birden çok anlamlı kelime varsa (Altı Üstü İstanbul) en az ikisi eşleşsin;
+  // yoksa tek "istanbul" kelimesi alakasız İstanbul yazılarını getiriyordu.
+  }).filter(p => p.puan >= (kategoriler.length ? 1 : aranan.size >= 2 ? 20 : 10))
   // Kelime eşleşmesi önce; yalnızca kategoriyle eşleşenlerden en yeni olanlar sona
   puanli.sort((a, b) => b.puan - a.puan)
   return puanli.slice(0, adet).map(({ y }) => ({ slug: y.slug, title: y.title, excerpt: y.excerpt }))
