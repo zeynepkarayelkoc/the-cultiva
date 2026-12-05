@@ -54,7 +54,7 @@ export default function ZodiacCompatibility() {
       <p style={p}>Astrologers read compatibility mainly through three things. First, the <strong>element</strong>: fire (Aries, Leo, Sagittarius), earth (Taurus, Virgo, Capricorn), air (Gemini, Libra, Aquarius) and water (Cancer, Scorpio, Pisces). Signs of the same element understand each other easily, and fire with air or earth with water are considered supportive pairs.</p>
       <p style={p}>Second, the <strong>aspect</strong>, or the angle between the signs: signs four places apart (a trine) are the most harmonious, signs three places apart (a square) the most challenging, and opposite signs attract and test each other at once. Third, the <strong>modality</strong>: cardinal signs initiate, fixed signs sustain, mutable signs adapt.</p>
       <p style={p}>These scores are calculated from those traditional rules and are for fun. Real relationships are made by two people&apos;s effort, communication and respect; no sign combination decides a relationship on its own.</p>
-      <p style={p}>Curious about names instead of stars? Try our <Link href="/en/name-compatibility" style={{ color: 'var(--terra)' }}>name compatibility calculator</Link>, or explore our <Link href="/en/quizzes/personality-quizzes" style={{ color: 'var(--terra)' }}>personality quizzes</Link>.</p>
+      <p style={p}>Curious about names instead of stars? Try our <Link href="/en/name-compatibility" style={{ color: 'var(--terra)' }}>name compatibility calculator</Link>, find your <Link href="/en/tarot-birth-card" style={{ color: 'var(--terra)' }}>tarot birth card</Link>, or explore our <Link href="/en/quizzes/personality-quizzes" style={{ color: 'var(--terra)' }}>personality quizzes</Link>.</p>
     </div>
   )
 }

@@ -42,7 +42,7 @@ export default function NameCompatibility() {
       <p style={p}>Because the result is calculated from the names, not random. When a friend tries the names you shared, they see the same score.</p>
 
       <h2 style={h2}>Check your zodiac compatibility too</h2>
-      <p style={p}>Want the astrological view? Try the <Link href="/en/zodiac-compatibility" style={{ color: 'var(--terra)' }}>zodiac compatibility calculator</Link>, or take one of our <Link href="/en/quizzes/personality-quizzes" style={{ color: 'var(--terra)' }}>personality quizzes</Link>.</p>
+      <p style={p}>Want the astrological view? Try the <Link href="/en/zodiac-compatibility" style={{ color: 'var(--terra)' }}>zodiac compatibility calculator</Link>, find your <Link href="/en/tarot-birth-card" style={{ color: 'var(--terra)' }}>relationship tarot card</Link>, or take one of our <Link href="/en/quizzes/personality-quizzes" style={{ color: 'var(--terra)' }}>personality quizzes</Link>.</p>
     </div>
   )
 }

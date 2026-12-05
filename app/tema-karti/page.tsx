@@ -10,6 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
     baslik: 'Tema Kartı Hesaplama: Tema Kartım Nedir, Nasıl Bulunur?',
     aciklama: 'Tema kartı hesaplama: doğum tarihini gir, kişisel tema kartını ya da iki doğum tarihiyle ilişki tema kartını bul. Tema kartı nasıl hesaplanır, 22 tarot kartının anlamı.',
     yol: '/tema-karti',
+    dilAlternatifleri: { tr: '/tema-karti', en: '/en/tarot-birth-card' },
   })
 }
 

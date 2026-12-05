@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { KARTLAR, kartBul } from '@/lib/temaKarti'
+import { cardByTrSlug } from '@/lib/tarotBirthCard'
 import TemaKartiHesaplayici from '@/components/TemaKartiHesaplayici'
 import JsonLd from '@/components/JsonLd'
 import { sayfaMetadata, kirintiSemasi } from '@/lib/seo'
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
     baslik: `Tema Kartı ${k.no}: ${k.ad} Kartı Ne Demek?`,
     aciklama: `Tema kartı ${k.no} ${k.ad} ne demek? ${k.ad} kartının kişisel tema kartı ve ilişki tema kartı olarak anlamı, gölge yanı ve tavsiyesi.`,
     yol: `/tema-karti/${k.slug}`,
+    dilAlternatifleri: { tr: `/tema-karti/${k.slug}`, en: `/en/tarot-birth-card/${cardByTrSlug(k.slug)!.slug}` },
   })
 }
 

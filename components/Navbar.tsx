@@ -6,10 +6,12 @@ import { signOf, signBySlug, parsePair, pairSlug } from '@/lib/zodiac'
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { yolDili } from '@/lib/translations'
+import { cardBySlug, cardByTrSlug } from '@/lib/tarotBirthCard'
 
 function enKarsilik(yol: string) {
   if (yol === '/gunun-tablosu') return '/en/guess-the-painting'
   if (yol === '/isim-uyumu') return '/en/name-compatibility'
+  if (yol.startsWith('/tema-karti')) { const c = cardByTrSlug(yol.split('/')[2] ?? ''); return c ? `/en/tarot-birth-card/${c.slug}` : '/en/tarot-birth-card' }
   if (yol.startsWith('/burc-uyumu')) {
     const s = yol.split('/')[2]
     if (!s) return '/en/zodiac-compatibility'
@@ -21,6 +23,7 @@ function enKarsilik(yol: string) {
 function trKarsilik(yol: string) {
   if (yol === '/en/guess-the-painting') return '/gunun-tablosu'
   if (yol === '/en/name-compatibility') return '/isim-uyumu'
+  if (yol.startsWith('/en/tarot-birth-card')) { const c = cardBySlug(yol.split('/')[3] ?? ''); return c ? `/tema-karti/${c.trSlug}` : '/tema-karti' }
   if (yol.startsWith('/en/zodiac-compatibility')) {
     const s = yol.split('/')[3]
     if (!s) return '/burc-uyumu'
