@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
-import { onbellekYollari } from '@/lib/translations'
+import { onbellegiTemizle } from '@/lib/onbellekSunucu'
 
 /*
   Panelde bir yazı ya da test kaydedildiğinde ilgili sayfaların önbelleğini
@@ -9,8 +8,8 @@ import { onbellekYollari } from '@/lib/translations'
   olarak önbelleğe girmişse birkaç yenileme döngüsü boyunca 404 kalabiliyor
   (sayfa önbelleği + veri önbelleği, ikisi de 1 gün).
 
-  Gövde: { yollar: string[] }  örn. ["/yazi/ciglik-tablosunun-anlami", "/sanat"]
-  Ana sayfa, testler sayfası ve sitemap her çağrıda ayrıca temizlenir.
+  Gövde: { yollar: string[], hepsi?: boolean }  örn. ["/yazi/ciglik-tablosunun-anlami", "/sanat"]
+  Ana sayfa ve liste sayfaları her çağrıda ayrıca temizlenir (lib/onbellekSunucu.ts).
   Yalnızca admin oturumuyla çalışır.
 */
 export async function POST(req: NextRequest) {
@@ -21,18 +20,12 @@ export async function POST(req: NextRequest) {
   if (profil?.role !== 'admin') return NextResponse.json({ error: 'Yetkisiz.' }, { status: 403 })
 
   let yollar: string[] = []
+  let hepsi = false
   try {
     const g = await req.json()
     yollar = Array.isArray(g?.yollar) ? g.yollar : []
+    hepsi = g?.hepsi === true
   } catch { /* boş gövde: sadece genel sayfalar */ }
 
-  const temiz = [...new Set([
-    ...yollar.filter(y => typeof y === 'string' && y.startsWith('/') && y.length < 300),
-    '/', '/testler', '/en', '/en/quizzes', '/sitemap.xml',
-  ])]
-  for (const y of onbellekYollari(temiz)) revalidatePath(y)
-  // Sayfalar 1 gün önbellekte; panel değişikliği her yere hemen yansısın diye hepsini temizle.
-  revalidatePath('/', 'layout')
-
-  return NextResponse.json({ ok: true, yollar: temiz })
+  return NextResponse.json({ ok: true, yollar: onbellegiTemizle(yollar, hepsi) })
 }

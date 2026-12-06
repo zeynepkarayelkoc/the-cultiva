@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { revalidatePath } from 'next/cache'
+import { onbellegiTemizle } from '@/lib/onbellekSunucu'
 import { createClient } from '@/lib/supabase/server'
 
 /*
@@ -62,6 +62,6 @@ export async function POST(req: NextRequest) {
   const { error: e2 } = await supabase.from('posts').update(guncelle).eq('id', yazi.id)
   if (e2) return NextResponse.json({ error: e2.message }, { status: 500 })
 
-  revalidatePath('/', 'layout') // sayfalar 1 gün önbellekte
+  onbellegiTemizle([`/yazi/${slug}`])
   return NextResponse.json({ ok: true, degisiklik: true, icerikEklendi: eklendi })
 }

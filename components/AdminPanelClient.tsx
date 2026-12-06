@@ -72,7 +72,7 @@ export default function AdminPanelClient({
     setBusy(true)
     if (bulk === 'delete') await supabase.from('posts').delete().in('id', ids)
     else await supabase.from('posts').update({ published: bulk === 'publish' }).in('id', ids)
-    onbellegiYenile()
+    onbellegiYenile(posts.filter(p => sel.has(p.id)).flatMap(p => [`/yazi/${p.slug}`, `/${p.category}`]))
     setBusy(false); setSel(new Set()); setBulk('')
     router.refresh()
   }
@@ -80,7 +80,7 @@ export default function AdminPanelClient({
   const removeOne = async (p: Post) => {
     if (!confirm(`"${p.title}" silinecek. Emin misin?`)) return
     await supabase.from('posts').delete().eq('id', p.id)
-    onbellegiYenile()
+    onbellegiYenile([`/yazi/${p.slug}`, `/${p.category}`])
     router.refresh()
   }
 

@@ -40,7 +40,7 @@ export default function AyarlarClient({
       { key: 'site_description', value: aciklama.trim() },
       { key: 'favicon_url',      value: ikon.trim() },
     ])
-    onbellegiYenile()
+    onbellegiYenile([], true) // her sayfayı etkiler, seyrek değişir
     setKaydediliyor(false)
     if (error) { setErr(error.message); return }
     setMsg('Kaydedildi. Arama sonuçlarına yansıması birkaç gün sürebilir.')

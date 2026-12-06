@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { revalidatePath } from 'next/cache'
+import { onbellegiTemizle } from '@/lib/onbellekSunucu'
 import { createClient } from '@/lib/supabase/server'
-import { onbellekYollari } from '@/lib/translations'
 
 /*
   Yazıyı slug'a göre ekler ya da günceller (admin).
@@ -36,6 +35,7 @@ export async function POST(req: NextRequest) {
   if (!Array.isArray(yazilar) || !yazilar.length) return NextResponse.json({ error: 'yazilar boş.' }, { status: 400 })
 
   const sonuc: { slug: string; islem?: string; hata?: string }[] = []
+  const temizlenecek: string[] = []
   for (const y of yazilar) {
     const slug = String(y.slug ?? '').trim()
     if (!/^[a-z0-9-]+$/.test(slug)) { sonuc.push({ slug, hata: 'geçersiz slug' }); continue }
@@ -46,17 +46,15 @@ export async function POST(req: NextRequest) {
     if (var_) {
       const { error } = await supabase.from('posts').update(veri).eq('id', var_.id)
       sonuc.push(error ? { slug, hata: error.message } : { slug, islem: 'güncellendi' })
-      revalidatePath(`/${(veri.category as string) ?? var_.category}`)
+      temizlenecek.push(`/${(veri.category as string) ?? var_.category}`, `/${var_.category}`)
     } else {
       if (!y.title || !y.content || !y.category) { sonuc.push({ slug, hata: 'yeni yazı için title, content, category gerekli' }); continue }
       const { error } = await supabase.from('posts').insert({ slug, author_id: user.id, published: false, ...veri })
       sonuc.push(error ? { slug, hata: error.message } : { slug, islem: 'eklendi' })
-      revalidatePath(`/${y.category}`)
+      temizlenecek.push(`/${y.category}`)
     }
-    for (const y of onbellekYollari([`/yazi/${slug}`])) revalidatePath(y)
+    temizlenecek.push(`/yazi/${slug}`)
   }
-  for (const p of ['/', '/en', '/sitemap.xml']) revalidatePath(p)
-  // Sayfalar 1 gün önbellekte; panel değişikliği her yere hemen yansısın diye hepsini temizle.
-  revalidatePath('/', 'layout')
+  onbellegiTemizle(temizlenecek)
   return NextResponse.json({ ok: sonuc.every(s => !s.hata), sonuc })
 }

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { revalidatePath } from 'next/cache'
+import { onbellegiTemizle } from '@/lib/onbellekSunucu'
 import { createClient } from '@/lib/supabase/server'
 import { authorSlug } from '@/lib/authorSlug'
 
@@ -142,9 +142,7 @@ export async function POST(req: NextRequest) {
   }
 
   // Liste sayfaları yeni testi hemen göstersin.
-  for (const y of ['/testler', '/en', '/en/quizzes', '/sitemap.xml']) revalidatePath(y)
-  // Sayfalar 1 gün önbellekte; panel değişikliği her yere hemen yansısın diye hepsini temizle.
-  revalidatePath('/', 'layout')
+  onbellegiTemizle([g.lang === 'en' ? `/en/quiz/${quiz.slug}` : `/test/${quiz.slug}`])
 
   return NextResponse.json({
     ok: true,

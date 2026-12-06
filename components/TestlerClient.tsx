@@ -39,7 +39,7 @@ export default function TestlerClient({ quizzes }: { quizzes: Satir[] }) {
   const sil = async (q: Satir) => {
     if (!confirm(`"${q.title}" ve tüm soruları silinecek. Emin misin?`)) return
     await supabase.from('quizzes').delete().eq('id', q.id)
-    onbellegiYenile()
+    onbellegiYenile([`/test/${q.slug}`, `/en/quiz/${q.slug}`])
     router.refresh()
   }
 

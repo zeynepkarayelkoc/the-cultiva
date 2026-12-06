@@ -45,7 +45,6 @@ export default function YazarlarClient({
     if (newName !== a.name) patch.slug = authorSlug(newName)
 
     const { error } = await supabase.from('authors').update(patch).eq('id', a.id)
-    onbellegiYenile()
     if (error) { setBusy(false); setErr(error.message); return }
 
     let moved = 0
@@ -56,7 +55,8 @@ export default function YazarlarClient({
         .eq('author_name', a.name)
       moved = count ?? 0
     }
-    onbellegiYenile()
+    // Ad değiştiyse yazı sayfalarındaki isim de değişti: bütün siteyi temizle; değilse yalnızca yazar sayfası.
+    onbellegiYenile(newName !== a.name ? [] : [`/yazar/${authorSlug(a.name)}`], newName !== a.name)
     setBusy(false); setOpen(null)
     setMsg(moved > 0 ? `Kaydedildi. ${moved} yazıdaki isim de güncellendi.` : 'Kaydedildi.')
     router.refresh()
@@ -80,7 +80,6 @@ export default function YazarlarClient({
     if (used > 0) { setErr(`"${a.name}" silinemez, ${used} yazısı var.`); return }
     if (!confirm(`"${a.name}" silinsin mi?`)) return
     await supabase.from('authors').delete().eq('id', a.id)
-    onbellegiYenile()
     setMsg(`"${a.name}" silindi.`)
     router.refresh()
   }

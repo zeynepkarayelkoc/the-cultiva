@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { revalidatePath } from 'next/cache'
+import { onbellegiTemizle } from '@/lib/onbellekSunucu'
 import { createClient } from '@supabase/supabase-js'
 
 // Bu route Vercel Cron tarafından her 5 dakikada bir çağrılır
@@ -22,7 +22,7 @@ export async function GET(req: NextRequest) {
   // scheduled_at geçmiş veya şimdiki zamanda olan, henüz yayınlanmamış yazıları bul
   const { data: posts, error } = await supabase
     .from('posts')
-    .select('id, title, scheduled_at')
+    .select('id, title, slug, category, scheduled_at')
     .eq('published', false)
     .not('scheduled_at', 'is', null)
     .lte('scheduled_at', now)
@@ -48,7 +48,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: updateError.message }, { status: 500 })
   }
 
-  revalidatePath('/', 'layout') // sayfalar 1 gün önbellekte, yeni yazılar hemen görünsün
+  onbellegiTemizle(posts.flatMap(p => [`/yazi/${p.slug}`, `/${p.category}`]))
   console.log(`Scheduled publish: ${posts.length} yazı yayınlandı`, posts.map(p => p.title))
   return NextResponse.json({ published: posts.length, titles: posts.map(p => p.title) })
 }
