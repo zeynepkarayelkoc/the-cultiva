@@ -15,6 +15,8 @@ const eskiAdresler = [
   { kaynak: '/yazi/medusa-symbolism-in-art', hedef: '/yazi/medusas-revenge' },
   // Kasım 2026: kötü karakterli sürüm, Google'da sıralanan eski adrese taşındı.
   { kaynak: '/test/tasacak-bu-deniz-de-hangi-karaktersin', hedef: '/test/hangi-tasacak-bu-deniz-karakterisin' },
+  // Aralık 2026: yazar adı "Kadriye" olarak kısaltılmış, eski yazılarda eski adres var (Ahrefs 404).
+  { kaynak: '/yazar/kadriye-akcesme', hedef: '/yazar/kadriye' },
 ]
 
 const nextConfig: NextConfig = {

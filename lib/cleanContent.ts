@@ -45,7 +45,15 @@ export function cleanContent(html: string): string {
     '$1'
   )
 
-  // 6) Görsel/link çıkınca geriye kalan boş paragrafları temizle
+  // 6) Hedefi anlamsız göreli bağlantıları metne çevir (ör. href="k").
+  //    WordPress aktarımından kalma; tarayıcı bunu /yazi/k diye çözüp 404'e
+  //    gidiyordu. Geçerli sayılanlar: /, #, http(s):, mailto:, tel:.
+  out = out.replace(
+    /<a\b[^>]*href="(?!\/|#|https?:|mailto:|tel:)[^"]*"[^>]*>([\s\S]*?)<\/a>/gi,
+    '$1'
+  )
+
+  // 7) Görsel/link çıkınca geriye kalan boş paragrafları temizle
   out = out.replace(/<p>(\s|&nbsp;|<br\s*\/?>)*<\/p>/gi, '')
 
   return out

@@ -40,6 +40,15 @@ import AstrolojiAraclari from '@/components/AstrolojiAraclari'
 
 const labels: Record<string, string> = { yasam: 'yaşam', seyahat: 'seyahat', sanat: 'sanat', sinema: 'sinema', rehber: 'rehber', kitap: 'kitap', dizi: 'dizi', astroloji: 'astroloji' }
 
+/*
+  Next.js Türkçe/emoji karakterli slug'ı sayfaya çözümlenmemiş verir
+  ("iyilik-ve-kotuluk-☯︎" yerine "iyilik-ve-kotuluk-%E2%98%AF%EF%B8%8E").
+  Veritabanında asıl karakterler var; çözmeden aranınca yazı 404 veriyordu.
+*/
+function slugCoz(s: string): string {
+  try { return decodeURIComponent(s) } catch { return s }
+}
+
 async function yaziGetir(slug: string) {
   const supabase = createPublicClient(300)
   const { data } = await supabase
@@ -82,7 +91,7 @@ export async function yaziStatikParametreleri(dil: Dil) {
 }
 
 export async function yaziMetadata(params: Promise<{ slug: string }>, beklenenDil: Dil): Promise<Metadata> {
-  const { slug } = await params
+  const slug = slugCoz((await params).slug)
   const post = yaziDili(slug) === beklenenDil ? await yaziGetir(slug) : null
   if (!post) return { title: beklenenDil === 'en' ? 'Article not found' : 'Yazı bulunamadı' }
 
@@ -106,7 +115,7 @@ export async function yaziMetadata(params: Promise<{ slug: string }>, beklenenDi
 }
 
 export default async function YaziSayfasi({ params, beklenenDil }: { params: Promise<{ slug: string }>; beklenenDil: Dil }) {
-  const { slug } = await params
+  const slug = slugCoz((await params).slug)
   // Her kök düzen yalnızca kendi dilindeki yazıyı gösterir; yanlış dil 404.
   const post = yaziDili(slug) === beklenenDil ? await yaziGetir(slug) : null
 
