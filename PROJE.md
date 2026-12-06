@@ -401,8 +401,7 @@ sayfalar ilk ziyarette üretilip önbelleğe alınır.
 
 | Rota | Yenilenme |
 |------|-----------|
-| `/` | 2 dakika |
-| `/[kategori]`, `/yazar/[ad]`, `/yazi/[slug]`, `/testler`, `/test/[slug]` | 5 dakika |
+| Bütün içerik sayfaları (`/`, yazı, test, kategori, araçlar, `/en/...`) | 1 gün (Aralık 2026 öncesi 2-5 dakikaydı) |
 | `/sitemap.xml` | her istekte taze (dinamik) |
 | `/testler/siralama`, `/panel`, `/admin` | dinamik (bilinçli) |
 
@@ -415,7 +414,7 @@ sadece adminde olduğu için sayaç gerçek ziyaretçilerde hiç artmıyordu. Ar
 Aynı sayfadaki oturum kontrolü de istemciye taşındı (`QuizPlayer` içinde),
 çünkü sunucuda oturum okumak çerez okumak demek ve önbeklemeyi engelliyordu.
 
-Panelden bir ayar değiştirdiğinde sitede görünmesi 5 dakikayı bulabilir.
+**Vercel Hobby ISR yazma kotası (ayda 200K).** 6 Aralık 2026'da 30 günde 115K yazılmıştı: 5 dakikalık süre yüzünden her bot ziyareti sayfayı yeniden yazdırıyordu. Süreler 1 güne çıkarıldı. Bunun karşılığı: panelden yapılan her değişiklik önbelleğin tamamını temizler (`revalidatePath('/', 'layout')`; istemcide `lib/onbellekYenile.ts`, sunucuda api/yenile, yazi-kaydet, quiz-import, quiz-replace, post-seo, publish-scheduled). **Yeni bir panel ekranı veritabanına yazıyorsa `onbellegiYenile()` çağırmalı**, yoksa değişiklik en geç bir gün sonra görünür. Çözülme sayısı gibi kendiliğinden değişen sayılar günde bir güncellenir. Sık push da önbelleği sıfırlar; değişiklikleri biriktirip push etmek kotayı korur.
 
 ### Test sayfalarının içeriği
 

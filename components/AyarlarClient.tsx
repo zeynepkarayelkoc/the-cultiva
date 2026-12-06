@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase/client'
 import AdminShell from './AdminShell'
 import { T, input, btn, btnPrimary, label } from '@/lib/adminTheme'
 import { dosyaKontrol, MAKS_MB } from '@/lib/upload'
+import { onbellegiYenile } from '@/lib/onbellekYenile'
 
 type Ayarlar = {
   site_title: string
@@ -39,6 +40,7 @@ export default function AyarlarClient({
       { key: 'site_description', value: aciklama.trim() },
       { key: 'favicon_url',      value: ikon.trim() },
     ])
+    onbellegiYenile()
     setKaydediliyor(false)
     if (error) { setErr(error.message); return }
     setMsg('Kaydedildi. Arama sonuçlarına yansıması birkaç gün sürebilir.')

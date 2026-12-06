@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase/client'
 import AdminShell from './AdminShell'
 import { T, input, btn, btnPrimary, th, td, label } from '@/lib/adminTheme'
 import { authorSlug } from '@/lib/authorSlug'
+import { onbellegiYenile } from '@/lib/onbellekYenile'
 
 type Cat = { id: string; name: string; slug: string; sort_order: number }
 
@@ -36,6 +37,7 @@ export default function KategorilerClient({
     setBusy(true)
     const max = categories.reduce((m, c) => Math.max(m, c.sort_order), 0)
     const { error } = await supabase.from('categories').insert({ name: n, slug: s, sort_order: max + 1 })
+    onbellegiYenile()
     setBusy(false)
     if (error) { setErr(error.message); return }
     setName(''); setSlug(''); setSlugTouched(false); setMsg(`"${n}" eklendi.`)
@@ -46,6 +48,7 @@ export default function KategorilerClient({
     const n = editName.trim()
     if (!n || n === c.name) { setEditing(null); return }
     await supabase.from('categories').update({ name: n }).eq('id', c.id)
+    onbellegiYenile()
     setEditing(null)
     router.refresh()
   }
@@ -59,6 +62,7 @@ export default function KategorilerClient({
     }
     if (!confirm(`"${c.name}" kategorisi silinsin mi?`)) return
     await supabase.from('categories').delete().eq('id', c.id)
+    onbellegiYenile()
     setErr(''); setMsg(`"${c.name}" silindi.`)
     router.refresh()
   }

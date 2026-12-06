@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { revalidatePath } from 'next/cache'
 import { createClient } from '@supabase/supabase-js'
 
 // Bu route Vercel Cron tarafından her 5 dakikada bir çağrılır
@@ -47,6 +48,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: updateError.message }, { status: 500 })
   }
 
+  revalidatePath('/', 'layout') // sayfalar 1 gün önbellekte, yeni yazılar hemen görünsün
   console.log(`Scheduled publish: ${posts.length} yazı yayınlandı`, posts.map(p => p.title))
   return NextResponse.json({ published: posts.length, titles: posts.map(p => p.title) })
 }

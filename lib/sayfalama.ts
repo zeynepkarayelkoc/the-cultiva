@@ -1,5 +1,5 @@
 // Liste sayfalarında sayfalama. Liste verisi önbellekli tek sorguyla geliyor
-// (createPublicClient(300)); burada yalnızca ekrana basılan dilim seçiliyor.
+// (createPublicClient(86400)); burada yalnızca ekrana basılan dilim seçiliyor.
 // Böylece HTML küçülüyor, veri önbelleği tek kalıyor.
 export const SAYFA_BOYU = 24
 

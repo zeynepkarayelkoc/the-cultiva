@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import Link from 'next/link'
 import AdminShell from '@/components/AdminShell'
+import { onbellegiYenile } from '@/lib/onbellekYenile'
 
 type Post = {
   id: string
@@ -60,6 +61,7 @@ export default function AnasayfaYonetimi() {
     await supabase
       .from('site_settings')
       .upsert({ key: 'slider_interval', value: String(sliderInterval * 1000) })
+    onbellegiYenile()
     setSavingInterval(false)
   }
 
@@ -78,6 +80,7 @@ export default function AnasayfaYonetimi() {
     } else {
       await supabase.from('posts').update({ featured: true, featured_order: maxOrder + 1 }).eq('id', post.id)
     }
+    onbellegiYenile()
     await load()
     setSaving(null)
   }
@@ -89,6 +92,7 @@ export default function AnasayfaYonetimi() {
     setSaving(a.id)
     await supabase.from('posts').update({ featured_order: b.featured_order }).eq('id', a.id)
     await supabase.from('posts').update({ featured_order: a.featured_order }).eq('id', b.id)
+    onbellegiYenile()
     await load()
     setSaving(null)
   }
@@ -100,6 +104,7 @@ export default function AnasayfaYonetimi() {
     setSaving(a.id)
     await supabase.from('posts').update({ featured_order: b.featured_order }).eq('id', a.id)
     await supabase.from('posts').update({ featured_order: a.featured_order }).eq('id', b.id)
+    onbellegiYenile()
     await load()
     setSaving(null)
   }

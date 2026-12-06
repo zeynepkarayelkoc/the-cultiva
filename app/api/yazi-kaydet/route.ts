@@ -56,5 +56,7 @@ export async function POST(req: NextRequest) {
     for (const y of onbellekYollari([`/yazi/${slug}`])) revalidatePath(y)
   }
   for (const p of ['/', '/en', '/sitemap.xml']) revalidatePath(p)
+  // Sayfalar 1 gün önbellekte; panel değişikliği her yere hemen yansısın diye hepsini temizle.
+  revalidatePath('/', 'layout')
   return NextResponse.json({ ok: sonuc.every(s => !s.hata), sonuc })
 }

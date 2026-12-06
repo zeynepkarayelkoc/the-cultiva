@@ -1,6 +1,6 @@
 // İngilizce test sayfası. Türkçe /test/[slug] ile aynı bileşenleri kullanır;
 // metinler quiz.lang'e göre lib/i18n.ts'ten gelir.
-export const revalidate = 300
+export const revalidate = 86400
 
 import { notFound, permanentRedirect } from 'next/navigation'
 import Link from 'next/link'

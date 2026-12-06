@@ -17,7 +17,7 @@ type Veri = {
 }
 
 async function getir(slug: string, id: string): Promise<Veri | null> {
-  const supabase = createPublicClient(300)
+  const supabase = createPublicClient(86400)
   const { data: quiz } = await supabase.from('quizzes').select('id, slug, title, description, type, lang').eq('slug', slug).maybeSingle()
   if (!quiz) return null
   const { data: sonuc } = await supabase.from('quiz_outcomes').select('id, title, description, color').eq('id', id).eq('quiz_id', quiz.id).maybeSingle()

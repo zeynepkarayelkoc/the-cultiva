@@ -1,4 +1,4 @@
-export const revalidate = 300
+export const revalidate = 86400
 
 import type { Metadata } from 'next'
 import TestKategoriSayfasi, { testKategoriMetadata } from '@/components/TestKategoriSayfasi'

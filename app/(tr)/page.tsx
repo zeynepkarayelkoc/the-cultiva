@@ -1,5 +1,5 @@
 // Ana sayfa sık değişiyor ama her ziyarette sıfırdan üretilmesi gerekmiyor.
-export const revalidate = 120
+export const revalidate = 86400
 
 import { yaziDili } from '@/lib/translations'
 import AnaSayfaAraclari from '@/components/AnaSayfaAraclari'
@@ -40,7 +40,7 @@ const editorialCats = [
 ]
 
 export default async function Home() {
-  const supabase = createPublicClient(120)
+  const supabase = createPublicClient(86400)
   // Yapısal veri de panelden yönetilen başlık/açıklamayı kullansın
   const ayar = await siteAyarlari()
   const { data: tumu } = await supabase

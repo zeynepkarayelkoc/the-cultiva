@@ -6,7 +6,7 @@ import { yaziDili } from '@/lib/translations'
 // Test sayfaları (/test/<slug> ve /en/quiz/<slug>) aynı veriyi kullanıyor.
 
 export async function testGetir(slug: string) {
-  const supabase = createPublicClient(300)
+  const supabase = createPublicClient(86400)
   const { data } = await supabase
     .from('quizzes')
     .select('*, quiz_questions(*, quiz_options(*)), quiz_outcomes(*)')
@@ -42,7 +42,7 @@ export function kume(t: { slug: string; type: string; category: string | null })
  * bağlantı gitsin, Google onları daha çabuk bulsun.
  */
 export async function digerTestleriGetir(haric: { slug: string; type: string; category: string | null }, dil: Dil, adet = 10): Promise<IlgiliTest[]> {
-  const supabase = createPublicClient(300)
+  const supabase = createPublicClient(86400)
   const { data } = await supabase
     .from('quizzes')
     .select('slug, title, type, category, play_count, created_at')
@@ -64,7 +64,7 @@ export async function digerTestleriGetir(haric: { slug: string; type: string; ca
 
 /** Yayındaki testler, dile göre. */
 export async function testListesi(dil: Dil) {
-  const supabase = createPublicClient(300)
+  const supabase = createPublicClient(86400)
   const { data } = await supabase
     .from('quizzes')
     .select('id,slug,title,description,cover_url,type,category,play_count')
@@ -99,7 +99,7 @@ const KUME_KATEGORI: Record<string, string[]> = {
 }
 
 export async function ilgiliYazilar(test: { slug: string; title: string; type: string; category: string | null }, dil: Dil, adet = 3): Promise<IlgiliYazi[]> {
-  const supabase = createPublicClient(300)
+  const supabase = createPublicClient(86400)
   const { data } = await supabase
     .from('posts')
     .select('slug, title, excerpt, category')
@@ -125,7 +125,7 @@ export async function ilgiliYazilar(test: { slug: string; title: string; type: s
 
 /** Yazının altında gösterilecek testler: yazı başlığıyla test başlığında ortak anlamlı kelime. */
 export async function yaziIcinTestler(baslik: string, dil: Dil, adet = 2): Promise<IlgiliTest[]> {
-  const supabase = createPublicClient(300)
+  const supabase = createPublicClient(86400)
   const { data } = await supabase
     .from('quizzes')
     .select('slug, title, type, play_count')
@@ -143,7 +143,7 @@ export async function yaziIcinTestler(baslik: string, dil: Dil, adet = 2): Promi
 
 /** Yazının altında "İlgili yazılar": aynı dil, önce başlıkta ortak kelime, sonra aynı kategoriden yeni yazılar. */
 export async function benzerYazilar(post: { slug: string; title: string; category: string | null }, dil: Dil, adet = 3): Promise<IlgiliYazi[]> {
-  const supabase = createPublicClient(300)
+  const supabase = createPublicClient(86400)
   const { data } = await supabase
     .from('posts')
     .select('slug, title, excerpt, category, created_at')

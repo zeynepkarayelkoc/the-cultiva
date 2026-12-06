@@ -43,7 +43,7 @@ const colors: Record<string, string> = { yasam: '#d4c0a0', seyahat: '#a0b8c0', s
 export async function KategoriListesi({ kategori, sayfa }: { kategori: string; sayfa: number }) {
   if (!valid.includes(kategori)) notFound()
 
-  const supabase = createPublicClient(300)
+  const supabase = createPublicClient(86400)
   const { data: tumu } = await supabase
     .from('posts')
     .select(YAZI_LISTE_ALANLARI)

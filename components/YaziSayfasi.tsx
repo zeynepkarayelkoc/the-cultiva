@@ -50,7 +50,7 @@ function slugCoz(s: string): string {
 }
 
 async function yaziGetir(slug: string) {
-  const supabase = createPublicClient(300)
+  const supabase = createPublicClient(86400)
   const { data } = await supabase
     .from('posts')
     .select('*')

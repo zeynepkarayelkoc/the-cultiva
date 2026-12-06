@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { sonucMetadata, SonucSayfasi } from '@/lib/sonucPaylasim'
 
-export const revalidate = 300
+export const revalidate = 86400
 export function generateStaticParams() { return [] }
 
 type P = { params: Promise<{ slug: string; id: string }> }

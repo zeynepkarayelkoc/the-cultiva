@@ -3,9 +3,10 @@ import YaziSayfasi, { yaziMetadata, yaziStatikParametreleri } from '@/components
 // İngilizce yazılar. Bu adres doğrudan açılmaz: next.config.ts /yazi/<ingilizce-slug>
 // isteklerini içeriden buraya yönlendirir (rewrite), /en-yazi/... ise /yazi/...'ya 301.
 
-// Yazılar sık değişmiyor, 5 dakikada bir yenilenmesi yeterli.
+// Sayfa 1 gün önbellekte kalır (Vercel ISR yazma kotası). Panelden kayıt önbelleği
+// hemen temizler (api/yenile, api/yazi-kaydet), o yüzden değişiklikler beklemez.
 // force-dynamic her ziyarette sıfırdan üretiyordu, sayfa hızını düşürüyordu.
-export const revalidate = 300
+export const revalidate = 86400
 
 // Önbelleğin ön koşulu: generateStaticParams olmadan rota tamamen dinamik olur
 // (PROJE.md, "Bilinmesi gereken tuhaflıklar" 10).

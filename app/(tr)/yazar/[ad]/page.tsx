@@ -1,4 +1,4 @@
-export const revalidate = 300
+export const revalidate = 86400
 
 import { createPublicClient, YAZI_LISTE_ALANLARI } from '@/lib/supabase/public'
 import Link from 'next/link'
@@ -11,7 +11,7 @@ import { sayfaMetadata } from '@/lib/seo'
 // Bir yazarın adını slug'ından bul. Yazar tablosu değil yazılar üzerinden
 // bakıyoruz, çünkü author_name yazının kendisinde tutuluyor.
 async function yazarBul(ad: string): Promise<string | null> {
-  const supabase = createPublicClient(300)
+  const supabase = createPublicClient(86400)
   const { data } = await supabase
     .from('posts')
     .select('author_name')
@@ -56,7 +56,7 @@ const colors: Record<string, string> = { yasam: '#8b2635', seyahat: '#1e3a5f', s
 
 export default async function YazarPage({ params }: { params: Promise<{ ad: string }> }) {
   const { ad } = await params
-  const supabase = createPublicClient(300)
+  const supabase = createPublicClient(86400)
 
   const { data: posts } = await supabase
     .from('posts')

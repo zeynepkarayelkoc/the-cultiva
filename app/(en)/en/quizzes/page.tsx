@@ -1,4 +1,4 @@
-export const revalidate = 300
+export const revalidate = 86400
 
 import type { Metadata } from 'next'
 import { EnQuizListesi, quizzesMetadata } from '../_liste/quizzes'

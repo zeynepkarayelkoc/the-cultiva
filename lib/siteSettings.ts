@@ -20,8 +20,8 @@ export type AyarAnahtari = keyof typeof AYAR_VARSAYILAN
 export async function siteAyarlari(): Promise<Record<AyarAnahtari, string>> {
   const sonuc = { ...AYAR_VARSAYILAN } as Record<AyarAnahtari, string>
   try {
-    // Ayarlar seyrek değişiyor, 5 dakikalık önbellek fazlasıyla yeterli.
-    const supabase = createPublicClient(300)
+    // Ayarlar seyrek değişiyor; 1 gün önbellek, panelden kayıt hemen temizler.
+    const supabase = createPublicClient(86400)
     const { data } = await supabase
       .from('site_settings')
       .select('key,value')

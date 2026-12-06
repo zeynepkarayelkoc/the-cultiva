@@ -1,7 +1,7 @@
 // Artık dinamik olmak zorunda değil: çözülme sayacı render'dan çıkıp
 // /api/test-cozuldu rotasına taşındı. Testler aramada en iyi iş çıkaran
 // içerik, hızlanmaları doğrudan işimize yarıyor.
-export const revalidate = 300
+export const revalidate = 86400
 
 import { testSeoBasligi } from '@/lib/testSeo'
 import { notFound, permanentRedirect } from 'next/navigation'

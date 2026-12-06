@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import AdminShell from './AdminShell'
 import { T, input, btn, btnPrimary, th, td, label } from '@/lib/adminTheme'
+import { onbellegiYenile } from '@/lib/onbellekYenile'
 
 type Post = {
   id: string; title: string; slug: string; category: string
@@ -71,6 +72,7 @@ export default function AdminPanelClient({
     setBusy(true)
     if (bulk === 'delete') await supabase.from('posts').delete().in('id', ids)
     else await supabase.from('posts').update({ published: bulk === 'publish' }).in('id', ids)
+    onbellegiYenile()
     setBusy(false); setSel(new Set()); setBulk('')
     router.refresh()
   }
@@ -78,6 +80,7 @@ export default function AdminPanelClient({
   const removeOne = async (p: Post) => {
     if (!confirm(`"${p.title}" silinecek. Emin misin?`)) return
     await supabase.from('posts').delete().eq('id', p.id)
+    onbellegiYenile()
     router.refresh()
   }
 

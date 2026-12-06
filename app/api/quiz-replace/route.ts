@@ -97,5 +97,7 @@ export async function POST(req: NextRequest) {
 
   const yol = quiz.lang === 'en' ? `/en/quiz/${quiz.slug}` : `/test/${quiz.slug}`
   revalidatePath(yol)
+  // Sayfalar 1 gün önbellekte; panel değişikliği her yere hemen yansısın diye hepsini temizle.
+  revalidatePath('/', 'layout')
   return NextResponse.json({ ok: true, slug: quiz.slug, soru: g.questions.length, sonuc: sonuclar.length, url: yol })
 }

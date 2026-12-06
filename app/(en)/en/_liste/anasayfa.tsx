@@ -24,7 +24,7 @@ export async function enMetadata(sayfa: number): Promise<Metadata> {
 }
 
 async function yazilariGetir(): Promise<EnYazi[]> {
-  const supabase = createPublicClient(300)
+  const supabase = createPublicClient(86400)
   const { data } = await supabase
     .from('posts')
     .select('slug, title, excerpt, cover_url, category, read_time')

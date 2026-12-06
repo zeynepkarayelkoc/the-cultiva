@@ -143,6 +143,8 @@ export async function POST(req: NextRequest) {
 
   // Liste sayfaları yeni testi hemen göstersin.
   for (const y of ['/testler', '/en', '/en/quizzes', '/sitemap.xml']) revalidatePath(y)
+  // Sayfalar 1 gün önbellekte; panel değişikliği her yere hemen yansısın diye hepsini temizle.
+  revalidatePath('/', 'layout')
 
   return NextResponse.json({
     ok: true,
