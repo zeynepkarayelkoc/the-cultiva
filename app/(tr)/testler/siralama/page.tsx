@@ -24,8 +24,9 @@ export default async function SiralamaPage() {
     .select('user_id,score,correct_count,total')
     .not('user_id', 'is', null)
 
-  // E-posta okunmaz ve gösterilmez (kişisel veri). Adı olmayan üye "Üye" görünür.
-  const { data: profiller } = await supabase.from('profiles').select('id,full_name')
+  // profiles tablosu yalnızca sahibine açık (RLS, Aralık 2026). Adlar e-posta
+  // içermeyen uye_adlari görünümünden gelir. Adı olmayan üye "Üye" görünür.
+  const { data: profiller } = await supabase.from('uye_adlari').select('id,full_name')
 
   const adlar: Record<string, string> = {}
   ;(profiller ?? []).forEach(p => {
