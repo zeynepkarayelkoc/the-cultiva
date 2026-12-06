@@ -5,6 +5,10 @@ import YilKartiHesaplayici from '@/components/YilKartiHesaplayici'
 import JsonLd from '@/components/JsonLd'
 import { sayfaMetadata, kirintiSemasi } from '@/lib/seo'
 
+// İçerik koddan geliyor (veritabanı yok), yalnızca deploy'da değişir: süreyle
+// yeniden üretilmez, Vercel ISR yazma kotası harcanmaz (PROJE.md, Önbellekleme).
+export const revalidate = false
+
 export async function generateMetadata(): Promise<Metadata> {
   return sayfaMetadata({
     baslik: '2027 Yıl Kartı Hesaplama: Tarotta Yıl Kartım Ne?',

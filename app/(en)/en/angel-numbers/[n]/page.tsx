@@ -5,6 +5,10 @@ import { ANGEL_NUMBERS, angelBy } from '@/lib/angelNumbers'
 import JsonLd from '@/components/JsonLd'
 import { sayfaMetadata, kirintiSemasi } from '@/lib/seo'
 
+// İçerik koddan geliyor (veritabanı yok), yalnızca deploy'da değişir: süreyle
+// yeniden üretilmez, Vercel ISR yazma kotası harcanmaz (PROJE.md, Önbellekleme).
+export const revalidate = false
+
 export function generateStaticParams() {
   return ANGEL_NUMBERS.map(m => ({ n: m.number }))
 }

@@ -3,6 +3,10 @@ import Link from 'next/link'
 import GununTablosu from '@/components/GununTablosu'
 import { sayfaMetadata } from '@/lib/seo'
 
+// İçerik koddan geliyor (veritabanı yok), yalnızca deploy'da değişir: süreyle
+// yeniden üretilmez, Vercel ISR yazma kotası harcanmaz (PROJE.md, Önbellekleme).
+export const revalidate = false
+
 /*
   Günün Tablosu'nun İngilizce sürümü. Aynı tablo, aynı gün numarası (#n),
   aynı tarayıcı durumu. Hedef sorgular: "guess the painting", "daily art game",

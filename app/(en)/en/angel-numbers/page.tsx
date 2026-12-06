@@ -4,6 +4,10 @@ import { ANGEL_NUMBERS } from '@/lib/angelNumbers'
 import JsonLd from '@/components/JsonLd'
 import { sayfaMetadata, kirintiSemasi } from '@/lib/seo'
 
+// İçerik koddan geliyor (veritabanı yok), yalnızca deploy'da değişir: süreyle
+// yeniden üretilmez, Vercel ISR yazma kotası harcanmaz (PROJE.md, Önbellekleme).
+export const revalidate = false
+
 export async function generateMetadata(): Promise<Metadata> {
   return sayfaMetadata({
     baslik: 'Angel Numbers and Their Meanings: 111, 222, 333, 1111 Explained',

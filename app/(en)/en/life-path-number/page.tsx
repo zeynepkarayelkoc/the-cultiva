@@ -5,6 +5,10 @@ import LifePathCalculator from '@/components/LifePathCalculator'
 import JsonLd from '@/components/JsonLd'
 import { sayfaMetadata, kirintiSemasi } from '@/lib/seo'
 
+// İçerik koddan geliyor (veritabanı yok), yalnızca deploy'da değişir: süreyle
+// yeniden üretilmez, Vercel ISR yazma kotası harcanmaz (PROJE.md, Önbellekleme).
+export const revalidate = false
+
 export async function generateMetadata(): Promise<Metadata> {
   return sayfaMetadata({
     baslik: 'Life Path Number Calculator: What Is My Life Path Number?',

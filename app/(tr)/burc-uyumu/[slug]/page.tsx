@@ -7,6 +7,10 @@ import BurcHesaplayici from '@/components/BurcHesaplayici'
 import JsonLd from '@/components/JsonLd'
 import { sayfaMetadata, kirintiSemasi } from '@/lib/seo'
 
+// İçerik koddan geliyor (veritabanı yok), yalnızca deploy'da değişir: süreyle
+// yeniden üretilmez, Vercel ISR yazma kotası harcanmaz (PROJE.md, Önbellekleme).
+export const revalidate = false
+
 /*
   /burc-uyumu/<a>-<b>: iki burcun uyumu (78 çift; ters sıra kalıcı adrese yönlenir).
   /burc-uyumu/<burç>: bir burcun 12 burçla uyumu.

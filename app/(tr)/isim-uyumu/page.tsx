@@ -4,6 +4,10 @@ import IsimUyumu from '@/components/IsimUyumu'
 import JsonLd from '@/components/JsonLd'
 import { sayfaMetadata, kirintiSemasi } from '@/lib/seo'
 
+// İçerik koddan geliyor (veritabanı yok), yalnızca deploy'da değişir: süreyle
+// yeniden üretilmez, Vercel ISR yazma kotası harcanmaz (PROJE.md, Önbellekleme).
+export const revalidate = false
+
 /* Keyword Planner (Türkiye): isim uyumu, isim uyumu testi (+%900), isim uyumu hesaplama, aşk uyumu hesaplama 100-1K ve 1K-10K. */
 export async function generateMetadata(): Promise<Metadata> {
   return sayfaMetadata({

@@ -401,7 +401,8 @@ sayfalar ilk ziyarette üretilip önbelleğe alınır.
 
 | Rota | Yenilenme |
 |------|-----------|
-| Bütün içerik sayfaları (`/`, yazı, test, kategori, araçlar, `/en/...`) | 1 gün (Aralık 2026 öncesi 2-5 dakikaydı) |
+| Veritabanından okuyan sayfalar (`/`, yazı, test, kategori, `/en`, `/en/quizzes`) | 1 gün (Aralık 2026 öncesi 2-5 dakikaydı) |
+| İçeriği koddan gelen araç ve bilgi sayfaları (burç uyumu, isim uyumu, tema kartı, yıl kartı, yaşam yolu, melek sayıları, EN karşılıkları, günün tablosu, hakkında/iletişim/gizlilik) | süresiz (`revalidate = false`), yalnızca deploy ya da site ayarı kaydı yeniler. Yeni araç sayfası eklenirse aynısını yap. |
 | `/sitemap.xml` | her istekte taze (dinamik) |
 | `/testler/siralama`, `/panel`, `/admin` | dinamik (bilinçli) |
 
@@ -414,7 +415,7 @@ sadece adminde olduğu için sayaç gerçek ziyaretçilerde hiç artmıyordu. Ar
 Aynı sayfadaki oturum kontrolü de istemciye taşındı (`QuizPlayer` içinde),
 çünkü sunucuda oturum okumak çerez okumak demek ve önbeklemeyi engelliyordu.
 
-**Vercel Hobby ISR yazma kotası (ayda 200K).** 6 Aralık 2026'da 30 günde 115K yazılmıştı: 5 dakikalık süre yüzünden her bot ziyareti sayfayı yeniden yazdırıyordu. Süreler 1 güne çıkarıldı. Panelden ya da içerik API'lerinden yapılan kayıt yalnızca değişen sayfayı ve liste sayfalarını temizler (ana sayfa, /en, /testler, /en/quizzes, test kategori sayfaları, site haritası): sunucuda `lib/onbellekSunucu.ts` `onbellegiTemizle()`, istemcide `lib/onbellekYenile.ts` `onbellegiYenile(yollar)`. Bütün siteyi temizlemek (`hepsi`) yalnızca site ayarı, kategori ve yazar adı değişikliğinde; her kayıtta hepsini temizlemek botların gezdiği yüzlerce sayfayı yeniden yazdırır. Diğer sayfalardaki benzer test/yazı kutuları en geç bir günde güncellenir. **Yeni bir panel ekranı veritabanına yazıyorsa `onbellegiYenile()` çağırmalı**, yoksa değişiklik en geç bir gün sonra görünür. Çözülme sayısı gibi kendiliğinden değişen sayılar günde bir güncellenir. Sık push da önbelleği sıfırlar; değişiklikleri biriktirip push etmek kotayı korur.
+**Vercel Hobby ISR yazma kotası (ayda 200K).** 6 Aralık 2026'da 30 günde 115K yazılmıştı: 5 dakikalık süre yüzünden her bot ziyareti sayfayı yeniden yazdırıyordu. Süreler 1 güne çıkarıldı. Panelden ya da içerik API'lerinden yapılan kayıt yalnızca değişen sayfayı ve liste sayfalarını temizler (ana sayfa, /en, /testler, /en/quizzes, test kategori sayfaları, site haritası): sunucuda `lib/onbellekSunucu.ts` `onbellegiTemizle()`, istemcide `lib/onbellekYenile.ts` `onbellegiYenile(yollar)`. Bütün siteyi temizlemek (`hepsi`) yalnızca site ayarı, kategori ve yazar adı değişikliğinde; her kayıtta hepsini temizlemek botların gezdiği yüzlerce sayfayı yeniden yazdırır. Diğer sayfalardaki benzer test/yazı kutuları en geç bir günde güncellenir. **Yeni bir panel ekranı veritabanına yazıyorsa `onbellegiYenile()` çağırmalı**, yoksa değişiklik en geç bir gün sonra görünür. Çözülme sayısı gibi kendiliğinden değişen sayılar günde bir güncellenir. Sık push da önbelleği sıfırlar. Bu yüzden `derleme-gerekli-mi.sh` (vercel.json `ignoreCommand`) yalnızca scripts/, .md, .sql, .gitignore ve eski aktarım dosyalarını değiştiren commit'lerde Vercel derlemesini atlar; siteye giren yeni bir klasör bu listeye girmemeli. Site ayarları kalıcı önbellekte (`createPublicClient('kalici')`), ayar kaydı bütün siteyi temizler.
 
 ### Test sayfalarının içeriği
 

@@ -3,6 +3,10 @@ import Link from 'next/link'
 import GununTablosu from '@/components/GununTablosu'
 import { sayfaMetadata } from '@/lib/seo'
 
+// İçerik koddan geliyor (veritabanı yok), yalnızca deploy'da değişir: süreyle
+// yeniden üretilmez, Vercel ISR yazma kotası harcanmaz (PROJE.md, Önbellekleme).
+export const revalidate = false
+
 export async function generateMetadata(): Promise<Metadata> {
   return sayfaMetadata({
     baslik: 'Günün Tablosu: Ünlü Tabloyu Ayrıntısından Tahmin Et',

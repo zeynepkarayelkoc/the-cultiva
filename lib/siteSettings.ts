@@ -21,7 +21,8 @@ export async function siteAyarlari(): Promise<Record<AyarAnahtari, string>> {
   const sonuc = { ...AYAR_VARSAYILAN } as Record<AyarAnahtari, string>
   try {
     // Ayarlar seyrek değişiyor; 1 gün önbellek, panelden kayıt hemen temizler.
-    const supabase = createPublicClient(86400)
+    // Kalıcı: ayarlar panelden kaydedilince bütün site temizlenir (onbellegiYenile hepsi).
+    const supabase = createPublicClient('kalici')
     const { data } = await supabase
       .from('site_settings')
       .select('key,value')

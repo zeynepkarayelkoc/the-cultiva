@@ -3,6 +3,10 @@ import Link from 'next/link'
 import BilgiSayfasi, { ILETISIM_EPOSTA } from '@/components/BilgiSayfasi'
 import { sayfaMetadata } from '@/lib/seo'
 
+// İçerik koddan geliyor (veritabanı yok), yalnızca deploy'da değişir: süreyle
+// yeniden üretilmez, Vercel ISR yazma kotası harcanmaz (PROJE.md, Önbellekleme).
+export const revalidate = false
+
 export async function generateMetadata(): Promise<Metadata> {
   return sayfaMetadata({
     baslik: 'Hakkında',

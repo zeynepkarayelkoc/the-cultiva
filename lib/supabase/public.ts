@@ -52,7 +52,8 @@ function ortamHatasi(): never {
   )
 }
 
-export function createPublicClient(saniye = 0) {
+// saniye = 'kalici': süre yok, yalnızca revalidatePath ile ya da yeni deploy'da yenilenir.
+export function createPublicClient(saniye: number | 'kalici' = 0) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
   const anahtar = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
   if (!url || !anahtar) ortamHatasi()
@@ -65,7 +66,10 @@ export function createPublicClient(saniye = 0) {
     if (!eklenecek.signal) eklenecek.signal = AbortSignal.timeout(ZAMAN_ASIMI_MS)
 
     // Yalnızca okuma isteklerini önbelleğe al
-    if (saniye > 0 && yontem === 'GET') {
+    if (saniye === 'kalici' && yontem === 'GET') {
+      return fetch(girdi, { ...eklenecek, next: { revalidate: false } })
+    }
+    if (typeof saniye === 'number' && saniye > 0 && yontem === 'GET') {
       return fetch(girdi, { ...eklenecek, next: { revalidate: saniye } })
     }
     return fetch(girdi, eklenecek)
