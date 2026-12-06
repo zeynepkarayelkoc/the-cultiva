@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import GununTablosu from '@/components/GununTablosu'
-import BelgeDili from '@/components/BelgeDili'
 import { sayfaMetadata } from '@/lib/seo'
 
 /*
@@ -25,7 +24,6 @@ const h2: React.CSSProperties = { fontFamily: "var(--font-playfair), 'Playfair D
 export default function Page() {
   return (
     <div lang="en" style={{ maxWidth: 720, margin: '0 auto', padding: '3rem 1.5rem 5rem' }}>
-      <BelgeDili dil="en" />
       <header style={{ textAlign: 'center', marginBottom: '2rem' }}>
         <p style={{ fontSize: '0.7rem', letterSpacing: '0.3em', textTransform: 'uppercase', color: 'var(--terra)', margin: '0 0 0.6rem' }}>daily art game</p>
         <h1 style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: 'clamp(2rem, 6vw, 3rem)', fontWeight: 400, margin: '0 0 0.6rem' }}>Guess the Painting</h1>

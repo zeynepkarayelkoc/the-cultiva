@@ -7,7 +7,6 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import QuizPlayer from '@/components/QuizPlayer'
 import JsonLd from '@/components/JsonLd'
-import BelgeDili from '@/components/BelgeDili'
 import TestSayfaIcerik, { sikSorulanlar } from '@/components/TestSayfaIcerik'
 import { testGetir, digerTestleriGetir, ilgiliYazilar } from '@/lib/testVeri'
 import { sayfaMetadata, mutlakAdres } from '@/lib/seo'
@@ -42,7 +41,6 @@ export default async function EnQuizPage({ params }: { params: Promise<{ slug: s
 
   return (
     <div lang="en" style={{ maxWidth: 680, margin: '0 auto', padding: '2.5rem 1.5rem 5rem' }}>
-      <BelgeDili dil="en" />
       <JsonLd veri={{
         '@context': 'https://schema.org',
         '@type': 'FAQPage',

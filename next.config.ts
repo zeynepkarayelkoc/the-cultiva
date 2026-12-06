@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next'
+import { ingilizceSluglar } from './lib/translations'
 
 /*
   Eski adres yönlendirmeleri.
@@ -17,12 +18,38 @@ const eskiAdresler = [
 ]
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // Sitenin iki kök düzeni var (app/(tr) ve app/(en)); eşleşmeyen adreslerin
+    // 404 sayfası tek bir düzenden üretilemediği için app/global-not-found.tsx.
+    globalNotFound: true,
+  },
   async redirects() {
-    return eskiAdresler.map(y => ({
-      source: y.kaynak,
-      destination: y.hedef,
-      permanent: true,
-    }))
+    return [
+      ...eskiAdresler.map(y => ({
+        source: y.kaynak,
+        destination: y.hedef,
+        permanent: true,
+      })),
+      // İç rota; dışarıdan açılırsa asıl adrese gönder (kopya sayfa olmasın).
+      { source: '/en-yazi/:slug', destination: '/yazi/:slug', permanent: true },
+    ]
+  },
+  /*
+    İngilizce yazılar /yazi/<slug> adresinde kalır ama İngilizce kök düzenden
+    (<html lang="en">) sunulmalı. Bu yüzden içeriden app/(en)/en-yazi/[slug]
+    rotasına yönlendiriliyor (rewrite: adres çubuğu değişmez).
+    Liste lib/translations.ts'ten geliyor: yeni İngilizce yazı oraya eklenip
+    push edilince bu kural da kendiliğinden genişler.
+  */
+  async rewrites() {
+    return {
+      beforeFiles: ingilizceSluglar().map(slug => ({
+        source: `/yazi/${slug}`,
+        destination: `/en-yazi/${slug}`,
+      })),
+      afterFiles: [],
+      fallback: [],
+    }
   },
 }
 

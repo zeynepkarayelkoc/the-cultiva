@@ -196,3 +196,18 @@ export function yolDili(yol: string | null | undefined): Dil {
   if (m) return yaziDili(decodeURIComponent(m[1]))
   return 'tr'
 }
+
+/**
+ * İngilizce yazılar /yazi/<slug> adresinde görünür ama <html lang="en"> için
+ * İngilizce kök düzendeki /en-yazi/<slug> rotasından sunulur (next.config.ts
+ * rewrite). Önbellek temizlerken iki yol da verilmeli: bu fonksiyon bir yol
+ * listesine gereken /en-yazi/ karşılıklarını ekler.
+ */
+export function onbellekYollari(yollar: string[]): string[] {
+  const ek: string[] = []
+  for (const y of yollar) {
+    const m = y.match(/^\/yazi\/([^/?#]+)$/)
+    if (m && yaziDili(decodeURIComponent(m[1])) === 'en') ek.push(`/en-yazi/${m[1]}`)
+  }
+  return [...yollar, ...ek]
+}

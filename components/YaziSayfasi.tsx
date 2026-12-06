@@ -1,7 +1,10 @@
-// Yazılar sık değişmiyor, 5 dakikada bir yenilenmesi yeterli.
-// force-dynamic her ziyarette sıfırdan üretiyordu, sayfa hızını düşürüyordu.
-export const revalidate = 300
-
+/*
+  Yazı sayfası (/yazi/<slug>). İki rota bunu kullanır:
+  - app/(tr)/yazi/[slug]/page.tsx: Türkçe yazılar, <html lang="tr">
+  - app/(en)/en-yazi/[slug]/page.tsx: İngilizce yazılar, <html lang="en">.
+    next.config.ts İngilizce slug'ları (lib/translations.ts) oraya içeriden
+    yönlendirir (rewrite); ziyaretçi ve Google adresi /yazi/<slug> olarak görür.
+*/
 import { createPublicClient } from '@/lib/supabase/public'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -30,10 +33,9 @@ function ikiyeBol(html: string): [string, string | null] {
 import JsonLd from '@/components/JsonLd'
 import { coverUrl, kapakSrcSet } from '@/lib/coverUrl'
 import { sayfaMetadata, makaleSemasi, kirintiSemasi, kisalt } from '@/lib/seo'
-import { yaziDili, ceviriSlug, dilAlternatifleri } from '@/lib/translations'
+import { yaziDili, ceviriSlug, dilAlternatifleri, ingilizceSluglar, type Dil } from '@/lib/translations'
 import { METIN, KATEGORI_ADI, tarihYerel, testYolu } from '@/lib/i18n'
 import { yaziIcinTestler, benzerYazilar } from '@/lib/testVeri'
-import BelgeDili from '@/components/BelgeDili'
 import AstrolojiAraclari from '@/components/AstrolojiAraclari'
 
 const labels: Record<string, string> = { yasam: 'yaşam', seyahat: 'seyahat', sanat: 'sanat', sinema: 'sinema', rehber: 'rehber', kitap: 'kitap', dizi: 'dizi', astroloji: 'astroloji' }
@@ -62,7 +64,9 @@ async function yaziGetir(slug: string) {
   ulaşılamadığında derlemeyi komple düşürmek yerine boş liste döndürüyoruz.
   Boş liste de rotayı ISR'de tutar, sayfalar ilk ziyarette üretilir.
 */
-export async function generateStaticParams() {
+export async function yaziStatikParametreleri(dil: Dil) {
+  // İngilizce yazıların listesi kodda, veritabanına gitmeye gerek yok.
+  if (dil === 'en') return ingilizceSluglar().map(slug => ({ slug }))
   try {
     const supabase = createPublicClient(0)
     const { data } = await supabase
@@ -71,16 +75,16 @@ export async function generateStaticParams() {
       .eq('published', true)
       .order('created_at', { ascending: false })
       .limit(100)
-    return (data ?? []).map(p => ({ slug: p.slug }))
+    return (data ?? []).filter(p => yaziDili(p.slug) === 'tr').map(p => ({ slug: p.slug }))
   } catch {
     return []
   }
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function yaziMetadata(params: Promise<{ slug: string }>, beklenenDil: Dil): Promise<Metadata> {
   const { slug } = await params
-  const post = await yaziGetir(slug)
-  if (!post) return { title: 'Yazı bulunamadı' }
+  const post = yaziDili(slug) === beklenenDil ? await yaziGetir(slug) : null
+  if (!post) return { title: beklenenDil === 'en' ? 'Article not found' : 'Yazı bulunamadı' }
 
   // Panelde doldurulan SEO alanları öncelikli, boşsa başlık ve özete düşer.
   const aciklama = post.meta_description?.trim()
@@ -101,9 +105,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   })
 }
 
-export default async function YaziPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function YaziSayfasi({ params, beklenenDil }: { params: Promise<{ slug: string }>; beklenenDil: Dil }) {
   const { slug } = await params
-  const post = await yaziGetir(slug)
+  // Her kök düzen yalnızca kendi dilindeki yazıyı gösterir; yanlış dil 404.
+  const post = yaziDili(slug) === beklenenDil ? await yaziGetir(slug) : null
 
   if (!post) notFound()
 
@@ -118,10 +123,9 @@ export default async function YaziPage({ params }: { params: Promise<{ slug: str
   const kategoriYolu = en ? '/en' : `/${post.category}`
 
   return (
-    // lang niteliği yazının kendi dilini söyler. Kök layout'ta site geneli
-    // "tr" tanımlı; İngilizce yazılarda burada düzeltiliyor.
+    // lang niteliği yazının dilini söyler; <html lang> zaten kök düzenden
+    // doğru geliyor (tr ya da en), bu ek bir işaret.
     <article lang={dil} style={{ minHeight: '100vh' }}>
-      {en && <BelgeDili dil="en" />}
       <JsonLd veri={[
         makaleSemasi({
           baslik: post.meta_title?.trim() || post.title,

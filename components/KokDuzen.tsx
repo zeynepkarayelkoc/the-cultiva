@@ -1,6 +1,6 @@
-import type { Metadata, Viewport } from 'next'
+import type { Metadata } from 'next'
 import { Open_Sans, Playfair_Display } from 'next/font/google'
-import './globals.css'
+import '@/app/globals.css'
 import SiteChrome from '@/components/SiteChrome'
 import SiteFooter from '@/components/SiteFooter'
 import ReklamEngeliNotu from '@/components/ReklamEngeliNotu'
@@ -24,8 +24,18 @@ const GA_ID = 'G-P101RRVZ7Y'
 // kadar kapalı. Onayı AdSense'in Gizlilik ve mesajlaşma (CMP) mesajı günceller.
 const ONAY_BOLGELERI = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
 
+/*
+  Sitenin iki kök düzeni var: app/(tr)/layout.tsx ve app/(en)/layout.tsx.
+  İkisi de bu dosyayı kullanır; fark yalnızca <html lang> ve og:locale.
+  Eskiden tek kök düzen her sayfaya <html lang="tr"> basıyordu, İngilizce
+  sayfalar dili yalnızca tarayıcıda JS ile düzeltiyordu. Ahrefs ve arama
+  motorları ham HTML'de "tr" görüp hreflang ile çelişki raporluyordu.
+  İki grup arasında gezinmek tam sayfa yüklemesi yapar (Next.js kuralı).
+*/
+export type KokDil = 'tr' | 'en'
+
 // Başlık, açıklama ve site ikonu panelden (Ayarlar) yönetilir.
-export async function generateMetadata(): Promise<Metadata> {
+export async function kokMetadata(dil: KokDil): Promise<Metadata> {
   const a = await siteAyarlari()
   return {
     // Göreli adreslerin mutlak hale gelmesi için. Bu olmadan Next.js
@@ -61,21 +71,16 @@ export async function generateMetadata(): Promise<Metadata> {
       title: a.site_title,
       description: a.site_description,
       siteName: 'The Cultiva',
-      locale: 'tr_TR',
+      locale: dil === 'en' ? 'en_US' : 'tr_TR',
       type: 'website',
       url: SITE_ADRES,
     },
   }
 }
 
-export const viewport: Viewport = {
-  width: 'device-width',
-  initialScale: 1,
-}
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function KokDuzen({ dil, children }: { dil: KokDil; children: React.ReactNode }) {
   return (
-    <html lang="tr" className={`${openSans.variable} ${playfair.variable}`}>
+    <html lang={dil} className={`${openSans.variable} ${playfair.variable}`}>
       <head>
         {/* Google Analytics 4 + onay modu (consent mode v2) */}
         <script dangerouslySetInnerHTML={{ __html: `

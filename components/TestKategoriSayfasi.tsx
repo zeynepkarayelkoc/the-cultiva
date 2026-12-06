@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation'
 import { testListesi } from '@/lib/testVeri'
 import { dilKategorileri, testKategorisi, kategoriYolu } from '@/lib/testKategori'
 import { testYolu } from '@/lib/i18n'
-import BelgeDili from '@/components/BelgeDili'
 import { coverStyle } from '@/lib/coverUrl'
 import { sayfaMetadata, kirintiSemasi, mutlakAdres } from '@/lib/seo'
 import JsonLd from '@/components/JsonLd'
@@ -28,7 +27,6 @@ export default async function TestKategoriSayfasi({ tur, dil }: { tur: string; d
 
   return (
     <div lang={dil} style={{ maxWidth: 1080, margin: '0 auto', padding: '3rem 1.5rem 5rem' }}>
-      {en && <BelgeDili dil="en" />}
       <JsonLd veri={kirintiSemasi([{ ad: en ? 'Home' : 'Ana sayfa', yol: en ? '/en' : '/' }, ana, { ad: k.ad, yol: kategoriYolu(k) }])} />
       <JsonLd veri={{
         '@context': 'https://schema.org', '@type': 'ItemList', name: k.baslik,

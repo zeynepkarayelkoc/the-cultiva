@@ -54,7 +54,7 @@ Son güncelleme: 2 Aralık 2026
 1. `scripts/<slug>.html` dosyasına içerik HTML'i (p, h2, h3, ul, img, a).
 2. Bir Python/Node betiğiyle `{ yazilar: [{ slug, title, excerpt, meta_description, content, cover_url, category, read_time, published, author_name }] }` JSON'u üret.
 3. thecultiva.com/admin açıkken sayfaya geçici `<input type=file>` ekle, Chrome eklentisinin dosya yükleme aracıyla JSON'u yükle, `POST /api/yazi-kaydet` (admin oturumu gerekir). Slug varsa günceller, yoksa ekler; önbelleği temizler.
-4. İngilizce yazıysa slug'ı `lib/translations.ts`'e ekle (`TEKIL_INGILIZCE` ya da Türkçe karşılığıyla `CEVIRI_CIFTLERI`). Bu commit push edilmeden İngilizce yazı Türkçe arayüzle görünür.
+4. İngilizce yazıysa slug'ı `lib/translations.ts`'e ekle (`TEKIL_INGILIZCE` ya da Türkçe karşılığıyla `CEVIRI_CIFTLERI`). Bu commit push edilmeden İngilizce yazı Türkçe arayüzle ve <html lang="tr"> ile görünür (Ahrefs lang uyuşmazlığı verir).
 5. Canlıda kontrol, sonra Search Console'da dizine ekleme talebi.
 
 ### Test yayınlamak / güncellemek

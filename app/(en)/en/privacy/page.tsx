@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import BilgiSayfasi, { ILETISIM_EPOSTA } from '@/components/BilgiSayfasi'
-import BelgeDili from '@/components/BelgeDili'
 import { sayfaMetadata } from '@/lib/seo'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -17,7 +16,6 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function Privacy() {
   return (
     <>
-      <BelgeDili dil="en" />
       <BilgiSayfasi dil="en" baslik="Privacy policy and cookies" ust="Last updated: 1 December 2026">
         <p>This page explains what information is collected when you use thecultiva.com and how it is used. Questions: <a href={`mailto:${ILETISIM_EPOSTA}`}>{ILETISIM_EPOSTA}</a>.</p>
 

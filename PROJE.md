@@ -59,7 +59,8 @@ Tümü `/admin` altında, açık temalı ve sol menülü. Menü `components/Admi
 ```
 the-cultiva/
 ├── app/
-│   ├── layout.tsx                    # Kök düzen; başlık/açıklama/ikon DB'den (generateMetadata)
+│   ├── (tr)/, (en)/                  # İki kök düzen: (tr) <html lang="tr">, (en) <html lang="en"> (/en/... + en-yazi/)
+│   ├── global-not-found.tsx          # Eşleşmeyen adreslerin 404 sayfası (iki kök düzen olduğu için)
 │   ├── page.tsx                      # Ana sayfa
 │   ├── globals.css                   # CSS değişkenleri, animasyonlar, .post-content stilleri
 │   ├── favicon.ico                   # Logodan üretilmiş site ikonu (RGBA olmalı!)
@@ -103,7 +104,8 @@ the-cultiva/
 │   ├── SiteChrome.tsx                # /admin altında Navbar'ı gizler, dil öneri şeridi
 │   ├── SiteFooter.tsx                # Ortak alt bilgi (hakkında/iletişim/gizlilik), dile göre
 │   ├── BilgiSayfasi.tsx              # Düz metin sayfa kalıbı + ILETISIM_EPOSTA sabiti
-│   ├── BelgeDili.tsx                 # İngilizce sayfalarda <html lang="en">
+│   ├── KokDuzen.tsx                  # Ortak <html> kabuğu + kokMetadata(dil); iki kök düzen bunu kullanır
+│   ├── YaziSayfasi.tsx               # Yazı sayfası gövdesi (TR ve EN yazı rotaları ortak)
 │   ├── DilOnerisi.tsx                # Yabancı ziyaretçiye "Read in English" şeridi
 │   ├── EnKartlar.tsx                 # /en sayfalarındaki kartlar
 │   ├── HeroSlider.tsx                # Ana sayfa kaydırıcı
@@ -362,7 +364,7 @@ olmasından tespit edildi.
 
 Her yazı sayfası şunları üretiyor:
 
-- `<article lang="en">` (kök layout'ta site geneli `tr`, burada düzeltiliyor)
+- `<html lang="en">`: İngilizce slug'lar next.config.ts rewrite ile app/(en)/en-yazi/[slug] rotasına gider (adres /yazi/<slug> kalır)
 - Karşılıklı `hreflang` bağlantıları (kendisi + diğer dil + `x-default`)
 - `og:locale` ve JSON-LD `inLanguage` doğru dilde
 - Okuyucuya görünen "Bu yazıyı Türkçe oku" / "Read this article in English" bağlantısı
@@ -484,6 +486,6 @@ yazının başlığı değil site başlığı görünüyordu. Asıl düzeltilen 
 - Arayüz metinleri `lib/i18n.ts`. Türkçe metinler eski bileşenlerdekiyle birebir aynı.
 - İngilizce testlerde giriş, puan kaydı uyarıları ve şampiyonluk tablosu gösterilmiyor (o sayfalar yalnızca Türkçe).
 - Menü (Navbar) dili yoldan çıkarıyor (`yolDili`). Türkçe menüye yalnızca sağda küçük bir "EN" bağlantısı eklendi.
-- Kök layout `<html lang="tr">` sabit (önbellek için). İngilizce sayfalar `components/BelgeDili.tsx` ile tarayıcıda `lang="en"` yapıyor; içerik ayrıca `lang="en"` ile işaretli.
+- `<html lang>` sunucuda doğru gelir (6 Aralık 2026, Ahrefs "Hreflang and HTML lang mismatch" düzeltmesi): site iki kök düzene bölündü, `app/(tr)` ve `app/(en)`. İngilizce yazılar `/yazi/<slug>` adresinde kalır, `next.config.ts` rewrite ile `app/(en)/en-yazi/[slug]`ten sunulur; liste `lib/translations.ts`. Önbellek temizlerken `onbellekYollari()` iki yolu da verir. İki grup arasında gezinmek tam sayfa yüklemesi yapar.
 - İngilizce testler, 2. dalga (28 Kasım 2026): `scripts/en-testler-2.js` → `node` ile çalıştırınca dengeyi kontrol edip `en-testler-2.json` üretir. 10 test, ABD Keyword Planner hacmine ve zayıf SERP'e göre seçildi: spirit animal, color personality, color season, which Greek god, godly parent, mythical creature, fruit, dog breed, 12 archetypes, Greek mythology quiz.
 - Büyük JSON'u panele aktarmanın kolay yolu: admin sayfasına geçici bir `<input type=file>` ekleyip dosyayı yükle, `files[0].text()` ile okuyup `/api/quiz-import`'a gönder.

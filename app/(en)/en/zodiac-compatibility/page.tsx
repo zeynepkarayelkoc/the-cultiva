@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SIGNS, ALL_PAIRS, scores, pairSlug } from '@/lib/zodiac'
 import BurcHesaplayici from '@/components/BurcHesaplayici'
-import BelgeDili from '@/components/BelgeDili'
 import JsonLd from '@/components/JsonLd'
 import { sayfaMetadata, kirintiSemasi } from '@/lib/seo'
 
@@ -23,7 +22,6 @@ export default function ZodiacCompatibility() {
   const top = ALL_PAIRS.filter(([a, b]) => a !== b).map(([a, b]) => ({ a, b, g: scores(a, b).genel })).sort((x, y) => y.g - x.g).slice(0, 10)
   return (
     <div lang="en" style={{ maxWidth: 760, margin: '0 auto', padding: '3rem 1.5rem 5rem' }}>
-      <BelgeDili dil="en" />
       <JsonLd veri={kirintiSemasi([{ ad: 'Home', yol: '/en' }, { ad: 'Zodiac compatibility', yol: '/en/zodiac-compatibility' }])} />
       <p style={{ fontSize: '0.7rem', letterSpacing: '0.3em', textTransform: 'uppercase', color: 'var(--terra)', margin: '0 0 0.6rem' }}>astrology</p>
       <h1 style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: 'clamp(2rem, 6vw, 2.8rem)', fontWeight: 400, margin: '0 0 1rem' }}>Zodiac Compatibility Calculator</h1>

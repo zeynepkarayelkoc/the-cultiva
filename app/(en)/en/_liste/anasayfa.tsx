@@ -1,7 +1,6 @@
 // İngilizce ana sayfa: İngilizce yazılar ve testler (sayfalı).
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import BelgeDili from '@/components/BelgeDili'
 import JsonLd from '@/components/JsonLd'
 import { YaziKartlari, TestKartlari, type EnYazi } from '@/components/EnKartlar'
 import { createPublicClient } from '@/lib/supabase/public'
@@ -46,7 +45,6 @@ export async function EnAnasayfa({ sayfa }: { sayfa: number }) {
 
   return (
     <div lang="en" style={{ maxWidth: 1080, margin: '0 auto', padding: '3rem 1.5rem 5rem' }}>
-      <BelgeDili dil="en" />
       <JsonLd veri={siteSemasi(BASLIK, ACIKLAMA)} />
 
       <header style={{ marginBottom: '3rem', maxWidth: 720 }}>

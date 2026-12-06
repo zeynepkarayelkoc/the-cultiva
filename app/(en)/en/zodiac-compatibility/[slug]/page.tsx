@@ -4,7 +4,6 @@ import { notFound, permanentRedirect } from 'next/navigation'
 import { signBySlug, parsePair, pairSlug, scores, label, pairText, signRanking, type Sign } from '@/lib/zodiac'
 import { ciftSlug } from '@/lib/burclar'
 import BurcHesaplayici from '@/components/BurcHesaplayici'
-import BelgeDili from '@/components/BelgeDili'
 import JsonLd from '@/components/JsonLd'
 import { sayfaMetadata, kirintiSemasi } from '@/lib/seo'
 
@@ -59,7 +58,6 @@ export default async function ZodiacPair({ params }: P) {
     const a = r.a
     return (
       <div lang="en" style={{ maxWidth: 760, margin: '0 auto', padding: '3rem 1.5rem 5rem' }}>
-        <BelgeDili dil="en" />
         <JsonLd veri={kirintiSemasi([{ ad: 'Home', yol: '/en' }, { ad: 'Zodiac compatibility', yol: '/en/zodiac-compatibility' }, { ad: `${a.name} compatibility`, yol: `/en/zodiac-compatibility/${a.slug}` }])} />
         <nav style={{ fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '1rem' }}><Link href="/en/zodiac-compatibility" style={{ color: 'var(--terra)' }}>Zodiac compatibility</Link> / {a.name}</nav>
         <h1 style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: 'clamp(1.9rem, 5vw, 2.6rem)', fontWeight: 400, margin: '0 0 1rem' }}>{a.tr.simge} {a.name} Compatibility</h1>
@@ -88,7 +86,6 @@ export default async function ZodiacPair({ params }: P) {
   const same = a === b
   return (
     <div lang="en" style={{ maxWidth: 760, margin: '0 auto', padding: '3rem 1.5rem 5rem' }}>
-      <BelgeDili dil="en" />
       <JsonLd veri={kirintiSemasi([{ ad: 'Home', yol: '/en' }, { ad: 'Zodiac compatibility', yol: '/en/zodiac-compatibility' }, { ad: `${a.name} and ${b.name}`, yol: `/en/zodiac-compatibility/${canon}` }])} />
       <nav style={{ fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '1rem' }}>
         <Link href="/en/zodiac-compatibility" style={{ color: 'var(--terra)' }}>Zodiac compatibility</Link> / <Link href={`/en/zodiac-compatibility/${a.slug}`} style={{ color: 'var(--terra)' }}>{a.name}</Link> / {b.name}

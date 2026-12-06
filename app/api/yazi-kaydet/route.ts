@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
+import { onbellekYollari } from '@/lib/translations'
 
 /*
   Yazıyı slug'a göre ekler ya da günceller (admin).
@@ -52,7 +53,7 @@ export async function POST(req: NextRequest) {
       sonuc.push(error ? { slug, hata: error.message } : { slug, islem: 'eklendi' })
       revalidatePath(`/${y.category}`)
     }
-    revalidatePath(`/yazi/${slug}`)
+    for (const y of onbellekYollari([`/yazi/${slug}`])) revalidatePath(y)
   }
   for (const p of ['/', '/en', '/sitemap.xml']) revalidatePath(p)
   return NextResponse.json({ ok: sonuc.every(s => !s.hata), sonuc })

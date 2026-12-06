@@ -3,7 +3,6 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { createPublicClient } from '@/lib/supabase/public'
 import { sayfaMetadata } from '@/lib/seo'
-import BelgeDili from '@/components/BelgeDili'
 
 /*
   Paylaşılan sonuç sayfası: /test/<slug>/sonuc/<id> ve /en/quiz/<slug>/result/<id>.
@@ -51,7 +50,6 @@ export async function SonucSayfasi({ slug, id, dil }: { slug: string; id: string
   const renk = v.sonuc.color || '#8b2635'
   return (
     <div style={{ maxWidth: 620, margin: '0 auto', padding: '7rem 1.5rem 5rem' }} lang={dil}>
-      {en && <BelgeDili dil="en" />}
       <p style={{ fontSize: '0.72rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: '0.6rem' }}>
         {v.quiz.title}
       </p>

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
+import { onbellekYollari } from '@/lib/translations'
 
 /*
   Panelde bir yazı ya da test kaydedildiğinde ilgili sayfaların önbelleğini
@@ -29,7 +30,7 @@ export async function POST(req: NextRequest) {
     ...yollar.filter(y => typeof y === 'string' && y.startsWith('/') && y.length < 300),
     '/', '/testler', '/en', '/en/quizzes', '/sitemap.xml',
   ])]
-  for (const y of temiz) revalidatePath(y)
+  for (const y of onbellekYollari(temiz)) revalidatePath(y)
 
   return NextResponse.json({ ok: true, yollar: temiz })
 }

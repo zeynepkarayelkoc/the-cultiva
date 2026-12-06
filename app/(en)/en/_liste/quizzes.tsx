@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import BelgeDili from '@/components/BelgeDili'
 import { TestKartlari } from '@/components/EnKartlar'
 import { testListesi } from '@/lib/testVeri'
 import { sayfaMetadata } from '@/lib/seo'
@@ -24,7 +23,6 @@ export async function EnQuizListesi({ sayfa }: { sayfa: number }) {
   if (sayfa > toplamSayfa) notFound()
   return (
     <div lang="en" style={{ maxWidth: 1080, margin: '0 auto', padding: '3rem 1.5rem 5rem' }}>
-      <BelgeDili dil="en" />
       <h1 style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontSize: 'clamp(1.9rem, 5vw, 2.6rem)', fontWeight: 400, marginBottom: '0.4rem' }}>
         Quizzes
       </h1>
