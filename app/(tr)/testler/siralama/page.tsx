@@ -24,11 +24,12 @@ export default async function SiralamaPage() {
     .select('user_id,score,correct_count,total')
     .not('user_id', 'is', null)
 
-  const { data: profiller } = await supabase.from('profiles').select('id,full_name,email')
+  // E-posta okunmaz ve gösterilmez (kişisel veri). Adı olmayan üye "Üye" görünür.
+  const { data: profiller } = await supabase.from('profiles').select('id,full_name')
 
   const adlar: Record<string, string> = {}
   ;(profiller ?? []).forEach(p => {
-    adlar[p.id] = p.full_name || (p.email ? p.email.split('@')[0] : 'Anonim')
+    adlar[p.id] = p.full_name?.trim() || 'Üye'
   })
 
   const toplu: Record<string, Satir> = {}

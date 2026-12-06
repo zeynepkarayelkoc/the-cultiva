@@ -17,7 +17,11 @@ export async function GET(req: NextRequest) {
   const tokenHash = url.searchParams.get('token_hash')
   const type = url.searchParams.get('type') as 'signup' | 'email' | 'recovery' | 'email_change' | null
   const sonra = url.searchParams.get('next') || '/panel'
-  const hedef = sonra.startsWith('/') ? sonra : '/panel'
+  // Yalnızca site içi yol: "//kotu.com" ve "/\kotu.com" tarayıcıda başka siteye
+  // gider (açık yönlendirme), bu yüzden reddedilir. Son olarak çözülen adresin
+  // bizim alan adımızda kaldığı da kontrol edilir.
+  const siteIci = /^\/(?![/\\])/.test(sonra) && new URL(sonra, url.origin).origin === url.origin
+  const hedef = siteIci ? sonra : '/panel'
 
   const supabase = await createClient()
 

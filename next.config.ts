@@ -25,6 +25,24 @@ const nextConfig: NextConfig = {
     // 404 sayfası tek bir düzenden üretilemediği için app/global-not-found.tsx.
     globalNotFound: true,
   },
+  /*
+    Güvenlik başlıkları (Aralık 2026). Tam bir CSP yok: AdSense ve Analytics
+    çok sayıda alan adından betik yüklüyor, katı bir CSP reklamları bozar.
+    frame-ancestors 'self': site (özellikle /admin) başka sitelere gömülüp
+    tıklama kandırmacasına (clickjacking) kullanılamaz.
+  */
+  async headers() {
+    return [{
+      source: '/:path*',
+      headers: [
+        { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+        { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
+        { key: 'X-Content-Type-Options', value: 'nosniff' },
+        { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+      ],
+    }]
+  },
   async redirects() {
     return [
       ...eskiAdresler.map(y => ({

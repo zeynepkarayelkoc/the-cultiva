@@ -34,6 +34,10 @@ export async function middleware(request: NextRequest) {
     !request.nextUrl.pathname.startsWith('/admin/giris')
   ) {
     if (!user) return NextResponse.redirect(new URL('/admin/giris', request.url))
+    // Üyelik herkese açık: giriş yapmış olmak yetmez, admin rolü gerekir.
+    // (Asıl koruma Supabase RLS; bu, paneli admin olmayana hiç göstermemek için.)
+    const { data: profil } = await supabase.from('profiles').select('role').eq('id', user.id).single()
+    if (profil?.role !== 'admin') return NextResponse.redirect(new URL('/', request.url))
   }
 
   return supabaseResponse

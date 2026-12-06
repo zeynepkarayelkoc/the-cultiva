@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import Anthropic from '@anthropic-ai/sdk'
+import { createClient } from '@/lib/supabase/server'
 
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
 
@@ -16,6 +17,14 @@ const PROMPTS: Record<string, (data: { title: string; content: string; excerpt: 
 
 export async function POST(req: NextRequest) {
   try {
+    // Yalnızca admin: giriş kontrolü yokken herkes bu adresle bizim Anthropic
+    // anahtarımızı (ve faturamızı) kullanabiliyordu.
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) return NextResponse.json({ error: 'Giriş gerekli.' }, { status: 401 })
+    const { data: profil } = await supabase.from('profiles').select('role').eq('id', user.id).single()
+    if (profil?.role !== 'admin') return NextResponse.json({ error: 'Yetkisiz.' }, { status: 403 })
+
     const { action, title = '', content = '', excerpt = '' } = await req.json()
 
     const promptFn = PROMPTS[action]
